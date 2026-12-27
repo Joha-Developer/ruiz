@@ -3,8 +3,14 @@
   assign full_asset = 'rd-full-' | append: slug | append: '.webp'
   assign full_src = full_asset | asset_url
   assign preview_src = full_src
+  assign preview_srcset = ''
+  assign built_sizes = '(max-width: 760px) calc(100vw - 54px), (max-width: 1408px) calc(100vw - 118px), 1258px'
+  assign use_cucuyo_picture = false
+  assign needs_crop = false
   assign img_w = 1080
   case slug
+    when 'cucuyo'
+      assign img_h = 5254
     when 'amh'
       assign img_h = 2733
     when 'dolmians'
@@ -21,15 +27,50 @@
       assign img_h = 4104
   endcase
   if section.settings.image != blank
-    assign preview_src = section.settings.image | image_url: width: 1200
-    assign full_src = section.settings.image | image_url: width: 1600
-    assign img_w = section.settings.image.width | default: 1080
-    assign img_h = section.settings.image.height | default: 4104
+    assign built_image = section.settings.image
+    assign full_src = built_image | image_url: width: 1600
+    if built_image.width > 0 and built_image.height > 0
+      assign crop_w = built_image.width | at_least: 1
+      assign target_h = crop_w | times: 22 | divided_by: 16
+      assign crop_h = built_image.height | at_most: target_h | at_least: 1
+      assign img_w = crop_w | at_most: 1200
+      assign img_h = img_w | times: crop_h | divided_by: crop_w | at_least: 1
+      if crop_h < built_image.height
+        assign needs_crop = true
+        assign preview_src = built_image | image_url: width: img_w, crop: 'region', crop_left: 0, crop_top: 0, crop_width: crop_w, crop_height: crop_h
+      else
+        assign preview_src = built_image | image_url: width: img_w
+      endif
+    else
+      assign preview_src = built_image | image_url: width: 1200
+      assign img_w = 1200
+      assign img_h = 1650
+    endif
+  elsif slug == 'cucuyo'
+    assign use_cucuyo_picture = true
   endif
   assign display_url = section.settings.project_url | default: 'neo4ic.com'
   assign heading_tag = section.settings.heading_tag | default: 'h2'
   assign body_tag = section.settings.body_tag | default: 'p'
 -%}
+
+{%- if section.settings.image != blank and built_image.width > 0 and built_image.height > 0 -%}
+  {%- assign built_widths = '480,720,960,1200' | split: ',' -%}
+  {%- capture preview_srcset -%}
+    {%- for candidate in built_widths -%}
+      {%- assign cw = candidate | plus: 0 -%}
+      {%- if cw < img_w -%}
+        {%- if needs_crop -%}
+          {{ built_image | image_url: width: cw, crop: 'region', crop_left: 0, crop_top: 0, crop_width: crop_w, crop_height: crop_h }} {{ cw }}w,
+        {%- else -%}
+          {{ built_image | image_url: width: cw }} {{ cw }}w,
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {{ preview_src }} {{ img_w }}w
+  {%- endcapture -%}
+  {%- assign preview_srcset = preview_srcset | strip -%}
+{%- endif -%}
 
 <section
   class="built color-{{ section.settings.color_scheme | default: 'scheme-1' }} rd-scheme"
@@ -76,14 +117,42 @@
         <span class="bar-end" aria-hidden="true"></span>
       </span>
       <span class="device-screen built-screen">
-        <img
-          class="built-shot"
-          src="{{ preview_src }}"
-          width="{{ img_w }}"
-          height="{{ img_h }}"
-          alt="Captura completa de {{ section.settings.project_title | escape }}"
-          loading="lazy"
-        >
+        {%- if use_cucuyo_picture -%}
+          <picture>
+            <source
+              media="(max-width: 760px), (prefers-reduced-motion: reduce)"
+              srcset="{{ 'rd-cucuyo-top-640.webp' | asset_url }} 640w, {{ 'rd-cucuyo-top-1120.webp' | asset_url }} 1120w"
+              sizes="{{ built_sizes }}"
+              width="1120"
+              height="1344"
+            >
+            <img
+              class="built-shot"
+              src="{{ 'rd-cucuyo-preview-640.webp' | asset_url }}"
+              srcset="{{ 'rd-cucuyo-preview-640.webp' | asset_url }} 640w, {{ 'rd-cucuyo-preview-1120.webp' | asset_url }} 1120w"
+              sizes="{{ built_sizes }}"
+              width="1120"
+              height="2275"
+              alt="Captura completa de {{ section.settings.project_title | escape }}"
+              loading="lazy"
+              decoding="async"
+            >
+          </picture>
+        {%- else -%}
+          <img
+            class="built-shot"
+            src="{{ preview_src }}"
+            {% if preview_srcset != blank %}
+              srcset="{{ preview_srcset | escape }}"
+              sizes="{{ built_sizes }}"
+            {% endif %}
+            width="{{ img_w }}"
+            height="{{ img_h }}"
+            alt="Captura completa de {{ section.settings.project_title | escape }}"
+            loading="lazy"
+            decoding="async"
+          >
+        {%- endif -%}
       </span>
     </a>
   </div>

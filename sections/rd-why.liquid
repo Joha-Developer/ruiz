@@ -13,25 +13,52 @@
           assign slug = block.settings.asset_slug | default: 'cucuyo'
           assign photo_asset = 'rd-work-' | append: slug | append: '.webp'
           assign photo_src = photo_asset | asset_url
+          assign photo_srcset = ''
+          assign photo_sizes = '(max-width: 760px) calc(100vw - 40px), (max-width: 1408px) 34vw, 450px'
           assign photo_w = 1280
           assign photo_h = 800
           if block.settings.image != blank
-            assign photo_src = block.settings.image | image_url: width: 1280
-            assign photo_w = block.settings.image.width | default: 1280
-            assign photo_h = block.settings.image.height | default: 800
+            assign photo_image = block.settings.image
+            if photo_image.width > 0 and photo_image.height > 0
+              assign photo_w = photo_image.width | at_most: 1080
+              assign photo_h = photo_w | times: photo_image.height | divided_by: photo_image.width | at_least: 1
+              assign photo_src = photo_image | image_url: width: photo_w
+            else
+              assign photo_w = 1080
+              assign photo_h = 720
+              assign photo_src = photo_image | image_url: width: 1080
+            endif
           endif
           assign photo_alt = block.settings.title | escape
           if block.settings.image != blank and block.settings.image.alt != blank
             assign photo_alt = block.settings.image.alt | escape
           endif
         -%}
+        {%- if block.settings.image != blank and photo_image.width > 0 and photo_image.height > 0 -%}
+          {%- assign photo_widths = '320,480,640,840,1080' | split: ',' -%}
+          {%- capture photo_srcset -%}
+            {%- for candidate in photo_widths -%}
+              {%- assign cw = candidate | plus: 0 -%}
+              {%- if cw < photo_w -%}
+                {{ photo_image | image_url: width: cw }} {{ cw }}w,
+              {%- endif -%}
+            {%- endfor -%}
+            {{ photo_src }} {{ photo_w }}w
+          {%- endcapture -%}
+          {%- assign photo_srcset = photo_srcset | strip -%}
+        {%- endif -%}
         <article class="tile tile-photo" style="padding: 0;" {{ block.shopify_attributes }}>
           <img
             src="{{ photo_src }}"
+            {% if photo_srcset != blank %}
+              srcset="{{ photo_srcset | escape }}"
+              sizes="{{ photo_sizes }}"
+            {% endif %}
             width="{{ photo_w }}"
             height="{{ photo_h }}"
             alt="{{ photo_alt }}"
             loading="lazy"
+            decoding="async"
           >
           <div
             class="tile-photo-body"
