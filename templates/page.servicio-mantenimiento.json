@@ -139,7 +139,7 @@
             "product": "",
             "use_product_price": true,
             "cta_label": "Hablar del plan Agencia",
-            "url": "#cotizar",
+            "url": "/pages/agencias",
             "featured": false,
             "layout": "card"
           }

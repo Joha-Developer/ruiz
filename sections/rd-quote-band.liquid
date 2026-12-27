@@ -1,5 +1,8 @@
 {%- liquid
   assign panel_open = false
+  if page.handle == 'contact'
+    assign panel_open = true
+  endif
   assign heading_tag = section.settings.heading_tag | default: 'h2'
   assign body_tag = section.settings.body_tag | default: 'p'
 -%}
@@ -30,15 +33,20 @@
       <fieldset class="q-fs" aria-describedby="err-svc-{{ section.id }}">
         <legend>Servicios que te interesan (elige uno o más)</legend>
         <div class="q-chips">
-          {%- assign service_opts = 'Webs y tiendas|Temas Shopify|Ecommerce|CRO|Redes sociales|Mantenimiento' | split: '|' -%}
+          {%- assign service_opts = 'Webs y tiendas|Temas Shopify|Ecommerce|CRO|Redes sociales|Mantenimiento|Agencias / White-label' | split: '|' -%}
+          {%- assign default_svc = section.settings.default_service | strip -%}
+          {%- assign initial_svcs = '' -%}
+          {%- if default_svc != blank and service_opts contains default_svc -%}
+            {%- assign initial_svcs = default_svc -%}
+          {%- endif -%}
           {%- for svc in service_opts -%}
             <label class="q-chip-opt">
-              <input type="checkbox" class="sr-only q-svc-chk" value="{{ svc | escape }}">
+              <input type="checkbox" class="sr-only q-svc-chk" value="{{ svc | escape }}"{% if default_svc != blank and default_svc == svc %} checked{% endif %}>
               <span class="q-chip">{{ svc | escape }}</span>
             </label>
           {%- endfor -%}
         </div>
-        <input type="hidden" name="contact[servicios]" class="q-svc-hidden" value="">
+        <input type="hidden" name="contact[servicios]" class="q-svc-hidden" value="{{ initial_svcs | escape }}">
         <span class="q-err q-err-svc" id="err-svc-{{ section.id }}" aria-live="polite" hidden></span>
       </fieldset>
 
@@ -92,6 +100,12 @@
         </div>
       </div>
 
+      {% if template.suffix == 'agencias' %}
+        <div class="q-field">
+          <label for="q-plan-{{ section.id }}">Modalidad de colaboración (opcional)</label>
+          <input class="q-input" id="q-plan-{{ section.id }}" type="text" name="contact[modalidad]" data-quote-plan>
+        </div>
+      {% endif %}
       <div class="q-field">
         <label for="q-msg-{{ section.id }}">Cuéntanos brevemente tu proyecto</label>
         <textarea
@@ -208,6 +222,7 @@
       if (svcChecks.some((c) => c.checked)) showErr(errSvc, null, '');
     };
     svcChecks.forEach((c) => c.addEventListener('change', syncServices));
+    syncServices();
     if (nameIn) nameIn.addEventListener('input', () => { if (nameIn.value.trim()) showErr(errName, nameIn, ''); });
     if (emailIn) emailIn.addEventListener('input', () => {
       if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailIn.value.trim())) showErr(errEmail, emailIn, '');
@@ -298,6 +313,11 @@
       "id": "success_title",
       "label": "Título al enviar",
       "default": "Solicitud enviada."
+    },
+    {
+      "type": "text",
+      "id": "default_service",
+      "label": "Servicio preseleccionado (opcional)"
     },
     {
       "type": "header",

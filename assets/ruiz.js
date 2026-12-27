@@ -1504,6 +1504,9 @@
           const toggle = $('.rd-quote-toggle, [data-quote-toggle]', target);
           if (panel) panel.hidden = false;
           if (toggle) toggle.setAttribute('aria-expanded', 'true');
+          const plan = $('[data-quote-plan]', target);
+          if (plan && a.dataset.agencyPlan) plan.value = a.dataset.agencyPlan;
+          if (toggle && a.closest('.ag')) toggle.focus({ preventScroll: true });
           if (window.ScrollTrigger) ScrollTrigger.refresh();
         }
 

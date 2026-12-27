@@ -1,6 +1,8 @@
 {%- liquid
   assign brand_name = section.settings.logo_text | default: shop.name
   assign root_prefix = routes.root_url | append: '/' | replace: '//', '/'
+  assign social_page = pages['gestion-de-redes-sociales']
+  assign agencies = pages.agencias
   assign cta_label = section.settings.cta_label | default: 'Pedir mi cotización'
   assign cta_url = section.settings.cta_url | default: '#cotizar'
   assign body_tag = section.settings.body_tag | default: 'p'
@@ -12,7 +14,7 @@
   assign svc_active = false
   if request.page_type == 'page' and page.handle != blank
     case page.handle
-      when 'creacion-de-paginas-web', 'desarrollo-shopify', 'temas-shopify', 'ecommerce', 'cro-optimizacion-de-conversion', 'mantenimiento-web', 'gestion-de-redes-sociales'
+      when 'creacion-de-paginas-web', 'desarrollo-shopify', 'temas-shopify', 'ecommerce', 'cro-optimizacion-de-conversion', 'mantenimiento-web', 'gestion-de-redes-sociales', 'agencias'
         assign svc_active = true
     endcase
   endif
@@ -43,6 +45,9 @@
       <nav class="nav-links rd-t-{{ body_tag }}" aria-label="{{ 'general.main_nav' | t }}">
         {%- if custom_menu != blank -%}
           {%- for link in custom_menu -%}
+            {%- if link.url contains '/pages/gestion-de-redes-sociales' and social_page == blank -%}
+              {%- continue -%}
+            {%- endif -%}
             {%- if link.links.size > 0 -%}
               <button
                 type="button"
@@ -78,6 +83,12 @@
           <a href="{{ root_prefix }}#proceso">Proceso</a>
           <a href="{{ root_prefix }}#faq">Preguntas</a>
         {%- endif -%}
+        {% if agencies != blank and agencies.template_suffix == 'agencias' %}
+          {% assign agency_links = custom_menu | where: 'url', agencies.url %}
+          {% if agency_links == blank %}
+            <a href="{{ agencies.url }}"{% if page.handle == 'agencias' %} aria-current="page"{% endif %}>Agencias</a>
+          {% endif %}
+        {% endif %}
       </nav>
 
       <div class="nav-side">
@@ -114,6 +125,9 @@
 
     {%- if custom_menu != blank -%}
       {%- for link in custom_menu -%}
+        {%- if link.url contains '/pages/gestion-de-redes-sociales' and social_page == blank -%}
+          {%- continue -%}
+        {%- endif -%}
         {%- if link.links.size > 0 -%}
           {%- liquid
             assign has_grandchildren = false
@@ -133,6 +147,9 @@
                     <div class="mega-l2-links">
                       {%- assign first_l2_set = false -%}
                       {%- for child in link.links -%}
+                        {%- if child.url contains '/pages/gestion-de-redes-sociales' and social_page == blank -%}
+                          {%- continue -%}
+                        {%- endif -%}
                         {%- if child.links.size > 0 -%}
                           {%- assign l2_panel_id = 'mega-l3-' | append: forloop.parentloop.index | append: '-' | append: forloop.index | append: '-' | append: section.id -%}
                           {%- assign is_active_l2 = false -%}
@@ -164,6 +181,9 @@
                   <div class="mega-l3-col">
                     {%- assign first_l3_set = false -%}
                     {%- for child in link.links -%}
+                      {%- if child.url contains '/pages/gestion-de-redes-sociales' and social_page == blank -%}
+                        {%- continue -%}
+                      {%- endif -%}
                       {%- if child.links.size > 0 -%}
                         {%- assign l2_panel_id = 'mega-l3-' | append: forloop.parentloop.index | append: '-' | append: forloop.index | append: '-' | append: section.id -%}
                         {%- assign show_l3 = false -%}
@@ -175,6 +195,9 @@
                           <span class="mega-head">{{ child.title | escape }}</span>
                           <div class="mega-l3-links">
                             {%- for grandchild in child.links -%}
+                              {%- if grandchild.url contains '/pages/gestion-de-redes-sociales' and social_page == blank -%}
+                                {%- continue -%}
+                              {%- endif -%}
                               <a class="mega-item" href="{{ grandchild.url }}" {% if grandchild.current %}aria-current="page"{% endif %}>
                                 <b>{{ grandchild.title | escape }}</b>
                               </a>
@@ -199,13 +222,16 @@
                     <span class="mega-head">{{ link.title | escape }}</span>
                     <div class="mega-custom-links">
                       {%- for child in link.links -%}
+                        {%- if child.url contains '/pages/gestion-de-redes-sociales' and social_page == blank -%}
+                          {%- continue -%}
+                        {%- endif -%}
                         <a class="mega-item" href="{{ child.url }}" {% if child.current %}aria-current="page"{% endif %}>
                           <b>{{ child.title | escape }}</b>
                         </a>
                       {%- endfor -%}
                     </div>
                   </div>
-                  <a class="mega-feature" href="{{ root_prefix }}products/plan-crecimiento">
+                  <a class="mega-feature" href="{{ root_prefix }}products/mantenimiento-web-crecimiento">
                     <div>
                       <b>Plan Crecimiento</b>
                       <span class="mega-blurb">Soporte continuo, horas de desarrollo, velocidad y SEO técnico en USD.</span>
@@ -256,13 +282,15 @@
                 <b>Mantenimiento web</b>
                 <span>Seguridad, backups y horas cada mes.</span>
               </a>
-              <a class="mega-item" href="{{ root_prefix }}pages/gestion-de-redes-sociales">
-                <b>Gestión de redes sociales</b>
-                <span>Calendario, diseño y presencia constante.</span>
-              </a>
+              {% if social_page != blank %}
+                <a class="mega-item" href="{{ social_page.url }}">
+                  <b>Gestión de redes sociales</b>
+                  <span>Calendario, diseño y presencia constante.</span>
+                </a>
+              {% endif %}
             </div>
 
-            <a class="mega-feature" href="{{ root_prefix }}products/plan-crecimiento">
+            <a class="mega-feature" href="{{ root_prefix }}products/mantenimiento-web-crecimiento">
               <div>
                 <b>Plan Crecimiento</b>
                 <span class="mega-blurb">Mantenimiento mensual, horas incluidas, velocidad y SEO técnico en USD.</span>
@@ -292,6 +320,9 @@
   <div class="sheet-inner" data-lenis-prevent>
     {%- if custom_menu != blank -%}
       {%- for link in custom_menu -%}
+        {%- if link.url contains '/pages/gestion-de-redes-sociales' and social_page == blank -%}
+          {%- continue -%}
+        {%- endif -%}
         {%- if link.links.size > 0 -%}
           <div class="sheet-group">
             <button type="button" class="sheet-drop" aria-expanded="false">
@@ -302,11 +333,17 @@
             </button>
             <div class="sheet-sub" hidden>
               {%- for child in link.links -%}
+                {%- if child.url contains '/pages/gestion-de-redes-sociales' and social_page == blank -%}
+                  {%- continue -%}
+                {%- endif -%}
                 {%- if child.links.size > 0 -%}
                   <div class="sheet-l2-group">
                     <a class="sheet-l2-parent" href="{{ child.url }}" {% if child.current %}aria-current="page"{% endif %}>{{ child.title | escape }}</a>
                     <div class="sheet-l3">
                       {%- for grandchild in child.links -%}
+                        {%- if grandchild.url contains '/pages/gestion-de-redes-sociales' and social_page == blank -%}
+                          {%- continue -%}
+                        {%- endif -%}
                         <a href="{{ grandchild.url }}" {% if grandchild.current %}aria-current="page"{% endif %}>{{ grandchild.title | escape }}</a>
                       {%- endfor -%}
                     </div>
@@ -338,8 +375,10 @@
           <span class="mega-head">Conversión, Soporte y Redes</span>
           <a href="{{ root_prefix }}pages/cro-optimizacion-de-conversion">CRO (Conversión)</a>
           <a href="{{ root_prefix }}pages/mantenimiento-web">Mantenimiento web</a>
-          <a href="{{ root_prefix }}pages/gestion-de-redes-sociales">Gestión de redes sociales</a>
-          <a class="sheet-all" href="{{ root_prefix }}products/plan-crecimiento">Plan Crecimiento →</a>
+          {% if social_page != blank %}
+            <a href="{{ social_page.url }}">Gestión de redes sociales</a>
+          {% endif %}
+          <a class="sheet-all" href="{{ root_prefix }}products/mantenimiento-web-crecimiento">Plan Crecimiento →</a>
         </div>
       </div>
       <a href="{{ root_prefix }}#proyectos">Proyectos</a>
@@ -348,6 +387,9 @@
       <a href="{{ root_prefix }}#faq">Preguntas</a>
     {%- endif -%}
 
+    {% if agencies != blank and agencies.template_suffix == 'agencias' and agency_links == blank %}
+      <a href="{{ agencies.url }}">Agencias</a>
+    {% endif %}
     <div class="sheet-quiet">
       {%- if section.settings.show_cart != false -%}
         <a

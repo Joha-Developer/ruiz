@@ -749,7 +749,7 @@
             "product": "mantenimiento-web-esencial",
             "use_product_price": true,
             "cta_label": "Empezar con Esencial",
-            "url": "/products/plan-esencial",
+            "url": "/products/mantenimiento-web-esencial",
             "featured": false,
             "layout": "card"
           }
@@ -767,7 +767,7 @@
             "product": "mantenimiento-web-crecimiento",
             "use_product_price": true,
             "cta_label": "Quiero Crecimiento",
-            "url": "/products/plan-crecimiento",
+            "url": "/products/mantenimiento-web-crecimiento",
             "featured": true,
             "layout": "card"
           }
@@ -785,7 +785,7 @@
             "product": "mantenimiento-web-pro",
             "use_product_price": true,
             "cta_label": "Quiero Pro",
-            "url": "/products/plan-pro",
+            "url": "/products/mantenimiento-web-pro",
             "featured": false,
             "layout": "card"
           }
@@ -803,7 +803,7 @@
             "product": "",
             "use_product_price": false,
             "cta_label": "Hablar del plan Agencia",
-            "url": "#cotizar",
+            "url": "/pages/agencias",
             "featured": true,
             "layout": "banner"
           }
