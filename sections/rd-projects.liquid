@@ -6,6 +6,15 @@
   assign body_tag = section.settings.body_tag | default: 'p'
 -%}
 
+{%- capture card_sizes -%}
+  {%- if layout_mode == 'grid' -%}
+    (max-width: 900px) calc(100vw - 40px), (max-width: 1408px) calc((100vw - 132px) / 3), 415px
+  {%- else -%}
+    (max-width: 420px) 260px, (max-width: 760px) 78vw, (max-width: 1007px) 272px, (max-width: 1518px) 27vw, 410px
+  {%- endif -%}
+{%- endcapture -%}
+{%- assign card_sizes = card_sizes | strip -%}
+
 <section
   class="work color-{{ section.settings.color_scheme | default: 'scheme-1' }} rd-scheme"
   id="proyectos"
@@ -55,14 +64,25 @@
           {%- liquid
             assign slug = block.settings.asset_slug | strip
             assign card_src = ''
+            assign card_srcset = ''
             assign full_src = ''
             assign img_w = 1280
             assign img_h = 800
             if block.settings.image != blank
-              assign card_src = block.settings.image | image_url: width: 1280
-              assign full_src = block.settings.image | image_url: width: 1600
-              assign img_w = block.settings.image.width | default: 1280
-              assign img_h = block.settings.image.height | default: 800
+              assign card_image = block.settings.image
+              assign full_src = card_image | image_url: width: 1600
+              if card_image.width > 0 and card_image.height > 0
+                assign crop_w = card_image.height | times: 4 | divided_by: 3 | at_most: card_image.width | at_least: 1
+                assign crop_h = crop_w | times: 3 | divided_by: 4 | at_least: 1
+                assign crop_left = card_image.width | minus: crop_w | divided_by: 2
+                assign img_w = crop_w | at_most: 760
+                assign img_h = img_w | times: crop_h | divided_by: crop_w | at_least: 1
+                assign card_src = card_image | image_url: width: img_w, crop: 'region', crop_left: crop_left, crop_top: 0, crop_width: crop_w, crop_height: crop_h
+              else
+                assign img_w = 760
+                assign img_h = 570
+                assign card_src = card_image | image_url: width: 760
+              endif
             elsif slug != blank
               assign work_asset = 'rd-work-' | append: slug | append: '.webp'
               assign full_asset = 'rd-full-' | append: slug | append: '.webp'
@@ -80,6 +100,19 @@
               assign card_alt = block.settings.image.alt | escape
             endif
           -%}
+          {%- if block.settings.image != blank and card_image.width > 0 and card_image.height > 0 -%}
+            {%- assign card_widths = '240,360,480,640,760' | split: ',' -%}
+            {%- capture card_srcset -%}
+              {%- for candidate in card_widths -%}
+                {%- assign cw = candidate | plus: 0 -%}
+                {%- if cw < img_w -%}
+                  {{ card_image | image_url: width: cw, crop: 'region', crop_left: crop_left, crop_top: 0, crop_width: crop_w, crop_height: crop_h }} {{ cw }}w,
+                {%- endif -%}
+              {%- endfor -%}
+              {{ card_src }} {{ img_w }}w
+            {%- endcapture -%}
+            {%- assign card_srcset = card_srcset | strip -%}
+          {%- endif -%}
           {%- if full_src != blank -%}
             <a
               href="#rd-project-modal"
@@ -102,10 +135,15 @@
                 {%- if card_src != blank -%}
                   <img
                     src="{{ card_src }}"
+                    {% if card_srcset != blank %}
+                      srcset="{{ card_srcset | escape }}"
+                      sizes="{{ card_sizes }}"
+                    {% endif %}
                     width="{{ img_w }}"
                     height="{{ img_h }}"
                     alt="{{ card_alt }}"
                     loading="lazy"
+                    decoding="async"
                   >
                 {%- else -%}
                   {% render 'rd-project-art', category: block.settings.category, variant: forloop.index %}

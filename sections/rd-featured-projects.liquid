@@ -4,6 +4,7 @@
   assign heading_tag = section.settings.heading_tag | default: 'h2'
   assign subheading_tag = section.settings.subheading_tag | default: 'h3'
   assign body_tag = section.settings.body_tag | default: 'p'
+  assign featured_sizes = '(max-width: 760px) calc(100vw - 40px), (max-width: 1408px) calc(100vw - 96px), 1280px'
 -%}
 
 <section
@@ -53,14 +54,31 @@
         {%- liquid
           assign slug = block.settings.asset_slug | strip
           assign card_src = ''
+          assign card_srcset = ''
           assign full_src = ''
           assign img_w = 1280
           assign img_h = 800
+          assign is_lcp = false
+          if forloop.first
+            if section.index == nil or section.index == 1
+              assign is_lcp = true
+            endif
+          endif
           if block.settings.image != blank
-            assign card_src = block.settings.image | image_url: width: 1280
-            assign full_src = block.settings.image | image_url: width: 1600
-            assign img_w = block.settings.image.width | default: 1280
-            assign img_h = block.settings.image.height | default: 800
+            assign card_image = block.settings.image
+            assign full_src = card_image | image_url: width: 1600
+            if card_image.width > 0 and card_image.height > 0
+              assign crop_w = card_image.height | times: 16 | divided_by: 10 | at_most: card_image.width | at_least: 1
+              assign crop_h = crop_w | times: 10 | divided_by: 16 | at_least: 1
+              assign crop_left = card_image.width | minus: crop_w | divided_by: 2
+              assign img_w = crop_w | at_most: 1280
+              assign img_h = img_w | times: crop_h | divided_by: crop_w | at_least: 1
+              assign card_src = card_image | image_url: width: img_w, crop: 'region', crop_left: crop_left, crop_top: 0, crop_width: crop_w, crop_height: crop_h
+            else
+              assign card_src = card_image | image_url: width: 1280
+              assign img_w = 1280
+              assign img_h = 800
+            endif
           elsif slug != blank
             assign work_asset = 'rd-work-' | append: slug | append: '.webp'
             assign full_asset = 'rd-full-' | append: slug | append: '.webp'
@@ -78,6 +96,19 @@
             assign card_alt = block.settings.image.alt | escape
           endif
         -%}
+        {%- if block.settings.image != blank and card_image.width > 0 and card_image.height > 0 -%}
+          {%- assign featured_widths = '360,540,760,960,1280' | split: ',' -%}
+          {%- capture card_srcset -%}
+            {%- for candidate in featured_widths -%}
+              {%- assign cw = candidate | plus: 0 -%}
+              {%- if cw < img_w -%}
+                {{ card_image | image_url: width: cw, crop: 'region', crop_left: crop_left, crop_top: 0, crop_width: crop_w, crop_height: crop_h }} {{ cw }}w,
+              {%- endif -%}
+            {%- endfor -%}
+            {{ card_src }} {{ img_w }}w
+          {%- endcapture -%}
+          {%- assign card_srcset = card_srcset | strip -%}
+        {%- endif -%}
         {%- if full_src != blank -%}
           <a
             href="#rd-project-modal"
@@ -100,10 +131,20 @@
               {%- if card_src != blank -%}
                 <img
                   src="{{ card_src }}"
+                  {% if card_srcset != blank %}
+                    srcset="{{ card_srcset | escape }}"
+                    sizes="{{ featured_sizes }}"
+                  {% endif %}
                   width="{{ img_w }}"
                   height="{{ img_h }}"
                   alt="{{ card_alt }}"
-                  loading="lazy"
+                  {% if is_lcp %}
+                    loading="eager"
+                    fetchpriority="high"
+                  {% else %}
+                    loading="lazy"
+                  {% endif %}
+                  decoding="async"
                 >
               {%- else -%}
                 {% render 'rd-project-art', category: block.settings.category, variant: forloop.index %}
