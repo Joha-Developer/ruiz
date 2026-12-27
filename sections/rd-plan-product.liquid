@@ -67,9 +67,14 @@
   assign p_esencial = section.settings.plan_esencial
   assign p_crecimiento = section.settings.plan_crecimiento
   assign p_pro = section.settings.plan_pro
-  assign esencial_handle = p_esencial.handle | default: 'plan-esencial'
-  assign crecimiento_handle = p_crecimiento.handle | default: 'plan-crecimiento'
-  assign pro_handle = p_pro.handle | default: 'plan-pro'
+  assign esencial_handle = p_esencial.handle | default: 'mantenimiento-web-esencial'
+  assign crecimiento_handle = p_crecimiento.handle | default: 'mantenimiento-web-crecimiento'
+  assign pro_handle = p_pro.handle | default: 'mantenimiento-web-pro'
+
+  assign hosting = false
+  if template.suffix == blank and product.handle == 'gestion-de-hosting-y-dominio'
+    assign hosting = true
+  endif
 
   assign pdp_cta_label = section.settings.cta_label | default: 'Quiero este plan' | escape
   assign pdp_soldout_label = 'product.sold_out' | t | escape
@@ -82,9 +87,10 @@
   endif
 
   assign variant_group_ids = current_variant.selling_plan_allocations | map: 'selling_plan' | map: 'group_id'
-  assign default_esencial_url = routes.root_url | append: 'products/plan-esencial'
-  assign default_crecimiento_url = routes.root_url | append: 'products/plan-crecimiento'
-  assign default_pro_url = routes.root_url | append: 'products/plan-pro'
+  assign root_prefix = routes.root_url | append: '/' | replace: '//', '/'
+  assign default_esencial_url = root_prefix | append: 'products/mantenimiento-web-esencial'
+  assign default_crecimiento_url = root_prefix | append: 'products/mantenimiento-web-crecimiento'
+  assign default_pro_url = root_prefix | append: 'products/mantenimiento-web-pro'
 
   assign crumb_label = section.settings.breadcrumb_label | default: 'Planes'
   assign default_crumb_url = routes.root_url | append: '#planes'
@@ -111,27 +117,15 @@
         <span class="crumb" aria-current="page">{{ product.title | escape }}</span>
       </nav>
 
-      <div class="pdp-title-row">
-        <{{ heading_tag }} class="svc-title rd-t-{{ heading_tag }}">
-          {%- assign title_words = product.title | split: ' ' -%}
-          {%- for w in title_words -%}
-            {%- if forloop.last -%}
-              <span class="chrome-acc">{{ w | escape }}</span>
-            {%- else -%}
-              {{ w | escape }}{{ ' ' }}
-            {%- endif -%}
-          {%- endfor -%}
-        </{{ heading_tag }}>
-        {%- if section.settings.badge != blank -%}
-          <span class="pdp-badge">{{ section.settings.badge | escape }}</span>
-        {%- endif -%}
-      </div>
-
-      {%- if product.description != blank -%}
-        <div class="lede pdp-lead rd-t-{{ body_tag }}">{{ product.description }}</div>
-      {%- elsif section.settings.fallback_lead != blank -%}
-        <{{ body_tag }} class="lede pdp-lead rd-t-{{ body_tag }} rd-text-block">{{ section.settings.fallback_lead }}</{{ body_tag }}>
-      {%- endif -%}
+      {% render 'rd-plan-intro',
+        section: section,
+        product: product,
+        heading_tag: heading_tag,
+        body_tag: body_tag,
+        esencial_handle: esencial_handle,
+        crecimiento_handle: crecimiento_handle,
+        pro_handle: pro_handle
+      %}
 
       {%- if section.settings.promo_ribbon != blank -%}
         <div class="promo-ribbon">
@@ -139,7 +133,7 @@
         </div>
       {%- endif -%}
 
-      {%- if section.settings.show_plan_switcher != false -%}
+      {%- if section.settings.show_plan_switcher != false and hosting == false -%}
         <nav class="seg-row" aria-label="Cambiar de plan">
           <div class="seg glass">
             <a
@@ -163,6 +157,12 @@
   <div class="wrap">
     <div class="pdp-grid">
       <div class="pdp-main">
+        {%- if hosting -%}
+          <div class="pdp-block">
+            <h2>{{ section.settings.includes_heading | escape }}</h2>
+            <div class="prose-glass">{{ section.settings.hosting_includes }}</div>
+          </div>
+        {%- else -%}
         {%- if include_blocks.size > 0 -%}
           <div class="pdp-block">
             <h2>{{ section.settings.includes_heading | escape }}</h2>
@@ -327,6 +327,7 @@
               {%- endfor -%}
             </div>
           </div>
+        {%- endif -%}
         {%- endif -%}
       </div>
 
@@ -540,7 +541,7 @@
 
           <p class="buy-msg" data-pdp-feedback role="status" aria-live="polite" hidden></p>
 
-          {%- if section.settings.trust_note != blank -%}
+          {%- if section.settings.trust_note != blank and hosting == false -%}
             <p class="g-muted buy-trust">
               {% render 'rd-icon', name: 'check' %}
               <span>{{ section.settings.trust_note | escape }}</span>
@@ -1226,7 +1227,31 @@
       "type": "inline_richtext",
       "id": "fallback_lead",
       "label": "Descripción breve (si el producto está vacío)",
-      "default": "<strong>Para que tu web mejore.</strong> Todo lo anterior, [X] horas, velocidad y SEO técnico."
+      "default": "<strong>Para que tu web mejore.</strong> Seguridad, copias de seguridad, velocidad y SEO técnico."
+    },
+    {
+      "type": "inline_richtext",
+      "id": "esencial_lead",
+      "label": "Esencial sin descripción",
+      "default": "Seguridad, copias de seguridad y 3 horas de cambios menores al mes."
+    },
+    {
+      "type": "inline_richtext",
+      "id": "pro_lead",
+      "label": "Pro sin descripción",
+      "default": "Todo lo de Crecimiento, con 40 horas de atención prioritaria al mes, informe y llamada mensual."
+    },
+    {
+      "type": "inline_richtext",
+      "id": "hosting_lead",
+      "label": "Hosting sin descripción",
+      "default": "Gestionamos el alojamiento y la renovación de tu dominio. El dominio sigue a tu nombre."
+    },
+    {
+      "type": "richtext",
+      "id": "hosting_includes",
+      "label": "Servicios de hosting",
+      "default": "<ul><li>Alojamiento gestionado con certificado SSL.</li><li>Renovación del dominio y gestión de DNS.</li><li>Migración asistida y copias de seguridad diarias.</li></ul>"
     },
     {
       "type": "checkbox",
@@ -1334,13 +1359,13 @@
       "type": "text",
       "id": "hours_heading",
       "label": "Título bloque Horas",
-      "default": "¿Cómo funcionan tus [X] horas al mes?"
+      "default": "¿Cómo funcionan tus horas al mes?"
     },
     {
       "type": "inline_richtext",
       "id": "hours_intro",
       "label": "Intro de horas",
-      "default": "Cada mes dispones de <strong>[X] horas</strong> incluidas en el plan. Pides lo que necesitas, ejecutamos tus mejoras y ves tus horas del mes."
+      "default": "Cada mes dispones de las <strong>horas incluidas</strong> en el plan. Pides lo que necesitas, ejecutamos tus mejoras y ves tus horas del mes."
     },
     {
       "type": "text",

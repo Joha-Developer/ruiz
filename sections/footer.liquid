@@ -1,13 +1,16 @@
 {%- liquid
   assign brand_name = section.settings.brand_name | default: shop.name
   assign root_prefix = routes.root_url | append: '/' | replace: '//', '/'
+  assign social_page = pages['gestion-de-redes-sociales']
+  assign agencies = pages.agencias
   assign cta_label = section.settings.cta_label | default: 'Pedir mi cotización'
   assign cta_url = section.settings.cta_url | default: '#cotizar'
   assign agency_location = settings.agency_location | default: 'Mérida, Venezuela'
   assign agency_email = settings.agency_email | default: '[CORREO]'
-  assign agency_social = settings.agency_social | default: '[REDES]'
+  assign agency_social = settings.agency_social | strip
   assign has_social_url = false
-  if agency_social contains 'http'
+  assign social_protocol = agency_social | slice: 0, 8
+  if social_protocol == 'https://'
     assign has_social_url = true
   endif
   assign heading_tag = section.settings.heading_tag | default: 'h4'
@@ -46,40 +49,15 @@
           {{- section.settings.tagline | default: 'Webs, temas Shopify, CRO, mantenimiento y redes sociales en un solo equipo.' | escape -}}
         </{{ body_tag }}>
 
-        <div class="socials">
-          {%- if has_social_url -%}
-            <a class="round" href="{{ agency_social | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram · {{ agency_social | escape }}">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="5"/>
-                <circle cx="12" cy="12" r="4"/>
-                <circle class="fill" cx="17.5" cy="6.5" r="1"/>
-              </svg>
-            </a>
-            <a class="round" href="{{ agency_social | escape }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn · {{ agency_social | escape }}">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/>
-                <rect x="2" y="9" width="4" height="12"/>
-                <circle cx="4" cy="4" r="2"/>
-              </svg>
-            </a>
-          {%- else -%}
-            <a class="round" href="{{ cta_url }}" aria-label="Redes sociales: {{ agency_social | escape }}">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="5"/>
-                <circle cx="12" cy="12" r="4"/>
-                <circle class="fill" cx="17.5" cy="6.5" r="1"/>
-              </svg>
-            </a>
-            <a class="round" href="{{ cta_url }}" aria-label="Contacto directo: {{ agency_social | escape }}">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/>
-                <rect x="2" y="9" width="4" height="12"/>
-                <circle cx="4" cy="4" r="2"/>
-              </svg>
-            </a>
-          {%- endif -%}
-          <span class="socials-handle">{{ agency_social | escape }}</span>
-        </div>
+        {% if agency_social != blank %}
+          <div class="socials">
+            {% if has_social_url %}
+              <a href="{{ agency_social | escape }}" target="_blank" rel="noopener noreferrer">Perfil social ↗</a>
+            {% else %}
+              <span class="socials-handle">{{ agency_social | escape }}</span>
+            {% endif %}
+          </div>
+        {% endif %}
       </div>
 
       <div class="foot-cols">
@@ -91,15 +69,21 @@
           <a href="{{ root_prefix }}pages/ecommerce">Ecommerce</a>
           <a href="{{ root_prefix }}pages/cro-optimizacion-de-conversion">CRO (Conversión)</a>
           <a href="{{ root_prefix }}pages/mantenimiento-web">Mantenimiento web</a>
-          <a href="{{ root_prefix }}pages/gestion-de-redes-sociales">Gestión de redes sociales</a>
+          {% if social_page != blank %}
+            <a href="{{ social_page.url }}">Gestión de redes sociales</a>
+          {% endif %}
         </div>
 
         <div>
           <{{ heading_tag }} class="rd-t-{{ heading_tag }}">Planes mensuales</{{ heading_tag }}>
-          <a href="{{ root_prefix }}products/plan-esencial">Plan Esencial</a>
-          <a href="{{ root_prefix }}products/plan-crecimiento">Plan Crecimiento</a>
-          <a href="{{ root_prefix }}products/plan-pro">Plan Pro</a>
-          <a href="{{ root_prefix }}#planes">Plan Agencia</a>
+          <a href="{{ root_prefix }}products/mantenimiento-web-esencial">Plan Esencial</a>
+          <a href="{{ root_prefix }}products/mantenimiento-web-crecimiento">Plan Crecimiento</a>
+          <a href="{{ root_prefix }}products/mantenimiento-web-pro">Plan Pro</a>
+          {% if agencies != blank and agencies.template_suffix == 'agencias' %}
+            <a href="{{ agencies.url }}">Agencias</a>
+          {% else %}
+            <a href="{{ root_prefix }}#cotizar">Consultar plan para agencias</a>
+          {% endif %}
           <a href="{{ routes.cart_url }}">Tu selección</a>
         </div>
 
@@ -119,11 +103,11 @@
           {%- else -%}
             <span class="addr">{{ agency_email | escape }}</span>
           {%- endif -%}
-          {%- if has_social_url -%}
-            <a href="{{ agency_social | escape }}" target="_blank" rel="noopener noreferrer">{{ agency_social | escape }}</a>
-          {%- else -%}
-            <span class="addr">{{ agency_social | escape }}</span>
-          {%- endif -%}
+          {% if pages.contact != blank and pages.contact.template_suffix == 'contact' %}
+            <a href="{{ pages.contact.url }}">Contacto</a>
+          {% else %}
+            <a href="{{ root_prefix }}#cotizar">Contacto</a>
+          {% endif %}
           <span class="addr">{{ agency_location | escape }}</span>
           <a href="{{ cta_url }}">{{ cta_label | escape }} →</a>
         </div>
@@ -142,7 +126,9 @@
         <a href="{{ root_prefix }}pages/ecommerce">Ecommerce</a>
         <a href="{{ root_prefix }}pages/cro-optimizacion-de-conversion">CRO (optimización de conversión)</a>
         <a href="{{ root_prefix }}pages/mantenimiento-web">Mantenimiento web</a>
-        <a href="{{ root_prefix }}pages/gestion-de-redes-sociales">Gestión de redes sociales</a>
+        {% if social_page != blank %}
+          <a href="{{ social_page.url }}">Gestión de redes sociales</a>
+        {% endif %}
       </div>
     </details>
 

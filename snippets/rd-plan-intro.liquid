@@ -1,0 +1,52 @@
+{% doc %}
+  Título y descripción del plan. Se prioriza el contenido de catálogo.
+  @param {object} section - Sección de producto
+  @param {object} product - Producto actual
+  @param {string} heading_tag - Etiqueta de título
+  @param {string} body_tag - Etiqueta de texto
+  @param {string} esencial_handle - Identificador Esencial
+  @param {string} crecimiento_handle - Identificador Crecimiento
+  @param {string} pro_handle - Identificador Pro
+{% enddoc %}
+{%- liquid
+  assign fallback_lead = section.settings.fallback_lead
+  assign plan_badge = section.settings.badge
+  if template.suffix == blank
+    unless product.handle == crecimiento_handle
+      assign plan_badge = nil
+    endunless
+    case product.handle
+      when crecimiento_handle
+        assign fallback_lead = section.settings.fallback_lead
+      when esencial_handle
+        assign fallback_lead = section.settings.esencial_lead
+      when pro_handle
+        assign fallback_lead = section.settings.pro_lead
+      when 'gestion-de-hosting-y-dominio'
+        assign fallback_lead = section.settings.hosting_lead
+      else
+        assign fallback_lead = nil
+    endcase
+  endif
+-%}
+<div class="pdp-title-row">
+  <{{ heading_tag }} class="svc-title rd-t-{{ heading_tag }}">
+    {%- assign title_words = product.title | split: ' ' -%}
+    {%- for w in title_words -%}
+      {%- if forloop.last -%}
+        <span class="chrome-acc">{{ w | escape }}</span>
+      {%- else -%}
+        {{ w | escape }}{{ ' ' }}
+      {%- endif -%}
+    {%- endfor -%}
+  </{{ heading_tag }}>
+  {%- if plan_badge != blank -%}
+    <span class="pdp-badge">{{ plan_badge | escape }}</span>
+  {%- endif -%}
+</div>
+
+{%- if product.description != blank -%}
+  <div class="lede pdp-lead rd-t-{{ body_tag }}">{{ product.description }}</div>
+{%- elsif fallback_lead != blank -%}
+  <{{ body_tag }} class="lede pdp-lead rd-t-{{ body_tag }} rd-text-block">{{ fallback_lead }}</{{ body_tag }}>
+{%- endif -%}

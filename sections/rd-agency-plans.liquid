@@ -1,0 +1,144 @@
+<section class="ag ag-deals" id="planes">
+  <div class="ag-wrap">
+    <h2>{{ section.settings.heading | escape }}</h2>
+    <p>{{ section.settings.body | escape }}</p>
+    {% assign plans = section.blocks | where: 'type', 'plan' %}
+    {% for block in plans %}
+      <article class="ag-deal{% if block.settings.featured %} ag-featured{% endif %}" {{ block.shopify_attributes }}>
+        <div>
+          <small>0{{ forloop.index }} / {{ block.settings.price_text | escape }}{{ block.settings.period | escape }} · {{ block.settings.cadence_note | escape }}</small>
+          <h3>{{ block.settings.name | escape }}</h3>
+          <p>{{ block.settings.description }}</p>
+        </div>
+        <ul>
+          {% assign items = block.settings.features | split: '|' %}
+          {% for item in items %}<li>{{ item | escape }}</li>{% endfor %}
+        </ul>
+        <a class="btn {% if block.settings.featured %}btn-solid{% else %}btn-glass{% endif %}" href="#cotizar" data-agency-plan="{{ block.settings.name | escape }}">{{ block.settings.cta_label | escape }} ↗</a>
+      </article>
+    {% endfor %}
+    {% assign comparisons = section.blocks | where: 'type', 'comparison' %}
+    {% if comparisons.size > 0 %}
+      <details class="ag-entry ag-compare">
+        <summary>Comparar con equipo propio o freelancers</summary>
+        {% for block in comparisons %}
+          <div class="ag-matrix" {{ block.shopify_attributes }}>
+            <h3>{{ block.settings.title | escape }}</h3>
+            <p><strong>{{ section.settings.custom | escape }}</strong>{{ block.settings.custom | escape }}</p>
+            <p><strong>{{ section.settings.agency | escape }}</strong>{{ block.settings.agency | escape }}</p>
+          </div>
+        {% endfor %}
+      </details>
+    {% endif %}
+    <p>{{ section.settings.note | escape }}</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Agencias · Modalidades",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título"
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Descripción"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Nota"
+    },
+    {
+      "type": "text",
+      "id": "custom",
+      "label": "Primera opción"
+    },
+    {
+      "type": "text",
+      "id": "agency",
+      "label": "Segunda opción"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "plan",
+      "name": "Modalidad",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Nombre"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "description",
+          "label": "Resumen"
+        },
+        {
+          "type": "textarea",
+          "id": "features",
+          "label": "Prestaciones separadas por |"
+        },
+        {
+          "type": "text",
+          "id": "cta_label",
+          "label": "Acción"
+        },
+        {
+          "type": "checkbox",
+          "id": "featured",
+          "label": "Destacar",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "price_text",
+          "label": "Precio"
+        },
+        {
+          "type": "text",
+          "id": "period",
+          "label": "Periodo"
+        },
+        {
+          "type": "text",
+          "id": "cadence_note",
+          "label": "Condiciones"
+        }
+      ]
+    },
+    {
+      "type": "comparison",
+      "name": "Comparación",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Criterio"
+        },
+        {
+          "type": "textarea",
+          "id": "custom",
+          "label": "Equipo interno"
+        },
+        {
+          "type": "textarea",
+          "id": "agency",
+          "label": "Ruiz Digital"
+        }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  }
+}
+{% endschema %}

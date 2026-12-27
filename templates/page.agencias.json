@@ -1,0 +1,461 @@
+{
+  "sections": {
+    "hero": {
+      "type": "rd-agency-hero",
+      "settings": {
+        "heading": "Tu agencia.",
+        "accent": "Nuestro código.",
+        "body": "Desarrollamos y mantenemos sitios Shopify y WordPress bajo tu marca. Tú llevas la relación con el cliente. Nosotros nos encargamos de la parte técnica.",
+        "cta": "Cotizar una alianza",
+        "more": "Ver modalidades"
+      },
+      "blocks": {
+        "work_1": {
+          "type": "work",
+          "settings": {
+            "title": "Cucuyo Home",
+            "slug": "cucuyo"
+          }
+        },
+        "work_2": {
+          "type": "work",
+          "settings": {
+            "title": "AMH Growth",
+            "slug": "amh"
+          }
+        },
+        "work_3": {
+          "type": "work",
+          "settings": {
+            "title": "NEO4IC",
+            "slug": "neo4ic"
+          }
+        }
+      },
+      "block_order": [
+        "work_1",
+        "work_2",
+        "work_3"
+      ]
+    },
+    "operation": {
+      "type": "rd-agency-operation",
+      "settings": {
+        "heading": "Qué puedes delegar",
+        "audience": "¿Para quién?",
+        "body": "Para agencias de marketing, publicidad y branding, y consultoras de EE. UU., España y Latinoamérica que necesitan desarrollar webs y tiendas sin ampliar su plantilla."
+      },
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "title": "Marca blanca y confidencialidad",
+            "body": "Firmamos un acuerdo de confidencialidad antes de recibir accesos o documentación.",
+            "detail": "Tu agencia conserva la relación con el cliente y firma la entrega."
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "title": "Una bolsa de horas para varias cuentas",
+            "body": "Decide cada semana qué cliente necesita una landing, ajustes de conversión o mantenimiento.",
+            "detail": "Al cierre del mes recibes el desglose por cuenta."
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "title": "De Figma a Shopify o WordPress",
+            "body": "Convertimos tus diseños en temas Liquid y secciones editables de Shopify OS 2.0 o en páginas de WordPress con Elementor.",
+            "detail": "También hacemos migraciones, tiendas WooCommerce y ajustes de carrito."
+          }
+        },
+        "item_4": {
+          "type": "item",
+          "settings": {
+            "title": "Mantenimiento y control de calidad",
+            "body": "Supervisamos la disponibilidad, verificamos copias de seguridad y atendemos incidencias.",
+            "detail": "Antes de publicar revisamos la velocidad y probamos los flujos en pantallas de 320 a 1440 px."
+          }
+        },
+        "item_5": {
+          "type": "item",
+          "settings": {
+            "title": "Estimaciones en 24–48 horas hábiles",
+            "body": "Te enviamos el alcance técnico, las horas previstas y un calendario de entrega.",
+            "detail": "Así puedes preparar el presupuesto para tu cliente."
+          }
+        },
+        "item_6": {
+          "type": "item",
+          "settings": {
+            "title": "Coordinación con tu equipo",
+            "body": "Trabajamos con tu responsable de proyecto en Slack, ClickUp, Notion, Trello o Asana.",
+            "detail": "Si necesitas que participemos en una reunión con tu cliente, lo acordamos contigo."
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4",
+        "item_5",
+        "item_6"
+      ]
+    },
+    "plans": {
+      "type": "rd-agency-plans",
+      "settings": {
+        "heading": "Tres formas de colaborar",
+        "body": "Sin tarifas rígidas ni permanencia forzosa. Facturación clara en USD por PayPal o link de pago.",
+        "note": "Ajustamos el volumen de horas o alcance cerrado según la cartera activa de tu agencia antes de empezar.",
+        "custom": "Equipo in-house / Freelancers",
+        "agency": "Ruiz Digital White-Label"
+      },
+      "blocks": {
+        "plan_1": {
+          "type": "plan",
+          "settings": {
+            "name": "Bolsa mensual",
+            "description": "<strong>Flexibilidad multi-sitio.</strong> Bloque de horas mensuales para mejoras, landings y mantenimiento de tu cartera.",
+            "features": "Bolsa compartida entre varios clientes|Backups, monitoreo y actualizaciones|Estimación previa en cada requerimiento|Reporte de horas al cierre de mes",
+            "cta_label": "Cotizar bolsa mensual",
+            "featured": false,
+            "price_text": "Por horas",
+            "period": "/mes",
+            "cadence_note": "Bloques multi-sitio"
+          }
+        },
+        "plan_2": {
+          "type": "plan",
+          "settings": {
+            "name": "Partner continuo",
+            "description": "<strong>Tu brazo técnico dedicado.</strong> Capacidad mensual reservada para construir, optimizar y escalar cuentas.",
+            "features": "Prioridad garantizada en entregas|Shopify OS 2.0, WordPress y CRO|Integración en Slack, ClickUp o Notion|Revisión mensual y desglose por cuenta",
+            "cta_label": "Solicitar alianza continua",
+            "featured": true,
+            "price_text": "A medida",
+            "period": "/mes",
+            "cadence_note": "Retainer white-label"
+          }
+        },
+        "plan_3": {
+          "type": "plan",
+          "settings": {
+            "name": "Proyectos por alcance",
+            "description": "<strong>Entregas llave en mano.</strong> Tiendas Shopify desde cero, temas a medida o webs completas bajo tu marca.",
+            "features": "Presupuesto cerrado antes de arrancar|Maquetación pixel-perfect desde Figma|Staging privado y QA multi-dispositivo|Entrega lista para tu cliente final",
+            "cta_label": "Cotizar proyecto",
+            "featured": false,
+            "price_text": "Consultar",
+            "period": " · Por alcance",
+            "cadence_note": "Propuesta en 24–48 h"
+          }
+        },
+        "comparison_4": {
+          "type": "comparison",
+          "settings": {
+            "title": "Alcance",
+            "custom": "Costos fijos altos o disponibilidad incierta entre proyectos; curva de aprendizaje en cada plataforma.",
+            "agency": "Shopify OS 2.0, WordPress, WooCommerce, CRO y soporte continuo bajo demanda en un solo partner."
+          }
+        },
+        "comparison_5": {
+          "type": "comparison",
+          "settings": {
+            "title": "Pago",
+            "custom": "Salarios, cargas laborales o múltiples facturas dispersas sin previsibilidad.",
+            "agency": "Bolsa mensual a medida, retainer continuo o presupuesto cerrado por proyecto en USD."
+          }
+        },
+        "comparison_6": {
+          "type": "comparison",
+          "settings": {
+            "title": "Ideal para",
+            "custom": "Agencias con flujo constante para sostener nómina técnica dedicada todo el año.",
+            "agency": "Agencias de marketing, branding y paid media que escalan entregas sin inflar estructura."
+          }
+        },
+        "comparison_7": {
+          "type": "comparison",
+          "settings": {
+            "title": "Entregables",
+            "custom": "Dependencia de una sola persona, entregas variables y QA sin estandarizar.",
+            "agency": "Código propio editable, pruebas en staging, NDA firmado y reporte de horas al cierre de mes."
+          }
+        }
+      },
+      "block_order": [
+        "plan_1",
+        "plan_2",
+        "plan_3",
+        "comparison_4",
+        "comparison_5",
+        "comparison_6",
+        "comparison_7"
+      ]
+    },
+    "process": {
+      "type": "rd-agency-process",
+      "settings": {
+        "heading": "Del encargo a la entrega",
+        "quality": "El trabajo detrás de tu marca",
+        "lead": "Top Rated en Upwork · 96% Job Success.",
+        "body": "Trabajamos como socio técnico de agencias y marcas en EE. UU., España y LATAM con código limpio, entregas puntuales y total discreción comercial.",
+        "tag": "Mérida, Venezuela · Remoto EE. UU., España y LATAM"
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Alineación y NDA",
+            "body": "Firmamos confidencialidad, revisamos tu cartera o proyecto piloto y definimos modalidad y tarifa."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Integración en tu flujo",
+            "body": "Nos sumamos a tu Slack, ClickUp, Notion, Trello o Asana con canal directo y cero fricción."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Ejecución en staging y QA",
+            "body": "Desarrollamos en entorno de pruebas bajo tu marca y validamos velocidad, responsive y flujos antes de publicar."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "Entrega y reporte mensual",
+            "body": "Publicamos sin contratiempos y recibes un detalle claro de horas consumidas y próximos hitos."
+          }
+        },
+        "quality_5": {
+          "type": "quality",
+          "settings": {
+            "title": "Código nativo OS 2.0 y Elementor limpio",
+            "body": "Construimos temas Shopify en Liquid puro y sitios WordPress sin bloat ni deuda técnica que frene las campañas de tus clientes."
+          }
+        },
+        "quality_6": {
+          "type": "quality",
+          "settings": {
+            "title": "Velocidad real que cuida tu ROAS",
+            "body": "Cada landing y tienda se optimiza para Core Web Vitals, reduciendo rebotes en tráfico pago y protegiendo la conversión."
+          }
+        },
+        "quality_7": {
+          "type": "quality",
+          "settings": {
+            "title": "Experiencia multi-industria comprobada",
+            "body": "Más de 15 sitios y tiendas reales entregadas para marcas B2B, ecommerce, salud, educación e interiorismo en EE. UU., España y LATAM."
+          }
+        },
+        "quality_8": {
+          "type": "quality",
+          "settings": {
+            "title": "Trato directo con quien ejecuta",
+            "body": "Sin intermediarios ni capas burocráticas: hablas directo con el equipo senior que escribe el código y responde por cada entrega."
+          }
+        },
+        "stat_9": {
+          "type": "stat",
+          "settings": {
+            "value": "96%",
+            "label": "Job Success en Upwork"
+          }
+        },
+        "stat_10": {
+          "type": "stat",
+          "settings": {
+            "value": "15+",
+            "label": "Tiendas y webs entregadas"
+          }
+        },
+        "stat_11": {
+          "type": "stat",
+          "settings": {
+            "value": "3+ años",
+            "label": "Con agencias de EE. UU. y España"
+          }
+        },
+        "stat_12": {
+          "type": "stat",
+          "settings": {
+            "value": "100%",
+            "label": "White-label bajo NDA"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "quality_5",
+        "quality_6",
+        "quality_7",
+        "quality_8",
+        "stat_9",
+        "stat_10",
+        "stat_11",
+        "stat_12"
+      ]
+    },
+    "faq": {
+      "type": "rd-service-faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "¿Firman NDA y trabajan 100% en marca blanca?",
+            "answer": "Sí. Firmamos el acuerdo antes de recibir accesos o documentación. Usamos la identidad de tu agencia en el desarrollo y las entregas. Solo hablamos con tus clientes si nos lo pides y nunca les ofrecemos nuestros servicios."
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "¿Cómo funciona la bolsa de horas multi-sitio?",
+            "answer": "Contratas un bloque mensual de horas y tu equipo decide en qué cuentas se usan cada semana: una landing urgente, ajustes CRO en Shopify o mantenimiento en varios WordPress. Al cierre del mes recibes un desglose por proyecto."
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "¿Hablan con nuestro cliente final o solo con nuestro equipo?",
+            "answer": "Por defecto la comunicación es 100% interna con tu Project Manager o dirección técnica. Si puntualmente necesitas que participemos en una llamada técnica con tu cliente bajo tu marca, también lo coordinamos."
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "¿Cómo se manejan los pagos y la facturación en USD?",
+            "answer": "Todos los acuerdos se cotizan en dólares estadounidenses (USD) mediante PayPal o link de pago directo, con detalle de horas o hitos aprobados antes de iniciar."
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "¿Qué tiempos de respuesta tienen y cómo cubren picos de trabajo?",
+            "answer": "Respondemos estimaciones de alcance en 24–48 horas hábiles. En modalidad Partner continuo cuentas con capacidad reservada para absorber lanzamientos y campañas sin hacer fila ni buscar freelancers de última hora."
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "¿Qué plataformas y tareas técnicas cubren?",
+            "answer": "Shopify (OS 2.0, temas Liquid a medida, migraciones, apps y checkout), WordPress y WooCommerce (Elementor limpio, velocidad y seguridad), además de auditorías y mejoras CRO orientadas a tráfico pago."
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "layout_style": "split_sticky",
+        "heading": "Preguntas frecuentes de agencias",
+        "heading_tag": "h2",
+        "subheading_tag": "h3",
+        "body_tag": "p"
+      }
+    },
+    "quote": {
+      "type": "rd-quote-band",
+      "settings": {
+        "color_scheme": "scheme-4",
+        "heading": "¿Qué proyecto quieres delegar?",
+        "subtitle": "Cuéntanos cuántos sitios gestionas y qué necesitas. Te enviaremos una estimación en 24–48 horas hábiles.",
+        "cta_label": "Hablar sobre alianza",
+        "form_title": "Cuéntanos sobre tu agencia",
+        "form_subtitle": "Comparte volumen de sitios, horas estimadas o el primer proyecto en Shopify o WordPress que quieres delegar.",
+        "success_title": "Solicitud recibida.",
+        "default_service": "Agencias / White-label",
+        "heading_tag": "h2",
+        "body_tag": "p"
+      }
+    },
+    "links": {
+      "type": "rd-service-links",
+      "blocks": {
+        "k1": {
+          "type": "service_link",
+          "settings": {
+            "title": "Desarrollo Shopify",
+            "url": "/pages/desarrollo-shopify"
+          }
+        },
+        "k2": {
+          "type": "service_link",
+          "settings": {
+            "title": "Temas Shopify a medida",
+            "url": "/pages/temas-shopify"
+          }
+        },
+        "k3": {
+          "type": "service_link",
+          "settings": {
+            "title": "Creación de páginas web",
+            "url": "/pages/creacion-de-paginas-web"
+          }
+        },
+        "k4": {
+          "type": "service_link",
+          "settings": {
+            "title": "Ecommerce",
+            "url": "/pages/ecommerce"
+          }
+        },
+        "k5": {
+          "type": "service_link",
+          "settings": {
+            "title": "CRO (optimización de conversión)",
+            "url": "/pages/cro-optimizacion-de-conversion"
+          }
+        },
+        "k6": {
+          "type": "service_link",
+          "settings": {
+            "title": "Mantenimiento web",
+            "url": "/pages/mantenimiento-web"
+          }
+        }
+      },
+      "block_order": [
+        "k1",
+        "k2",
+        "k3",
+        "k4",
+        "k5",
+        "k6"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "layout_style": "two_col_index",
+        "heading": "Servicios que puedes delegar en marca blanca",
+        "menu": "",
+        "heading_tag": "h2",
+        "subheading_tag": "h3",
+        "body_tag": "p"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "operation",
+    "plans",
+    "process",
+    "faq",
+    "quote",
+    "links"
+  ]
+}

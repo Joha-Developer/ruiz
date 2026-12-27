@@ -19,6 +19,9 @@
     <div class="svc-links-dir">
       {%- if section.settings.menu != blank and linklists[section.settings.menu].links.size > 0 -%}
         {%- for link in linklists[section.settings.menu].links -%}
+          {%- if link.url contains '/pages/gestion-de-redes-sociales' and pages['gestion-de-redes-sociales'] == blank -%}
+            {%- continue -%}
+          {%- endif -%}
           {%- unless link.current -%}
             {%- liquid
               assign visible_idx = visible_idx | plus: 1
@@ -33,6 +36,9 @@
         {%- endfor -%}
       {%- else -%}
         {%- for block in section.blocks -%}
+          {%- if block.settings.url contains '/pages/gestion-de-redes-sociales' and pages['gestion-de-redes-sociales'] == blank -%}
+            {%- continue -%}
+          {%- endif -%}
           {%- unless block.settings.url == page.url or block.settings.url == page_path -%}
             {%- liquid
               assign visible_idx = visible_idx | plus: 1

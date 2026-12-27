@@ -1,0 +1,132 @@
+<section class="ag ag-process" id="como-trabajamos">
+  <div class="ag-wrap">
+    <h2>{{ section.settings.heading | escape }}</h2>
+    <ol class="ag-four">
+      {% assign steps = section.blocks | where: 'type', 'step' %}
+      {% for block in steps %}
+        <li {{ block.shopify_attributes }}>
+          <small>0{{ forloop.index }}</small>
+          <h3>{{ block.settings.title | escape }}</h3>
+          <p>{{ block.settings.body | escape }}</p>
+        </li>
+      {% endfor %}
+    </ol>
+    <div class="ag-columns" id="por-que">
+      <h2>{{ section.settings.quality | escape }}</h2>
+      <div>
+        {% assign reasons = section.blocks | where: 'type', 'quality' %}
+        {% for block in reasons %}
+          <details class="ag-entry" {{ block.shopify_attributes }}>
+            <summary>{{ block.settings.title | escape }}</summary>
+            <p>{{ block.settings.body | escape }}</p>
+          </details>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  <div id="resultados" class="ag-paper">
+    <div class="ag-wrap">
+      <h2>{{ section.settings.lead | escape }}</h2>
+      <p>{{ section.settings.body | escape }}</p>
+      <dl class="ag-four">
+        {% assign stats = section.blocks | where: 'type', 'stat' %}
+        {% for block in stats %}
+          <div {{ block.shopify_attributes }}>
+            <dt>{{ block.settings.label | escape }}</dt>
+            <dd>{{ block.settings.value | escape }}</dd>
+          </div>
+        {% endfor %}
+      </dl>
+      <small>{{ section.settings.tag | escape }}</small>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Agencias · Proceso",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título"
+    },
+    {
+      "type": "text",
+      "id": "quality",
+      "label": "Calidad"
+    },
+    {
+      "type": "text",
+      "id": "lead",
+      "label": "Trayectoria"
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Descripción"
+    },
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "Ubicación"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Etapa",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Título"
+        },
+        {
+          "type": "textarea",
+          "id": "body",
+          "label": "Descripción"
+        }
+      ]
+    },
+    {
+      "type": "quality",
+      "name": "Calidad",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Título"
+        },
+        {
+          "type": "textarea",
+          "id": "body",
+          "label": "Descripción"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "name": "Resultado",
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Valor"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Etiqueta"
+        }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  }
+}
+{% endschema %}

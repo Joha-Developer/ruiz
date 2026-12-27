@@ -7,6 +7,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
 {%- liquid
+  assign title_lower = page_title | downcase
+  assign shop_lower = shop.name | downcase
   assign og_title = page_title | default: shop.name
   assign og_url = canonical_url | default: request.origin
   assign og_type = 'website'
@@ -22,10 +24,10 @@
 -%}
 
 <title>
-  {{- page_title -}}
+  {{- page_title | escape -}}
   {%- if current_tags %} &ndash; {{ current_tags | join: ', ' }}{% endif -%}
   {%- if current_page != 1 %} &ndash; {{ current_page }}{% endif -%}
-  {%- unless page_title contains shop.name %} | {{ shop.name }}{% endunless -%}
+  {%- unless title_lower contains shop_lower %} | {{ shop.name | escape }}{% endunless -%}
 </title>
 
 {%- if page_description != blank -%}

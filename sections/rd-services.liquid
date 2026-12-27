@@ -13,6 +13,9 @@
   {%- if section.blocks.size > 0 -%}
     <div class="rows">
       {%- for block in section.blocks -%}
+        {%- if block.settings.url contains '/pages/gestion-de-redes-sociales' and pages['gestion-de-redes-sociales'] == blank -%}
+          {%- continue -%}
+        {%- endif -%}
         <article class="row" {{ block.shopify_attributes }}>
           <{{ subheading_tag }} class="rd-subhead rd-t-{{ subheading_tag }}">{{ block.settings.title | escape }}</{{ subheading_tag }}>
           <{{ body_tag }} class="rd-t-{{ body_tag }} rd-text-block">{{ block.settings.description | escape }}</{{ body_tag }}>
