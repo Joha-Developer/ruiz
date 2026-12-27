@@ -1,14 +1,16 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
       "type": "rd-agency-hero",
-      "settings": {
-        "heading": "Tu agencia.",
-        "accent": "Nuestro código.",
-        "body": "Desarrollamos y mantenemos sitios Shopify y WordPress bajo tu marca. Tú llevas la relación con el cliente. Nosotros nos encargamos de la parte técnica.",
-        "cta": "Cotizar una alianza",
-        "more": "Ver modalidades"
-      },
       "blocks": {
         "work_1": {
           "type": "work",
@@ -36,15 +38,17 @@
         "work_1",
         "work_2",
         "work_3"
-      ]
+      ],
+      "settings": {
+        "heading": "Tu agencia.",
+        "accent": "Nuestro código.",
+        "body": "Desarrollamos y mantenemos sitios Shopify y WordPress bajo tu marca. Tú llevas la relación con el cliente. Nosotros nos encargamos de la parte técnica.",
+        "cta": "Cotizar una alianza",
+        "more": "Ver modalidades"
+      }
     },
     "operation": {
       "type": "rd-agency-operation",
-      "settings": {
-        "heading": "Qué puedes delegar",
-        "audience": "¿Para quién?",
-        "body": "Para agencias de marketing, publicidad y branding, y consultoras de EE. UU., España y Latinoamérica que necesitan desarrollar webs y tiendas sin ampliar su plantilla."
-      },
       "blocks": {
         "item_1": {
           "type": "item",
@@ -102,17 +106,15 @@
         "item_4",
         "item_5",
         "item_6"
-      ]
+      ],
+      "settings": {
+        "heading": "Qué puedes delegar",
+        "body": "Para agencias de marketing, publicidad y branding, y consultoras de EE. UU., España y Latinoamérica que necesitan desarrollar webs y tiendas sin ampliar su plantilla.",
+        "audience": "¿Para quién?"
+      }
     },
     "plans": {
       "type": "rd-agency-plans",
-      "settings": {
-        "heading": "Tres formas de colaborar",
-        "body": "Sin tarifas rígidas ni permanencia forzosa. Facturación clara en USD por PayPal o link de pago.",
-        "note": "Ajustamos el volumen de horas o alcance cerrado según la cartera activa de tu agencia antes de empezar.",
-        "custom": "Equipo in-house / Freelancers",
-        "agency": "Ruiz Digital White-Label"
-      },
       "blocks": {
         "plan_1": {
           "type": "plan",
@@ -149,7 +151,7 @@
             "cta_label": "Cotizar proyecto",
             "featured": false,
             "price_text": "Consultar",
-            "period": " · Por alcance",
+            "period": "· Por alcance",
             "cadence_note": "Propuesta en 24–48 h"
           }
         },
@@ -194,17 +196,17 @@
         "comparison_5",
         "comparison_6",
         "comparison_7"
-      ]
+      ],
+      "settings": {
+        "heading": "Tres formas de colaborar",
+        "body": "Sin tarifas rígidas ni permanencia forzosa. Facturación clara en USD por PayPal o link de pago.",
+        "note": "Ajustamos el volumen de horas o alcance cerrado según la cartera activa de tu agencia antes de empezar.",
+        "custom": "Equipo in-house / Freelancers",
+        "agency": "Ruiz Digital White-Label"
+      }
     },
     "process": {
       "type": "rd-agency-process",
-      "settings": {
-        "heading": "Del encargo a la entrega",
-        "quality": "El trabajo detrás de tu marca",
-        "lead": "Top Rated en Upwork · 96% Job Success.",
-        "body": "Trabajamos como socio técnico de agencias y marcas en EE. UU., España y LATAM con código limpio, entregas puntuales y total discreción comercial.",
-        "tag": "Mérida, Venezuela · Remoto EE. UU., España y LATAM"
-      },
       "blocks": {
         "step_1": {
           "type": "step",
@@ -304,7 +306,14 @@
         "stat_10",
         "stat_11",
         "stat_12"
-      ]
+      ],
+      "settings": {
+        "heading": "Del encargo a la entrega",
+        "quality": "El trabajo detrás de tu marca",
+        "lead": "Top Rated en Upwork · 96% Job Success.",
+        "body": "Trabajamos como socio técnico de agencias y marcas en EE. UU., España y LATAM con código limpio, entregas puntuales y total discreción comercial.",
+        "tag": "Mérida, Venezuela · Remoto EE. UU., España y LATAM"
+      }
     },
     "faq": {
       "type": "rd-service-faq",
@@ -383,70 +392,6 @@
         "heading_tag": "h2",
         "body_tag": "p"
       }
-    },
-    "links": {
-      "type": "rd-service-links",
-      "blocks": {
-        "k1": {
-          "type": "service_link",
-          "settings": {
-            "title": "Desarrollo Shopify",
-            "url": "/pages/desarrollo-shopify"
-          }
-        },
-        "k2": {
-          "type": "service_link",
-          "settings": {
-            "title": "Temas Shopify a medida",
-            "url": "/pages/temas-shopify"
-          }
-        },
-        "k3": {
-          "type": "service_link",
-          "settings": {
-            "title": "Creación de páginas web",
-            "url": "/pages/creacion-de-paginas-web"
-          }
-        },
-        "k4": {
-          "type": "service_link",
-          "settings": {
-            "title": "Ecommerce",
-            "url": "/pages/ecommerce"
-          }
-        },
-        "k5": {
-          "type": "service_link",
-          "settings": {
-            "title": "CRO (optimización de conversión)",
-            "url": "/pages/cro-optimizacion-de-conversion"
-          }
-        },
-        "k6": {
-          "type": "service_link",
-          "settings": {
-            "title": "Mantenimiento web",
-            "url": "/pages/mantenimiento-web"
-          }
-        }
-      },
-      "block_order": [
-        "k1",
-        "k2",
-        "k3",
-        "k4",
-        "k5",
-        "k6"
-      ],
-      "settings": {
-        "color_scheme": "scheme-2",
-        "layout_style": "two_col_index",
-        "heading": "Servicios que puedes delegar en marca blanca",
-        "menu": "",
-        "heading_tag": "h2",
-        "subheading_tag": "h3",
-        "body_tag": "p"
-      }
     }
   },
   "order": [
@@ -455,7 +400,6 @@
     "plans",
     "process",
     "faq",
-    "quote",
-    "links"
+    "quote"
   ]
 }
