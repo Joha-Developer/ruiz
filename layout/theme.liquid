@@ -26,6 +26,8 @@
 
     {{ 'Syne-VariableFont_wght.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
     {{ 'base.css' | asset_url | stylesheet_tag }}
+    {{ 'rd-services.css' | asset_url | stylesheet_tag }}
+    {{ 'rd-pdp-plans.css' | asset_url | stylesheet_tag }}
     {%- if template.name == 'page' and template.suffix == 'agencias' -%}
       {{ 'rd-agency.css' | asset_url | stylesheet_tag }}
     {%- endif -%}
