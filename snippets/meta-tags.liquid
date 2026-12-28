@@ -42,10 +42,20 @@
 <meta property="og:description" content="{{ og_description | escape }}">
 
 {%- if page_image -%}
-  <meta property="og:image" content="http:{{ page_image | image_url: width: 1200 }}">
-  <meta property="og:image:secure_url" content="https:{{ page_image | image_url: width: 1200 }}">
-  <meta property="og:image:width" content="{{ page_image.width }}">
-  <meta property="og:image:height" content="{{ page_image.height }}">
+  {%- assign og_image_url = page_image | image_url: width: 1200 -%}
+  <meta property="og:image" content="http:{{ og_image_url }}">
+  <meta property="og:image:secure_url" content="https:{{ og_image_url }}">
+  {%- if page_image.width > 0 and page_image.height > 0 -%}
+    {%- liquid
+      assign og_image_w = page_image.width | at_most: 1200
+      assign og_image_h = page_image.height | times: og_image_w | divided_by: page_image.width | round
+    -%}
+    {%- if og_image_w > 0 and og_image_h > 0 -%}
+      <meta property="og:image:width" content="{{ og_image_w }}">
+      <meta property="og:image:height" content="{{ og_image_h }}">
+    {%- endif -%}
+  {%- endif -%}
+  <meta name="twitter:image" content="https:{{ og_image_url }}">
 {%- endif -%}
 
 <meta name="twitter:card" content="summary_large_image">
@@ -57,6 +67,16 @@
     {{ product | structured_data }}
   </script>
 {%- elsif request.page_type == 'index' -%}
+  {%- liquid
+    assign loc_raw = settings.agency_location | default: 'Mérida, Venezuela' | strip
+    assign loc_parts = loc_raw | split: ','
+    assign schema_locality = loc_parts.first | default: 'Mérida' | strip
+    assign schema_country = loc_parts[1] | default: 'VE' | strip
+    assign schema_country_down = schema_country | downcase
+    if schema_country_down == 'venezuela' or schema_country_down == 've'
+      assign schema_country = 'VE'
+    endif
+  -%}
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -76,8 +96,8 @@
       "areaServed": ["España", "Latinoamérica"],
       "address": {
         "@type": "PostalAddress",
-        "addressLocality": "Mérida",
-        "addressCountry": "VE"
+        "addressLocality": {{ schema_locality | json }},
+        "addressCountry": {{ schema_country | json }}
       }
     }
   </script>

@@ -5,6 +5,8 @@
   assign showcase_src = showcase_file | asset_url
   assign showcase_h = 4104
   case showcase_file
+    when 'rd-full-cucuyo.webp', 'rd-full-cucuyo.png'
+      assign showcase_h = 5254
     when 'rd-full-amh.webp'
       assign showcase_h = 2733
     when 'rd-full-dolmians.webp'
@@ -21,9 +23,11 @@
   assign use_cucuyo_preview = false
   if section.settings.showcase_image != blank
     assign showcase_src = section.settings.showcase_image | image_url: width: 1440
-  elsif showcase_file == 'rd-full-cucuyo.png' and hero_layout == 'code_blueprint'
-    assign showcase_src = 'rd-full-cucuyo.webp' | asset_url
-    assign use_cucuyo_preview = true
+  elsif showcase_file == 'rd-full-cucuyo.webp' or showcase_file == 'rd-full-cucuyo.png'
+    if hero_layout == 'code_blueprint'
+      assign showcase_src = 'rd-full-cucuyo.webp' | asset_url
+      assign use_cucuyo_preview = true
+    endif
   endif
   assign heading_text = section.settings.heading | default: page.title
   assign h_words = heading_text | split: ' '
@@ -97,7 +101,7 @@
     </span>
     <span class="svc-viewport">
       {%- if section.settings.showcase_image != blank -%}
-        {{ section.settings.showcase_image | image_url: width: 1440 | image_tag: class: 'svc-shot', loading: 'eager', decoding: 'async', alt: shot_alt }}
+        {{ section.settings.showcase_image | image_url: width: 1440 | image_tag: class: 'svc-shot', loading: 'eager', decoding: 'async', fetchpriority: 'high', alt: shot_alt }}
       {%- elsif use_cucuyo_preview -%}
         {%- assign preview_sizes = '(max-width: 980px) calc(100vw - 40px), (max-width: 1400px) 50vw, 704px' -%}
         <picture>
@@ -118,6 +122,7 @@
             height="2275"
             loading="eager"
             decoding="async"
+            fetchpriority="high"
           >
         </picture>
       {%- else -%}
@@ -129,6 +134,7 @@
           height="{{ showcase_h }}"
           loading="eager"
           decoding="async"
+          fetchpriority="high"
         >
       {%- endif -%}
     </span>
@@ -346,7 +352,7 @@
             >
               <span class="svc-cg-canvas">
                 {%- if section.settings.showcase_image != blank -%}
-                  {{ section.settings.showcase_image | image_url: width: 1440 | image_tag: class: 'svc-shot', loading: 'eager', decoding: 'async', alt: shot_alt }}
+                  {{ section.settings.showcase_image | image_url: width: 1440 | image_tag: class: 'svc-shot', loading: 'eager', decoding: 'async', fetchpriority: 'high', alt: shot_alt }}
                 {%- else -%}
                   <img
                     class="svc-shot"
@@ -356,6 +362,7 @@
                     height="{{ showcase_h }}"
                     loading="eager"
                     decoding="async"
+                    fetchpriority="high"
                   >
                 {%- endif -%}
               </span>
