@@ -9,9 +9,17 @@
   assign agency_email = settings.agency_email | default: 'sebas.ruizdigital@gmail.com'
   assign agency_social = settings.agency_social | strip
   assign has_social_url = false
-  assign social_protocol = agency_social | slice: 0, 8
-  if social_protocol == 'https://'
+  assign is_social_handle = false
+  assign social_protocol_https = agency_social | slice: 0, 8
+  assign social_protocol_http = agency_social | slice: 0, 7
+  assign social_first_char = agency_social | slice: 0, 1
+  if social_protocol_https == 'https://' or social_protocol_http == 'http://'
     assign has_social_url = true
+  elsif social_first_char == '@'
+    assign social_handle = agency_social | remove_first: '@' | strip
+    if social_handle != blank
+      assign is_social_handle = true
+    endif
   endif
   assign heading_tag = section.settings.heading_tag | default: 'h4'
   assign body_tag = section.settings.body_tag | default: 'p'
@@ -53,6 +61,8 @@
           <div class="socials">
             {% if has_social_url %}
               <a href="{{ agency_social | escape }}" target="_blank" rel="noopener noreferrer">Perfil social ↗</a>
+            {% elsif is_social_handle %}
+              <a class="socials-handle" href="https://instagram.com/{{ social_handle | url_encode }}" target="_blank" rel="noopener noreferrer">{{ agency_social | escape }}</a>
             {% else %}
               <span class="socials-handle">{{ agency_social | escape }}</span>
             {% endif %}
