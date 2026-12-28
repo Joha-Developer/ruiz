@@ -175,19 +175,36 @@
       const mega = (targetId && d.getElementById(targetId)) || (navWrap && $('.mega', navWrap));
       if (!mega) return;
 
+      let hoverOpenedAt = 0;
+
       btn.addEventListener('click', (e) => {
         e.preventDefault();
         const isOpen = btn.classList.contains('is-open');
-        if (isOpen) closeAllMega();
-        else openMega(btn, mega);
+        if (isOpen) {
+          if (hoverOpenedAt && performance.now() - hoverOpenedAt < 500) {
+            hoverOpenedAt = 0;
+            return;
+          }
+          hoverOpenedAt = 0;
+          closeAllMega();
+        } else {
+          hoverOpenedAt = 0;
+          openMega(btn, mega);
+        }
       });
 
       btn.addEventListener('mouseenter', () => {
-        if (window.innerWidth >= 1101) openMega(btn, mega);
+        if (window.innerWidth >= 1101) {
+          if (!btn.classList.contains('is-open')) {
+            hoverOpenedAt = performance.now();
+          }
+          openMega(btn, mega);
+        }
       });
 
       btn.addEventListener('mouseleave', () => {
         if (window.innerWidth >= 1101) {
+          hoverOpenedAt = 0;
           closeTimer = setTimeout(() => closeAllMega(), 160);
         }
       });
