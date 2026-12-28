@@ -6,7 +6,8 @@
     "mobile_nav": "Navegación móvil",
     "main_nav": "Navegación principal",
     "breadcrumb": "Ruta de navegación",
-    "home": "Inicio"
+    "home": "Inicio",
+    "language_label": "Selector de idioma"
   },
   "cart": {
     "title": "Tu selección",

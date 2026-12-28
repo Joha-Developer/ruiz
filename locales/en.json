@@ -776,7 +776,8 @@
     "mobile_nav": "Mobile navigation",
     "main_nav": "Main navigation",
     "breadcrumb": "Breadcrumb navigation",
-    "home": "Home"
+    "home": "Home",
+    "language_label": "Language selector"
   },
   "cart": {
     "title": "Your selection",
@@ -819,6 +820,7 @@
     "submit": "Enter"
   },
   "not_found": {
+    "code": "404",
     "title": "We couldn't find this page",
     "description": "The link may have changed or is not yet published.",
     "cta": "Back to top"

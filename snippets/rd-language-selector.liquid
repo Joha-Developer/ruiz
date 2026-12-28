@@ -1,0 +1,42 @@
+{% doc %}
+  Renders a compact native Shopify localization language switcher (e.g. ES / EN)
+  compatible with Translate & Adapt. Only renders when more than 1 language is published.
+  @param {string} [context] - Placement identifier for unique form/element IDs ('header', 'mobile', 'footer')
+  @example
+  {% render 'rd-language-selector', context: 'header' %}
+{% enddoc %}
+{%- if localization.available_languages.size > 1 -%}
+  {%- assign lang_ctx = context | default: 'default' -%}
+  {%- assign form_id = 'rd-lang-form-' | append: lang_ctx | append: '-' | append: section.id -%}
+  {%- assign aria_label = 'general.language_label' | t -%}
+  {%- if aria_label contains 'translation missing' -%}
+    {%- if request.locale.iso_code == 'en' -%}
+      {%- assign aria_label = 'Language selector' -%}
+    {%- else -%}
+      {%- assign aria_label = 'Selector de idioma' -%}
+    {%- endif -%}
+  {%- endif -%}
+
+  {%- form 'localization', id: form_id, class: 'rd-lang-form' -%}
+    <div class="rd-lang-switch rd-lang-switch--{{ lang_ctx }}" role="group" aria-label="{{ aria_label | escape }}">
+      {%- for language in localization.available_languages -%}
+        {%- assign is_current = false -%}
+        {%- if language.iso_code == localization.language.iso_code -%}
+          {%- assign is_current = true -%}
+        {%- endif -%}
+        <button
+          type="submit"
+          name="locale_code"
+          value="{{ language.iso_code }}"
+          class="rd-lang-btn{% if is_current %} is-active{% endif %}"
+          lang="{{ language.iso_code }}"
+          hreflang="{{ language.iso_code }}"
+          aria-label="{{ language.endonym_name | capitalize | escape }}"
+          {% if is_current %}aria-current="true"{% endif %}
+        >
+          {{- language.iso_code | slice: 0, 2 | upcase -}}
+        </button>
+      {%- endfor -%}
+    </div>
+  {%- endform -%}
+{%- endif -%}

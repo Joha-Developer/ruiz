@@ -144,6 +144,7 @@
 
     <div class="foot-base">
       <span>© {{ 'now' | date: '%Y' }} {{ brand_name | escape }}. {{ agency_location | escape }}.</span>
+      {% render 'rd-language-selector', context: 'footer' %}
       <span class="foot-legal">
         <a href="{{ root_prefix }}#planes">Planes</a>
         <a href="{{ cta_url }}">Cotizar</a>

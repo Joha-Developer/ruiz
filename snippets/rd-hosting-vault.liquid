@@ -131,7 +131,7 @@
                 {%- endif -%}
 
                 {%- for sp_option in group.options -%}
-                  <p class="hp-muted vault-opt-caption">{{ sp_option.name | escape }}</p>
+                  <p class="hp-muted vault-opt-caption">{% render 'rd-sp-label', raw: sp_option.name, mode: 'heading' %}</p>
                 {%- endfor -%}
 
                 <div class="vault-pills">
@@ -158,7 +158,7 @@
                         {% if sp_alloc == nil %}disabled{% endif %}
                       >
                       <span class="v-pill-lbl">
-                        <span>{{ sp.name | escape }}</span>
+                        <span>{% render 'rd-sp-label', raw: sp.name %}</span>
                         <small class="tnum" data-sp-pill-price {% unless sp_is_prepaid %}hidden{% endunless %}>
                           {%- if sp_is_prepaid -%}
                             · {{ sp_alloc.per_delivery_price | money }}{{ price_unit_escaped }}

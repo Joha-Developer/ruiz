@@ -92,6 +92,8 @@
       </nav>
 
       <div class="nav-side">
+        {% render 'rd-language-selector', context: 'header' %}
+
         {%- if section.settings.show_cart != false -%}
           <a
             class="cart-trigger"
@@ -391,6 +393,7 @@
       <a href="{{ agencies.url }}">Agencias</a>
     {% endif %}
     <div class="sheet-quiet">
+      {% render 'rd-language-selector', context: 'mobile' %}
       {%- if section.settings.show_cart != false -%}
         <a
           href="{{ routes.cart_url }}"

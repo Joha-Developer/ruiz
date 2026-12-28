@@ -1896,6 +1896,44 @@
     updateVisibility();
   }
 
+  /* ---------- Digital-friendly Subscription App Embed Labels ---------- */
+  function setupSubscriptionCopyRewriter(scope = d) {
+    const isEn = (d.documentElement.lang || '').toLowerCase().startsWith('en');
+    const rewriteText = (raw) => {
+      const s = String(raw || '');
+      const lc = s.toLowerCase();
+      if (/frecuencia\s+de\s+entrega|delivery\s+frequency/i.test(s)) {
+        return isEn ? 'Billing cycle' : 'Modalidad de suscripción';
+      }
+      if (/entrega|deliver|every\s|cada\s/i.test(lc)) {
+        if (/12|año|anual|year|annual/i.test(lc)) return isEn ? 'Annual plan (12 months)' : 'Plan anual (12 meses)';
+        if (/6|semestr/i.test(lc)) return isEn ? 'Semi-annual plan (6 months)' : 'Plan semestral (6 meses)';
+        if (/3|trimestr|quarter/i.test(lc)) return isEn ? 'Quarterly plan (3 months)' : 'Plan trimestral (3 meses)';
+        if (/1|mes|month/i.test(lc)) return isEn ? 'Monthly plan' : 'Plan mensual';
+      }
+      return s;
+    };
+
+    const transformBlock = (root) => {
+      root.querySelectorAll('option, label, legend, span, p').forEach((el) => {
+        if (el.children.length > 0) return;
+        const orig = el.textContent;
+        const next = rewriteText(orig);
+        if (next && next !== orig) el.textContent = next;
+      });
+    };
+
+    $$('.subscriptions_app_embed_block', scope).forEach((blk) => {
+      if (blk.dataset.rdSpCopyBound === '1') return;
+      blk.dataset.rdSpCopyBound = '1';
+      transformBlock(blk);
+      if ('MutationObserver' in window) {
+        const obs = new MutationObserver(() => transformBlock(blk));
+        obs.observe(blk, { childList: true, subtree: true });
+      }
+    });
+  }
+
   function boot(scope = d) {
     setupCoreScroll();
     setupHeader(scope);
@@ -1909,6 +1947,7 @@
     setupAnchors(scope);
     setupCartDrawer();
     setupFloatingActions();
+    setupSubscriptionCopyRewriter(scope);
     bindResizeRefresh();
   }
 
