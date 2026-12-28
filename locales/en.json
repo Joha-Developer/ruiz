@@ -780,6 +780,54 @@
   },
   "cart": {
     "title": "Your selection",
-    "close": "Close cart"
+    "close": "Close cart",
+    "empty": "There are no plans in your selection yet.",
+    "continue": "View plans",
+    "subtotal": "Subtotal",
+    "checkout": "Go to pay",
+    "view_cart": "View details",
+    "remove": "Remove",
+    "quantity": "Quantity",
+    "one_time": "One-time purchase",
+    "plan_label": "Frequency",
+    "taxes_note": "Prices in USD. The final total is confirmed before payment."
+  },
+  "product": {
+    "add_to_cart": "I want this plan",
+    "adding": "Adding...",
+    "added": "Added to cart",
+    "sold_out": "Not available",
+    "unavailable": "Combination not available",
+    "purchase_options": "Purchase options",
+    "one_time_purchase": "One-time purchase",
+    "subscription_save": "Save {{ value }}"
+  },
+  "contact": {
+    "success": "We have received your request. We will respond shortly with your proposal and payment link.",
+    "error": "Review the marked fields before submitting."
+  },
+  "search": {
+    "title": "Search",
+    "placeholder": "Search services or plans...",
+    "submit": "Search",
+    "empty": "Type what you need to search for.",
+    "no_results": "No results found for \"{{ terms }}\"."
+  },
+  "password": {
+    "title": "Coming soon",
+    "label": "Password",
+    "submit": "Enter"
+  },
+  "not_found": {
+    "title": "We couldn't find this page",
+    "description": "The link may have changed or is not yet published.",
+    "cta": "Back to top"
+  },
+  "projects": {
+    "live_badge": "Live",
+    "preview_close": "Close full view",
+    "scroll_hint": "Scroll within the frame to view the full design.",
+    "prev": "Previous projects",
+    "next": "Next projects"
   }
 }
