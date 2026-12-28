@@ -619,13 +619,13 @@
         "type": "text",
         "id": "agency_email",
         "label": "t:settings_schema.brand.settings.agency_email.label",
-        "default": "[CORREO]"
+        "default": "sebas.ruizdigital@gmail.com"
       },
       {
         "type": "text",
         "id": "agency_social",
         "label": "t:settings_schema.brand.settings.agency_social.label",
-        "default": "[REDES]"
+        "default": "https://instagram.com/ruuiz.digital"
       },
       {
         "type": "select",

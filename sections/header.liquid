@@ -6,7 +6,7 @@
   assign cta_label = section.settings.cta_label | default: 'Pedir mi cotización'
   assign cta_url = section.settings.cta_url | default: '#cotizar'
   assign body_tag = section.settings.body_tag | default: 'p'
-  assign header_email = settings.agency_email | default: '[CORREO]'
+  assign header_email = settings.agency_email | default: 'sebas.ruizdigital@gmail.com'
   assign custom_menu = blank
   if section.settings.menu != blank and linklists[section.settings.menu].links.size > 0
     assign custom_menu = linklists[section.settings.menu].links
