@@ -1,8 +1,9 @@
 {% doc %}
   Translates physical-sounding Shopify Subscriptions labels ("Entregar cada mes", "Frecuencia de entrega")
-  into strategic digital-service subscription phrasing while preserving selling_plan IDs untouched.
-  @param {string} raw - Original selling plan name or option label
-  @param {string} [mode] - 'plan' (default) or 'heading'
+  and Spanish subscription group names into strategic digital-service phrasing in ES/EN,
+  while preserving selling_plan IDs untouched.
+  @param {string} raw - Original selling plan name, option label, or group name
+  @param {string} [mode] - 'plan' (default), 'heading', or 'group'
   @example
   {% render 'rd-sp-label', raw: sp.name %}
 {% enddoc %}
@@ -21,6 +22,20 @@
         assign out_label = 'Billing cycle'
       else
         assign out_label = 'Modalidad de suscripción'
+      endif
+    endif
+  elsif mode == 'group'
+    if is_en
+      if lc contains 'hosting' or lc contains 'dominio'
+        assign out_label = 'Hosting and domain management'
+      elsif lc contains 'esencial'
+        assign out_label = 'Web Maintenance - Essential'
+      elsif lc contains 'crecimiento'
+        assign out_label = 'Web Maintenance - Growth'
+      elsif lc contains 'pro' and lc contains 'mantenimiento'
+        assign out_label = 'Web Maintenance - Pro'
+      elsif lc contains 'mantenimiento'
+        assign out_label = 'Web Maintenance Plan'
       endif
     endif
   else

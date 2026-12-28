@@ -116,7 +116,7 @@
                 {% unless variant_group_ids contains group.id %}hidden{% endunless %}
               >
                 {%- if target_product.selling_plan_groups.size == 1 -%}
-                  <legend>{{ group.name | escape }}</legend>
+                  <legend>{% render 'rd-sp-label', raw: group.name, mode: 'group' %}</legend>
                 {%- else -%}
                   <label class="vault-mode-opt">
                     <input
@@ -126,7 +126,7 @@
                       {% if active_allocation != nil and active_allocation.selling_plan.group_id == group.id %}checked{% endif %}
                       {% unless variant_group_ids contains group.id %}disabled{% endunless %}
                     >
-                    <span>{{ group.name | escape }}</span>
+                    <span>{% render 'rd-sp-label', raw: group.name, mode: 'group' %}</span>
                   </label>
                 {%- endif -%}
 
@@ -176,23 +176,23 @@
           {%- assign p6 = current_variant.price | times: 6 -%}
           {%- assign p12 = current_variant.price | times: 12 -%}
           <fieldset class="vault-fs" data-pdp-period-fallback>
-            <legend>Frecuencia de facturación</legend>
+            <legend>{{ 'product.billing_cycle' | t }}</legend>
             <div class="vault-pills">
               <label class="v-pill">
                 <input type="radio" class="sr-only" name="period_months_choice" value="1" checked>
-                <span class="v-pill-lbl"><span>1 mes</span><small class="tnum" data-period-pill-price="1"> · {{ current_variant.price | money }}</small></span>
+                <span class="v-pill-lbl"><span>{{ 'product.period_1m' | t }}</span><small class="tnum" data-period-pill-price="1"> · {{ current_variant.price | money }}</small></span>
               </label>
               <label class="v-pill">
                 <input type="radio" class="sr-only" name="period_months_choice" value="3">
-                <span class="v-pill-lbl"><span>3 meses</span><small class="tnum" data-period-pill-price="3"> · {{ p3 | money }}</small></span>
+                <span class="v-pill-lbl"><span>{{ 'product.period_3m' | t }}</span><small class="tnum" data-period-pill-price="3"> · {{ p3 | money }}</small></span>
               </label>
               <label class="v-pill">
                 <input type="radio" class="sr-only" name="period_months_choice" value="6">
-                <span class="v-pill-lbl"><span>6 meses</span><small class="tnum" data-period-pill-price="6"> · {{ p6 | money }}</small></span>
+                <span class="v-pill-lbl"><span>{{ 'product.period_6m' | t }}</span><small class="tnum" data-period-pill-price="6"> · {{ p6 | money }}</small></span>
               </label>
               <label class="v-pill">
                 <input type="radio" class="sr-only" name="period_months_choice" value="12">
-                <span class="v-pill-lbl"><span>12 meses</span><small class="tnum" data-period-pill-price="12"> · {{ p12 | money }}</small></span>
+                <span class="v-pill-lbl"><span>{{ 'product.period_12m' | t }}</span><small class="tnum" data-period-pill-price="12"> · {{ p12 | money }}</small></span>
               </label>
             </div>
           </fieldset>
@@ -203,17 +203,17 @@
         {%- if section.settings.show_summary != false -%}
           <div class="vault-summary" data-pdp-summary aria-live="polite">
             <div class="vault-sum-row">
-              <span class="hp-muted">Pagas</span>
+              <span class="hp-muted">{{ 'product.you_pay' | t }}</span>
               <strong class="tnum" data-sum-monthly>{{ unit_price_shown | money }}{{ unit_suffix }}</strong>
             </div>
             <div class="vault-sum-row">
               <span class="hp-muted" data-sum-total-label>
                 {%- if initial_qty > 1 -%}
-                  Total del periodo ({{ initial_qty }} meses)
+                  {{ 'product.period_total_months' | t: count: initial_qty }}
                 {%- elsif active_allocation != nil -%}
-                  Total del periodo
+                  {{ 'product.period_total' | t }}
                 {%- else -%}
-                  Total del periodo (1 mes)
+                  {{ 'product.period_total_1m' | t }}
                 {%- endif -%}
               </span>
               <strong class="tnum vault-total-val" data-sum-total>{{ ssr_total_price | money }}</strong>
@@ -258,67 +258,67 @@
       {%- endform -%}
     {%- else -%}
       <div class="vault-form" data-pdp-fallback-vault>
-        <fieldset class="vault-fs">
-          <legend>Frecuencia de facturación</legend>
-          <div class="vault-pills">
-            <label class="v-pill">
-              <input
-                type="radio"
-                class="sr-only"
-                name="preview_months_{{ section.id }}"
-                value="1"
-                data-preview-months="1"
-                data-preview-total-val="{{ fb_total_1 | escape }}"
-                checked
-              >
-              <span class="v-pill-lbl"><span>1 mes</span><small class="tnum"> · {{ fb_total_1 | escape }}</small></span>
-            </label>
-            <label class="v-pill">
-              <input
-                type="radio"
-                class="sr-only"
-                name="preview_months_{{ section.id }}"
-                value="3"
-                data-preview-months="3"
-                data-preview-total-val="{{ fb_total_3 | escape }}"
-              >
-              <span class="v-pill-lbl"><span>3 meses</span><small class="tnum"> · {{ fb_total_3 | escape }}</small></span>
-            </label>
-            <label class="v-pill">
-              <input
-                type="radio"
-                class="sr-only"
-                name="preview_months_{{ section.id }}"
-                value="6"
-                data-preview-months="6"
-                data-preview-total-val="{{ fb_total_6 | escape }}"
-              >
-              <span class="v-pill-lbl"><span>6 meses</span><small class="tnum"> · {{ fb_total_6 | escape }}</small></span>
-            </label>
-            <label class="v-pill">
-              <input
-                type="radio"
-                class="sr-only"
-                name="preview_months_{{ section.id }}"
-                value="12"
-                data-preview-months="12"
-                data-preview-total-val="{{ fb_total_12 | escape }}"
-              >
-              <span class="v-pill-lbl"><span>12 meses</span><small class="tnum"> · {{ fb_total_12 | escape }}</small></span>
-            </label>
-          </div>
-        </fieldset>
+              <fieldset class="vault-fs">
+                <legend>{{ 'product.billing_cycle' | t }}</legend>
+                <div class="vault-pills">
+                  <label class="v-pill">
+                    <input
+                      type="radio"
+                      class="sr-only"
+                      name="preview_months_{{ section.id }}"
+                      value="1"
+                      data-preview-months="1"
+                      data-preview-total-val="{{ fb_total_1 | escape }}"
+                      checked
+                    >
+                    <span class="v-pill-lbl"><span>{{ 'product.period_1m' | t }}</span><small class="tnum"> · {{ fb_total_1 | escape }}</small></span>
+                  </label>
+                  <label class="v-pill">
+                    <input
+                      type="radio"
+                      class="sr-only"
+                      name="preview_months_{{ section.id }}"
+                      value="3"
+                      data-preview-months="3"
+                      data-preview-total-val="{{ fb_total_3 | escape }}"
+                    >
+                    <span class="v-pill-lbl"><span>{{ 'product.period_3m' | t }}</span><small class="tnum"> · {{ fb_total_3 | escape }}</small></span>
+                  </label>
+                  <label class="v-pill">
+                    <input
+                      type="radio"
+                      class="sr-only"
+                      name="preview_months_{{ section.id }}"
+                      value="6"
+                      data-preview-months="6"
+                      data-preview-total-val="{{ fb_total_6 | escape }}"
+                    >
+                    <span class="v-pill-lbl"><span>{{ 'product.period_6m' | t }}</span><small class="tnum"> · {{ fb_total_6 | escape }}</small></span>
+                  </label>
+                  <label class="v-pill">
+                    <input
+                      type="radio"
+                      class="sr-only"
+                      name="preview_months_{{ section.id }}"
+                      value="12"
+                      data-preview-months="12"
+                      data-preview-total-val="{{ fb_total_12 | escape }}"
+                    >
+                    <span class="v-pill-lbl"><span>{{ 'product.period_12m' | t }}</span><small class="tnum"> · {{ fb_total_12 | escape }}</small></span>
+                  </label>
+                </div>
+              </fieldset>
 
         <div class="subscriptions_app_embed_block"></div>
 
         {%- if section.settings.show_summary != false -%}
           <div class="vault-summary" aria-live="polite">
             <div class="vault-sum-row">
-              <span class="hp-muted">Pagas</span>
+              <span class="hp-muted">{{ 'product.you_pay' | t }}</span>
               <strong class="tnum" data-preview-monthly>{{ fallback_price_raw | escape }}{{ unit_suffix }}</strong>
             </div>
             <div class="vault-sum-row">
-              <span class="hp-muted" data-preview-total-label>Total del periodo (1 mes)</span>
+              <span class="hp-muted" data-preview-total-label>{{ 'product.period_total_1m' | t }}</span>
               <strong class="tnum vault-total-val" data-preview-total>{{ fb_total_1 | escape }}</strong>
             </div>
           </div>

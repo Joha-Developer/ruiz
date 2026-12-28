@@ -1900,10 +1900,17 @@
   function setupSubscriptionCopyRewriter(scope = d) {
     const isEn = (d.documentElement.lang || '').toLowerCase().startsWith('en');
     const rewriteText = (raw) => {
-      const s = String(raw || '');
+      const s = String(raw || '').trim();
       const lc = s.toLowerCase();
       if (/frecuencia\s+de\s+entrega|delivery\s+frequency/i.test(s)) {
         return isEn ? 'Billing cycle' : 'Modalidad de suscripción';
+      }
+      if (isEn) {
+        if (/gesti[oó]n\s+de\s+hosting/i.test(lc)) return 'Hosting and domain management';
+        if (/mantenimiento\s+web.*esencial/i.test(lc)) return 'Web Maintenance - Essential';
+        if (/mantenimiento\s+web.*crecimiento/i.test(lc)) return 'Web Maintenance - Growth';
+        if (/mantenimiento\s+web.*pro/i.test(lc)) return 'Web Maintenance - Pro';
+        if (/mantenimiento\s+web/i.test(lc)) return 'Web Maintenance Plan';
       }
       if (/entrega|deliver|every\s|cada\s/i.test(lc)) {
         if (/12|año|anual|year|annual/i.test(lc)) return isEn ? 'Annual plan (12 months)' : 'Plan anual (12 meses)';
@@ -1911,7 +1918,7 @@
         if (/3|trimestr|quarter/i.test(lc)) return isEn ? 'Quarterly plan (3 months)' : 'Plan trimestral (3 meses)';
         if (/1|mes|month/i.test(lc)) return isEn ? 'Monthly plan' : 'Plan mensual';
       }
-      return s;
+      return raw;
     };
 
     const transformBlock = (root) => {
@@ -1923,7 +1930,7 @@
       });
     };
 
-    $$('.subscriptions_app_embed_block', scope).forEach((blk) => {
+    $$('.subscriptions_app_embed_block, .buy-subs, .vault-subs', scope).forEach((blk) => {
       if (blk.dataset.rdSpCopyBound === '1') return;
       blk.dataset.rdSpCopyBound = '1';
       transformBlock(blk);

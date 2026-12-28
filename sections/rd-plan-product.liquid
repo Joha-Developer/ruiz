@@ -51,6 +51,9 @@
   assign initial_qty = initial_months
   assign ssr_total_price = display_price | times: initial_qty
   assign price_unit = section.settings.price_unit | strip
+  if price_unit == '/mes' and request.locale.iso_code == 'en'
+    assign price_unit = 'product.month_unit' | t
+  endif
   assign price_unit_escaped = price_unit | escape
   assign unit_suffix = ''
   if price_unit != blank
@@ -134,20 +137,20 @@
       {%- endif -%}
 
       {%- if section.settings.show_plan_switcher != false and hosting == false -%}
-        <nav class="seg-row" aria-label="Cambiar de plan">
+        <nav class="seg-row" aria-label="{{ 'product.switch_plan' | t }}">
           <div class="seg glass">
             <a
               href="{{ p_esencial.url | default: default_esencial_url }}"
               {% if product.handle == esencial_handle %}class="on" aria-current="page"{% endif %}
-            >Esencial</a>
+            >{{ 'product.plan_essential' | t }}</a>
             <a
               href="{{ p_crecimiento.url | default: default_crecimiento_url }}"
               {% if product.handle == crecimiento_handle %}class="on" aria-current="page"{% endif %}
-            >Crecimiento</a>
+            >{{ 'product.plan_growth' | t }}</a>
             <a
               href="{{ p_pro.url | default: default_pro_url }}"
               {% if product.handle == pro_handle %}class="on" aria-current="page"{% endif %}
-            >Pro</a>
+            >{{ 'product.plan_pro' | t }}</a>
           </div>
         </nav>
       {%- endif -%}
@@ -232,7 +235,7 @@
             <div class="pdp-subhead">
               <h2>{{ section.settings.projects_heading | escape }}</h2>
               <a class="see-all" href="{{ routes.root_url }}#proyectos">
-                <span>Ver todos los proyectos</span>
+                <span>{{ 'product.see_all_projects' | t }}</span>
                 <span>→</span>
               </a>
             </div>
@@ -302,7 +305,7 @@
               {%- for block in step_blocks -%}
                 {%- assign step_num = forloop.index | prepend: '0' | slice: -2, 2 -%}
                 <li class="step glass is-active" {{ block.shopify_attributes }}>
-                  <span class="step-label tnum">Paso {{ step_num }}</span>
+                  <span class="step-label tnum">{{ 'product.step_label' | t: num: step_num }}</span>
                   <{{ subheading_tag }} class="rd-t-{{ subheading_tag }}">{{ block.settings.text | escape }}</{{ subheading_tag }}>
                 </li>
               {%- endfor -%}
@@ -432,7 +435,7 @@
               {%- for group in product.selling_plan_groups -%}
                 <fieldset class="buy-fs sub-group" data-group-id="{{ group.id }}" {% unless variant_group_ids contains group.id %}hidden{% endunless %}>
                   {%- if product.requires_selling_plan and product.selling_plan_groups.size == 1 -%}
-                    <legend>{{ group.name | escape }}</legend>
+                    <legend>{% render 'rd-sp-label', raw: group.name, mode: 'group' %}</legend>
                   {%- else -%}
                     <label class="sub-group-opt">
                       <input
@@ -442,7 +445,7 @@
                         {% if active_allocation != nil and active_allocation.selling_plan.group_id == group.id %}checked{% endif %}
                         {% unless variant_group_ids contains group.id %}disabled{% endunless %}
                       >
-                      <span>{{ group.name | escape }}</span>
+                      <span>{% render 'rd-sp-label', raw: group.name, mode: 'group' %}</span>
                     </label>
                   {%- endif -%}
 
@@ -494,15 +497,15 @@
           {%- if section.settings.show_summary != false -%}
             <div class="buy-summary" data-pdp-summary aria-live="polite">
               <div class="sum-row">
-                <span class="g-muted">Pagas</span>
+                <span class="g-muted">{{ 'product.you_pay' | t }}</span>
                 <strong class="tnum" data-sum-monthly>{{ unit_price_shown | money }}{{ unit_suffix }}</strong>
               </div>
               <div class="sum-row">
                 <span class="g-muted" data-sum-total-label>
                   {%- if initial_qty > 1 -%}
-                    Total del periodo ({{ initial_qty }} meses)
+                    {{ 'product.period_total_months' | t: count: initial_qty }}
                   {%- elsif active_allocation != nil -%}
-                    Total del periodo
+                    {{ 'product.period_total' | t }}
                   {%- else -%}
                     Total
                   {%- endif -%}
@@ -1044,15 +1047,16 @@
       const months = alloc ? extractMonths(alloc.name) : 1;
       const shouldMultiply = Boolean(multiplyEnabled && alloc && !alloc.isPrepaid && months > 1);
 
+      const isEnLocale = (document.documentElement.lang || '').toLowerCase().startsWith('en');
       const monthlyTxt = alloc ? (alloc.isPrepaid ? alloc.perDeliveryFormatted : alloc.priceFormatted) : v.priceFormatted;
       let totalTxt = alloc ? alloc.priceFormatted : v.priceFormatted;
-      let totalLabelTxt = alloc ? 'Total del periodo' : 'Total';
+      let totalLabelTxt = alloc ? (isEnLocale ? 'Period total' : 'Total del periodo') : 'Total';
 
       if (shouldMultiply) {
         setQuantity(months);
         const totalCents = alloc.priceCents * months;
         totalTxt = formatCents(totalCents, currency, alloc.priceFormatted || v.priceFormatted);
-        totalLabelTxt = `Total del periodo (${months} meses)`;
+        totalLabelTxt = isEnLocale ? `Period total (${months} months)` : `Total del periodo (${months} meses)`;
       } else {
         setQuantity(1);
       }

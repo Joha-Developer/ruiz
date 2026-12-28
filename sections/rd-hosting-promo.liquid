@@ -282,9 +282,9 @@
         <table class="hp-cmp-table">
           <thead>
             <tr>
-              <th scope="col">Criterio</th>
-              <th scope="col">Renovación tradicional post Kit Digital</th>
-              <th scope="col" class="is-rd-col">Ruiz Digital ($8 USD/mes)</th>
+              <th scope="col">{{ 'product.hosting_criterion' | t }}</th>
+              <th scope="col">{{ 'product.hosting_traditional' | t }}</th>
+              <th scope="col" class="is-rd-col">{{ 'product.hosting_ruiz_col' | t }}</th>
             </tr>
           </thead>
           <tbody>
@@ -339,7 +339,7 @@
       <div class="hp-sec-head hp-sec-head-split">
         <h2 class="hp-h2">{{ section.settings.projects_heading | escape }}</h2>
         <a class="hp-see-all" href="{{ routes.root_url }}#proyectos">
-          <span>Ver todos los proyectos</span>
+          <span>{{ 'product.see_all_projects' | t }}</span>
           <span aria-hidden="true">{% render 'rd-icon', name: 'arrow-right' %}</span>
         </a>
       </div>
@@ -559,11 +559,11 @@
 
   /* Zone 1: Asymmetric Split Hero + Sticky Vault */
   #rd-hp-{{ section.id }} .hp-zone-hero {
-    padding-top: clamp(112px, 11vw, 138px);
+    padding-top: clamp(132px, 13vw, 152px);
   }
   @media (max-width: 760px) {
     #rd-hp-{{ section.id }} .hp-zone-hero {
-      padding-top: clamp(96px, 16vw, 118px);
+      padding-top: clamp(104px, 17vw, 126px);
     }
   }
   #rd-hp-{{ section.id }} .hp-hero-grid {
@@ -1654,9 +1654,10 @@
       const months = Math.max(1, Number(checked.dataset.previewMonths || 1));
       const totalVal = checked.dataset.previewTotalVal || '';
       if (totalLabel) {
+        const isEnLocale = (document.documentElement.lang || '').toLowerCase().startsWith('en');
         totalLabel.textContent = months === 1
-          ? 'Total del periodo (1 mes)'
-          : `Total del periodo (${months} meses)`;
+          ? (isEnLocale ? 'Period total (1 month)' : 'Total del periodo (1 mes)')
+          : (isEnLocale ? `Period total (${months} months)` : `Total del periodo (${months} meses)`);
       }
       if (totalEl && totalVal) {
         totalEl.textContent = totalVal;
@@ -1890,20 +1891,23 @@
       const shouldMultiplyAlloc = Boolean(multiplyEnabled && alloc && !alloc.isPrepaid && months > 1);
       const shouldMultiplyFallback = Boolean(multiplyEnabled && !alloc && periodFallbackRadio && fallbackMonths > 1);
 
+      const isEnLocale = (document.documentElement.lang || '').toLowerCase().startsWith('en');
       const monthlyTxt = alloc ? (alloc.isPrepaid ? alloc.perDeliveryFormatted : alloc.priceFormatted) : v.priceFormatted;
       let totalTxt = alloc ? alloc.priceFormatted : v.priceFormatted;
-      let totalLabelTxt = alloc ? 'Total del periodo' : 'Total del periodo (1 mes)';
+      let totalLabelTxt = alloc
+        ? (isEnLocale ? 'Period total' : 'Total del periodo')
+        : (isEnLocale ? 'Period total (1 month)' : 'Total del periodo (1 mes)');
 
       if (shouldMultiplyAlloc) {
         setQuantity(months);
         const totalCents = alloc.priceCents * months;
         totalTxt = formatCents(totalCents, currency, alloc.priceFormatted || v.priceFormatted);
-        totalLabelTxt = `Total del periodo (${months} meses)`;
+        totalLabelTxt = isEnLocale ? `Period total (${months} months)` : `Total del periodo (${months} meses)`;
       } else if (shouldMultiplyFallback) {
         setQuantity(fallbackMonths);
         const totalCents = v.priceCents * fallbackMonths;
         totalTxt = formatCents(totalCents, currency, v.priceFormatted);
-        totalLabelTxt = `Total del periodo (${fallbackMonths} meses)`;
+        totalLabelTxt = isEnLocale ? `Period total (${fallbackMonths} months)` : `Total del periodo (${fallbackMonths} meses)`;
       } else {
         setQuantity(1);
       }
