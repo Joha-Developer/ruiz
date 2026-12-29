@@ -1,0 +1,54 @@
+{%- liquid
+  assign direct_email = settings.agency_email | default: 'sebas.ruizdigital@gmail.com'
+  assign booking_url = settings.calendly_url | strip
+  assign social = settings.agency_social | strip
+  assign social_prefix = social | slice: 0, 8
+  assign social_character = social | slice: 0, 1
+  assign social_url = ''
+  if social_prefix == 'https://'
+    assign social_url = social
+  elsif social_character == '@'
+    assign social_handle = social | remove_first: '@' | strip
+    if social_handle != blank
+      assign social_url = social_handle | url_encode | prepend: 'https://instagram.com/'
+    endif
+  endif
+-%}
+<aside class="rd-contact__channels" aria-labelledby="contact-channels">
+  <h2 id="contact-channels" tabindex="-1" class="rd-contact__label">{{ 'contact.page.channels' | t }}</h2>
+  <ul role="list">
+    {%- if booking_url != blank -%}
+      <li>
+        <a class="rd-contact__booking" href="{{ booking_url | escape }}">
+          <span>
+            <strong>{{ 'contact.page.book' | t }}</strong>
+            <small>{{ 'contact.page.book_detail' | t }}</small>
+          </span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </li>
+    {%- endif -%}
+    {%- if direct_email contains '@' -%}
+      <li>
+        <a href="mailto:{{ direct_email | escape }}">
+          <span>
+            <strong>{{ 'contact.page.email_label' | t }}</strong>
+            <small>{{ direct_email | escape }}</small>
+          </span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </li>
+    {%- endif -%}
+    {%- if social_url != blank -%}
+      <li>
+        <a href="{{ social_url | escape }}">
+          <span>
+            <strong>{{ 'contact.page.social' | t }}</strong>
+            {%- if social_character == '@' -%}<small>{{ social | escape }}</small>{%- endif -%}
+          </span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </li>
+    {%- endif -%}
+  </ul>
+</aside>

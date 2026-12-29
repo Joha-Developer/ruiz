@@ -1461,15 +1461,15 @@
         const emailVal = emailIn ? emailIn.value.trim() : '';
         const msgVal = msgIn ? msgIn.value.trim() : '';
 
-        const eSvc = svcChecks.length && !svcs.length ? 'Elige al menos un servicio para poder cotizar.' : '';
-        const eName = nameIn && !nameVal ? 'Falta tu nombre. Escríbelo para saber a quién dirigir la propuesta.' : '';
+        const eSvc = svcChecks.length && !svcs.length ? (errSvc?.dataset.error || 'Elige al menos un servicio para poder cotizar.') : '';
+        const eName = nameIn && !nameVal ? (errName?.dataset.error || 'Falta tu nombre. Escríbelo para saber a quién dirigir la propuesta.') : '';
         const eEmail = emailIn
           ? (!emailVal
-            ? 'Falta tu correo. Sin él no podemos enviarte la propuesta.'
-            : (emailRe.test(emailVal) ? '' : 'El formato del correo no es válido. Usa algo como nombre@tuempresa.com.'))
+            ? (errEmail?.dataset.missing || 'Falta tu correo. Sin él no podemos enviarte la propuesta.')
+            : (emailRe.test(emailVal) ? '' : (errEmail?.dataset.error || 'El formato del correo no es válido. Usa algo como nombre@tuempresa.com.')))
           : '';
         const eMsg = msgIn && msgVal.length < 10
-          ? 'Cuéntanos un poco más (mínimo 10 caracteres) para preparar una propuesta precisa.'
+          ? (errMsg?.dataset.error || 'Cuéntanos un poco más (mínimo 10 caracteres) para preparar una propuesta precisa.')
           : '';
 
         showErr(errSvc, null, eSvc);
@@ -1527,6 +1527,7 @@
           if (window.ScrollTrigger) ScrollTrigger.refresh();
         }
 
+        if (a.classList.contains('rd-contact__jump')) target.focus({ preventScroll: true });
         goTo(target, { offset: -86, duration: 1.05 });
       });
     });

@@ -1,0 +1,269 @@
+.rd-contact {
+  --contact-bg: #0e0e10;
+  --contact-text: #f2f2ee;
+  --contact-muted: #b9b9b2;
+  --contact-line: #39393d;
+  --contact-lime: #c6f432;
+  color: var(--contact-text);
+  background: var(--contact-bg);
+  scroll-margin-top: 100px;
+}
+
+.rd-contact__wrap {
+  display: grid;
+  grid-template-areas:
+    "intro form"
+    "channels form"
+    "content content";
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(36px, 7vw, 110px);
+  row-gap: clamp(32px, 4.5vw, 68px);
+  width: min(90%, var(--maxw, 1280px));
+  margin-inline: auto;
+  padding-block: clamp(142px, 12vw, 188px) clamp(60px, 8vw, 115px);
+}
+
+.rd-contact__intro { grid-area: intro; }
+.rd-contact__channels { grid-area: channels; }
+.rd-contact__content { grid-area: content; }
+
+.rd-contact .rd-contact__label {
+  color: var(--contact-muted);
+  font: 500 12px/1.5 var(--font-mono, monospace);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rd-contact__intro .rd-contact__label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rd-contact__intro .rd-contact__label::before {
+  content: "";
+  width: 22px;
+  height: 2px;
+  background: var(--contact-lime);
+}
+
+.rd-contact h1 {
+  margin-block: 20px 0;
+  color: inherit;
+  font: 680 clamp(43px, 5vw, 72px)/0.98 var(--font-syne, Syne, sans-serif);
+  letter-spacing: -0.061em;
+  text-wrap: initial;
+}
+
+.rd-contact h1 span {
+  display: block;
+  color: var(--contact-lime);
+}
+
+.rd-contact__lede {
+  max-width: 35ch;
+  margin-top: 24px;
+  color: var(--contact-muted);
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.55;
+}
+
+body:has(.rd-contact__booking) .rd-fab-calendly,
+.rd-contact__jump {
+  display: none;
+}
+
+#contact-channels { scroll-margin-top: 100px; }
+
+.rd-contact__channels ul {
+  margin: 12px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--contact-line);
+  list-style: none;
+}
+
+.rd-contact__channels li {
+  border-bottom: 1px solid var(--contact-line);
+}
+
+.rd-contact__channels a {
+  display: flex;
+  min-height: 67px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 4px;
+  color: inherit;
+  line-height: 1.35;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.rd-contact__channels a:hover strong,
+.rd-contact__channels a > span:last-child {
+  color: var(--contact-lime);
+}
+
+.rd-contact :is(.rd-contact__channels a, .rd-contact__jump):focus-visible {
+  outline: 2px solid var(--contact-lime);
+  outline-offset: 2px;
+}
+
+.rd-contact__channels strong,
+.rd-contact__channels small {
+  display: block;
+}
+
+.rd-contact__channels strong {
+  font-weight: 620;
+}
+
+.rd-contact__channels small {
+  margin-top: 4px;
+  color: var(--contact-muted);
+  font-size: 13px;
+}
+
+.rd-contact .rd-contact__form {
+  --line: #c5c5b8;
+  --acc: #364406;
+  --ink-on-acc: #fff;
+  --fg: #161713;
+  --input-bg: #fff;
+  --input-focus-bg: #fff;
+  --ink-2: #4b4d42;
+  --ink-3: #505246;
+  --subtle-border: #858675;
+  --subtle-fill: transparent;
+  --err: #a12725;
+  grid-area: form;
+  align-self: start;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(23px, 3.25vw, 46px);
+  border: 0;
+  border-top: 4px solid var(--contact-lime);
+  border-radius: 5px;
+  color: var(--fg);
+  background: #f2f2e9;
+  box-shadow: none;
+  scroll-margin-top: 100px;
+}
+
+.rd-contact #quote-form,
+.rd-contact .q-field input,
+.rd-contact .q-field textarea,
+.rd-contact .q-chip-opt input {
+  scroll-margin-block: 100px 70px;
+}
+
+.rd-contact .q-form { gap: 24px; }
+.rd-contact .q-head { display: block; padding-bottom: 20px; }
+.rd-contact .q-head h2,
+.rd-contact .q-success h2 {
+  margin: 0;
+  color: var(--fg);
+  font: 680 clamp(26px, 3vw, 38px)/1.07 var(--font-syne, Syne, sans-serif);
+  letter-spacing: -0.045em;
+}
+.rd-contact .q-head p { margin-top: 8px; }
+.rd-contact .q-fs legend,
+.rd-contact .q-field label {
+  color: var(--fg);
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.rd-contact .q-chips { gap: 8px; }
+.rd-contact .q-chip {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 5px;
+  white-space: normal;
+}
+
+.rd-contact .q-chip::before {
+  content: "";
+  display: inline-grid;
+  flex: 0 0 14px;
+  place-content: center;
+  width: 14px;
+  height: 14px;
+  margin-inline-end: 7px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+}
+
+.rd-contact input[type="radio"] + .q-chip::before { border-radius: 50%; }
+.rd-contact input:checked + .q-chip::before {
+  background: currentColor;
+  box-shadow: inset 0 0 0 2px var(--acc);
+}
+
+.rd-contact .q-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.rd-contact .q-input {
+  border-color: var(--subtle-border);
+  border-radius: 5px;
+}
+
+.rd-contact .q-input:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+
+.rd-contact .q-submit {
+  --fg: #f2f2ee;
+  --acc: #161713;
+  --ink-on-acc: #f2f2ee;
+  min-height: 48px;
+  border-radius: 5px;
+  white-space: normal;
+}
+
+.rd-contact .q-submit:focus-visible {
+  outline: 2px solid #161713;
+  outline-offset: 3px;
+}
+
+.rd-contact .q-success { color: var(--fg); }
+.rd-contact .q-success .q-success-mark { color: white; background: var(--acc); }
+
+@media (max-width: 920px) {
+  .rd-contact__wrap {
+    grid-template-areas: "intro" "form" "channels" "content";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    width: min(90%, 670px);
+    padding-top: clamp(112px, 16vw, 150px);
+  }
+
+  .rd-contact h1 { max-width: 12ch; }
+
+  .rd-contact__jump {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-top: 10px;
+    color: var(--contact-lime);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+@media (max-width: 520px) {
+  .rd-contact .q-grid { grid-template-columns: minmax(0, 1fr); }
+  .rd-contact h1 { font-size: clamp(41px, 11.5vw, 60px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rd-contact :is(a, button, input, textarea, .q-chip) { transition: none; }
+}

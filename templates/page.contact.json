@@ -1,27 +1,16 @@
 {
   "sections": {
-    "main": {
-      "type": "main-page",
-      "settings": {}
-    },
     "quote": {
       "type": "rd-quote-band",
       "settings": {
-        "color_scheme": "scheme-4",
-        "heading": "Hablemos de tu proyecto",
-        "subtitle": "Cuéntanos qué necesitas para tu web o tienda.",
-        "cta_label": "Formulario de contacto",
         "form_title": "Solicita una cotización",
-        "form_subtitle": "Elige los servicios que te interesan y deja tu mensaje.",
+        "form_subtitle": "Elige los servicios que te interesan y cuéntanos qué necesitas.",
         "success_title": "Solicitud recibida.",
-        "default_service": "",
-        "heading_tag": "h2",
-        "body_tag": "p"
+        "default_service": ""
       }
     }
   },
   "order": [
-    "main",
     "quote"
   ]
 }
