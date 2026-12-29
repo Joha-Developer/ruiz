@@ -508,7 +508,6 @@
             "tags": "Wordpress,Web a medida,Elementor",
             "url": "aliciagonzalezpsicologia.com",
             "asset_slug": "alicia",
-            "placement": "stack",
             "image": "shopify://shop_images/alicia_psicologia_elementor.png"
           }
         },
@@ -520,8 +519,7 @@
             "category": "Shopify",
             "tags": "Shopify,Rediseño,CRO",
             "url": "neo4ic.com",
-            "asset_slug": "neo4ic",
-            "placement": "stack"
+            "asset_slug": "neo4ic"
           }
         },
         "proj_3": {
@@ -533,7 +531,6 @@
             "tags": "Shopify,Suscripciones,CRO",
             "url": "dailymelt.com",
             "asset_slug": "dailymelt",
-            "placement": "stack",
             "image": "shopify://shop_images/daily_melt.png"
           }
         },
@@ -546,7 +543,6 @@
             "tags": "Wordpress,Mantenimiento,Elementor",
             "url": "vimly.com",
             "asset_slug": "",
-            "placement": "rail",
             "image": "shopify://shop_images/vimly.png"
           }
         },
@@ -559,7 +555,6 @@
             "tags": "Shopify,Catálogo,SEO",
             "url": "schar.mx",
             "asset_slug": "schar",
-            "placement": "rail",
             "image": "shopify://shop_images/schar.png"
           }
         },
@@ -572,7 +567,6 @@
             "tags": "Shopify,Tienda DTC,Liquid",
             "url": "aiklo.com",
             "asset_slug": "aiklo",
-            "placement": "rail",
             "image": "shopify://shop_images/aiklo.png"
           }
         },
@@ -585,7 +579,6 @@
             "tags": "Shopify,Catálogo B2B,Ecommerce",
             "url": "grupobelleza.com",
             "asset_slug": "grupobelleza",
-            "placement": "rail",
             "image": "shopify://shop_images/grupo_belleza.png"
           }
         },
@@ -598,7 +591,6 @@
             "tags": "WordPress,Elementor,Web a medida",
             "url": "aliciapsicologia.com",
             "asset_slug": "alicia",
-            "placement": "rail",
             "image": "shopify://shop_images/alicia_psicologia_elementor.png"
           }
         },
@@ -611,7 +603,6 @@
             "tags": "WordPress,Elementor,Web corporativa",
             "url": "alteaeducativa.com",
             "asset_slug": "altea",
-            "placement": "rail",
             "image": "shopify://shop_images/altea_educativa_elementor.png"
           }
         },
@@ -624,7 +615,6 @@
             "tags": "WordPress,Elementor,Fintech",
             "url": "efinanzia.com",
             "asset_slug": "efinanzia",
-            "placement": "rail",
             "image": "shopify://shop_images/efinanzia.png"
           }
         },
@@ -637,7 +627,6 @@
             "tags": "WordPress,Elementor,B2B",
             "url": "amhgrowth.com",
             "asset_slug": "amh",
-            "placement": "rail",
             "image": "shopify://shop_images/amh_growth_elementor.png"
           }
         },
@@ -650,7 +639,6 @@
             "tags": "WooCommerce,CRO,Ecommerce",
             "url": "cacaoastax.com",
             "asset_slug": "cacaoastax",
-            "placement": "rail",
             "image": "shopify://shop_images/cacaoastax_elementor.png"
           }
         },
@@ -663,7 +651,6 @@
             "tags": "WordPress,Elementor,Reservas",
             "url": "dolmiansrentals.com",
             "asset_slug": "dolmians",
-            "placement": "rail",
             "image": "shopify://shop_images/dolmians_rentals_elementor.png"
           }
         },
@@ -676,7 +663,6 @@
             "tags": "WordPress,Elementor,Interiorismo",
             "url": "sofeinteriorismo.com",
             "asset_slug": "sofe",
-            "placement": "rail",
             "image": "shopify://shop_images/sofe_interiorismo_elementor.png"
           }
         },
@@ -689,7 +675,6 @@
             "tags": "WordPress,Elementor,Comunidad",
             "url": "locosporelgolf.com",
             "asset_slug": "golf",
-            "placement": "rail",
             "image": "shopify://shop_images/locos_por_el_golf_elementor.png"
           }
         },
@@ -702,7 +687,6 @@
             "tags": "WordPress,Elementor,Web a medida",
             "url": "centrotaiji.com",
             "asset_slug": "taiji",
-            "placement": "rail",
             "image": "shopify://shop_images/centro_taiji_elementor.png"
           }
         }
@@ -726,7 +710,6 @@
         "proj_15"
       ],
       "settings": {
-        "eyebrow": "PORTAFOLIO REAL",
         "heading": "¿Qué proyectos manejamos?",
         "heading_accent": "",
         "see_all_label": "Cotizar proyecto",
