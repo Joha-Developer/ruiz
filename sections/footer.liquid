@@ -3,7 +3,7 @@
   assign root_prefix = routes.root_url | append: '/' | replace: '//', '/'
   assign social_page = pages['gestion-de-redes-sociales']
   assign agencies = pages.agencias
-  assign cta_label = section.settings.cta_label | default: 'Pedir mi cotización'
+  assign cta_label = section.settings.cta_label | default: 'Pedir mi presupuesto'
   assign cta_url = section.settings.cta_url | default: '#cotizar'
   assign agency_location = settings.agency_location | default: 'Mérida, Venezuela'
   assign agency_email = settings.agency_email | default: 'sebas.ruizdigital@gmail.com'
@@ -195,7 +195,7 @@
       "type": "text",
       "id": "cta_label",
       "label": "Texto del botón",
-      "default": "Pedir mi cotización"
+      "default": "Pedir mi presupuesto"
     },
     {
       "type": "url",

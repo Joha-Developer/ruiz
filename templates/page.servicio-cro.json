@@ -66,8 +66,8 @@
         "breadcrumb_label": "CRO (optimización de conversión)",
         "service_name": "Optimización de conversión (CRO)",
         "heading": "CRO y conversión: destraba los pedidos de tu tienda",
-        "intro": "Si tu web recibe visitas pero pocas compras o contactos, analizamos qué lo frena y lo mejoramos.",
-        "primary_label": "Pedir mi cotización",
+        "intro": "Si tu web recibe visitas pero pocas compras o contactos, auditamos tu embudo y mejoramos lo que lo frena.",
+        "primary_label": "Pedir mi presupuesto",
         "secondary_label": "Ver proyectos",
         "secondary_url": "/#proyectos",
         "diagram_title": "Plano de optimización · CRO",
@@ -83,7 +83,7 @@
         "color_scheme": "scheme-4",
         "layout_style": "architectural_frame",
         "heading": "¿Para quién es?",
-        "statement": "Para tiendas y webs que ya reciben visitas y quieren sacarles más partido antes de invertir en más anuncios.",
+        "statement": "Para tiendas y webs que ya reciben visitas y quieren más pedidos antes de invertir en más anuncios.",
         "heading_tag": "h3",
         "subheading_tag": "h3",
         "body_tag": "p"
@@ -101,7 +101,7 @@
         "s2": {
           "type": "step",
           "settings": {
-            "text": "Te presentamos el diagnóstico y una propuesta con link de pago."
+            "text": "Te presentamos el diagnóstico y un presupuesto con link de pago."
           }
         },
         "s3": {
@@ -131,31 +131,31 @@
         "i1": {
           "type": "item",
           "settings": {
-            "text": "Auditoría de tu web: mensajes, diseño y flujo de compra."
+            "text": "Auditoría de embudo: de la primera visita a la compra."
           }
         },
         "i2": {
           "type": "item",
           "settings": {
-            "text": "Revisión de tu analítica para encontrar dónde se pierden las visitas."
+            "text": "Mejoras en diseño, copy y experiencia de compra."
           }
         },
         "i3": {
           "type": "item",
           "settings": {
-            "text": "Lista priorizada de mejoras."
+            "text": "Revisión de tu analítica para ver dónde se pierden las visitas."
           }
         },
         "i4": {
           "type": "item",
           "settings": {
-            "text": "Implementación de los cambios."
+            "text": "Lista priorizada de cambios e implementación."
           }
         },
         "i5": {
           "type": "item",
           "settings": {
-            "text": "Pruebas y seguimiento de resultados cuando el tráfico lo permite."
+            "text": "Seguimiento de resultados cuando el tráfico lo permite."
           }
         }
       },
@@ -181,14 +181,14 @@
           "type": "question",
           "settings": {
             "question": "¿Cuánto tarda en verse el resultado?",
-            "answer": "Depende del tráfico y de los cambios; lo explicamos en la propuesta."
+            "answer": "Depende del tráfico y de los cambios; lo explicamos en el presupuesto."
           }
         },
         "q2": {
           "type": "question",
           "settings": {
             "question": "¿Cuánto cuesta?",
-            "answer": "La cotización se realiza una vez evaluado el problema."
+            "answer": "La cotización se define una vez evaluado el problema y el tráfico de la tienda."
           }
         }
       },
@@ -211,7 +211,7 @@
         "color_scheme": "scheme-4",
         "heading": "¿Quieres mejorar la conversión de tu web?",
         "subtitle": "Te presentamos el diagnóstico y una propuesta con link de pago.",
-        "cta_label": "Pedir mi cotización",
+        "cta_label": "Pedir mi presupuesto",
         "form_title": "Cuéntanos qué necesitas",
         "form_subtitle": "Te respondemos con una propuesta clara y link de pago.",
         "success_title": "Solicitud enviada.",

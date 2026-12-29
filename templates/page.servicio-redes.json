@@ -66,8 +66,8 @@
         "breadcrumb_label": "Gestión de redes sociales",
         "service_name": "Gestión de redes sociales",
         "heading": "Gestión de redes sociales para que tu marca se vea y se recuerde",
-        "intro": "Este servicio está actualmente en stand by mientras priorizamos desarrollo web, ecommerce, temas Shopify y mantenimiento. Déjanos tus datos si quieres entrar en lista de espera.",
-        "primary_label": "Pedir mi cotización",
+        "intro": "Este servicio está actualmente en stand by mientras priorizamos desarrollo web, ecommerce, temas Shopify y mantenimiento. Escríbenos si quieres entrar en lista de espera.",
+        "primary_label": "Pedir mi presupuesto",
         "secondary_label": "Ver proyectos",
         "secondary_url": "/#proyectos",
         "diagram_title": "Plano de redes · Contenido",
@@ -95,25 +95,25 @@
         "i1": {
           "type": "item",
           "settings": {
-            "text": "Estrategia de contenido según tu marca y tu público."
+            "text": "Calendario de contenido según tu marca y tu público."
           }
         },
         "i2": {
           "type": "item",
           "settings": {
-            "text": "Calendario de publicaciones."
+            "text": "Diseño de piezas."
           }
         },
         "i3": {
           "type": "item",
           "settings": {
-            "text": "Diseño y edición de las piezas."
+            "text": "Publicación constante."
           }
         },
         "i4": {
           "type": "item",
           "settings": {
-            "text": "Publicación y seguimiento de la comunidad."
+            "text": "Seguimiento de la comunidad (confirmado al reactivar el servicio)."
           }
         },
         "i5": {
@@ -150,7 +150,7 @@
         "s2": {
           "type": "step",
           "settings": {
-            "text": "Recibes una propuesta con alcance claro y link de pago."
+            "text": "Recibes un presupuesto con alcance claro y link de pago."
           }
         },
         "s3": {
@@ -181,14 +181,14 @@
           "type": "question",
           "settings": {
             "question": "¿Está disponible actualmente?",
-            "answer": "Por ahora la gestión de redes sociales queda en stand by. Puedes escribirnos para apuntarte a la lista de espera o revisar nuestros servicios activos de web, ecommerce y mantenimiento."
+            "answer": "Por ahora la gestión de redes sociales queda en stand by. Puedes escribirnos para apuntarte a la lista de espera o revisar nuestros servicios activos."
           }
         },
         "q2": {
           "type": "question",
           "settings": {
             "question": "¿Cuánto cuesta?",
-            "answer": "Al estar en stand by no tenemos tarifas públicas activas en este momento. Cuando reactivemos el servicio lo confirmaremos en la propuesta según redes y frecuencia."
+            "answer": "Al estar en stand by no tenemos tarifas públicas activas en este momento. Cuando reactivemos el servicio lo confirmaremos en tu presupuesto."
           }
         }
       },
@@ -211,7 +211,7 @@
         "color_scheme": "scheme-4",
         "heading": "¿Quieres delegar tus redes sociales?",
         "subtitle": "Nos cuentas tu marca y en qué redes quieres estar. Recibes una propuesta con alcance claro y link de pago.",
-        "cta_label": "Pedir mi cotización",
+        "cta_label": "Pedir mi presupuesto",
         "form_title": "Cuéntanos qué necesitas",
         "form_subtitle": "Te respondemos con una propuesta clara y link de pago.",
         "success_title": "Solicitud enviada.",

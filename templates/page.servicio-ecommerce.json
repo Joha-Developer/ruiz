@@ -67,7 +67,7 @@
         "service_name": "Desarrollo ecommerce",
         "heading": "Tiendas ecommerce diseñadas para vender",
         "intro": "Elegimos contigo la plataforma adecuada y construimos una tienda online clara, rápida y fácil de gestionar.",
-        "primary_label": "Pedir mi cotización",
+        "primary_label": "Pedir mi presupuesto",
         "secondary_label": "Ver proyectos",
         "secondary_url": "/#proyectos",
         "diagram_title": "Plano de ecommerce",
@@ -89,25 +89,25 @@
         "i2": {
           "type": "item",
           "settings": {
-            "text": "Catálogo, categorías y fichas de producto."
+            "text": "Catálogo, variantes y fichas de producto."
           }
         },
         "i3": {
           "type": "item",
           "settings": {
-            "text": "Pagos, envíos y suscripciones configurados."
+            "text": "Carrito y flujo de compra pensados para convertir."
           }
         },
         "i4": {
           "type": "item",
           "settings": {
-            "text": "Integraciones con las herramientas que ya usas."
+            "text": "Suscripciones y pagos recurrentes cuando tu producto lo pide."
           }
         },
         "i5": {
           "type": "item",
           "settings": {
-            "text": "Una experiencia de compra pensada para convertir."
+            "text": "Integraciones con las herramientas que ya usas."
           }
         }
       },
@@ -120,7 +120,7 @@
       ],
       "settings": {
         "color_scheme": "scheme-2",
-        "heading": "¿Qué incluye el desarrollo de un ecommerce?",
+        "heading": "¿Qué incluye una tienda ecommerce?",
         "heading_tag": "h2",
         "subheading_tag": "h3",
         "body_tag": "p"
@@ -132,7 +132,7 @@
         "color_scheme": "scheme-1",
         "layout_style": "banner_split",
         "heading": "¿Para quién es?",
-        "statement": "Para marcas que quieren empezar a vender online o ordenar y mejorar la tienda que ya tienen.",
+        "statement": "Para marcas que quieren empezar a vender online o ordenar la tienda que ya tienen.",
         "heading_tag": "h3",
         "subheading_tag": "h3",
         "body_tag": "p"
@@ -144,13 +144,13 @@
         "s1": {
           "type": "step",
           "settings": {
-            "text": "Nos cuentas tu producto y tu forma de vender."
+            "text": "Nos cuentas tu producto y cómo lo vendes."
           }
         },
         "s2": {
           "type": "step",
           "settings": {
-            "text": "Recibes una propuesta con alcance claro y link de pago."
+            "text": "Recibes un presupuesto con alcance claro y link de pago."
           }
         },
         "s3": {
@@ -181,14 +181,14 @@
           "type": "question",
           "settings": {
             "question": "¿Shopify o WooCommerce?",
-            "answer": "Depende de tu catálogo, tu presupuesto y cómo vas a cobrar. Lo definimos contigo en la propuesta."
+            "answer": "Depende de tu catálogo, tu presupuesto y cómo vas a cobrar. Lo definimos contigo en el presupuesto."
           }
         },
         "q2": {
           "type": "question",
           "settings": {
             "question": "¿Cuánto cuesta un ecommerce?",
-            "answer": "A partir de $200 dólares americanos (USD), según alcance, objetivo y complejidad del proyecto."
+            "answer": "A partir de $200 USD, según alcance, objetivo y complejidad del proyecto."
           }
         }
       },
@@ -211,7 +211,7 @@
         "color_scheme": "scheme-4",
         "heading": "¿Quieres lanzar o mejorar tu ecommerce?",
         "subtitle": "Cuéntanos tu producto y tu forma de vender. Recibes una propuesta con alcance claro y link de pago.",
-        "cta_label": "Pedir mi cotización",
+        "cta_label": "Pedir mi presupuesto",
         "form_title": "Cuéntanos qué necesitas",
         "form_subtitle": "Te respondemos con una propuesta clara y link de pago.",
         "success_title": "Solicitud enviada.",

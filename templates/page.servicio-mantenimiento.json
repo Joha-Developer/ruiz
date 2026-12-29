@@ -57,8 +57,8 @@
         "breadcrumb_label": "Mantenimiento web",
         "service_name": "Mantenimiento web",
         "heading": "Mantenimiento web mensual para tu Shopify o WordPress",
-        "intro": "Actualizaciones, seguridad y cambios por un pago fijo al mes. Tu web al día, sin dolores de cabeza.",
-        "primary_label": "Pedir mi cotización",
+        "intro": "Seguridad, backups y actualizaciones por un pago fijo al mes. Tu web al día, sin quebraderos de cabeza.",
+        "primary_label": "Elegir mi plan",
         "secondary_label": "Ver planes",
         "secondary_url": "/#planes",
         "diagram_title": "Plano de mantenimiento · Mensual",
@@ -196,7 +196,7 @@
         "i4": {
           "type": "item",
           "settings": {
-            "text": "Cambios y mejoras: pides lo que necesitas y se descuenta de tus horas."
+            "text": "Horas mensuales de cambios y mejoras: pides lo que necesitas y se descuenta de tus horas."
           }
         }
       },
@@ -266,11 +266,27 @@
             "question": "¿Qué pasa si me quedo sin horas?",
             "answer": "Compras una bolsa de horas extra solo cuando la necesites."
           }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "¿Puedo cancelar cuando quiera?",
+            "answer": "Puedes cancelar o pausar tu plan antes de la siguiente renovación; nos escribes y lo gestionamos sin permanencia forzosa."
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "¿Solo necesitas mantener tu web online?",
+            "answer": "Si tu web viene del Kit Digital y solo necesitas alojarla, revisa nuestra gestión de hosting por $8 USD/mes."
+          }
         }
       },
       "block_order": [
         "q1",
-        "q2"
+        "q2",
+        "q3",
+        "q4"
       ],
       "settings": {
         "color_scheme": "scheme-1",
@@ -287,7 +303,7 @@
         "color_scheme": "scheme-4",
         "heading": "¿Necesitas una web, tienda o app nueva?",
         "subtitle": "Se cotiza aparte. Cuéntanos qué necesitas y te enviamos la propuesta con link de pago.",
-        "cta_label": "Pedir mi cotización",
+        "cta_label": "Pedir mi presupuesto",
         "form_title": "Cuéntanos qué necesitas",
         "form_subtitle": "Te respondemos con una propuesta clara y link de pago.",
         "success_title": "Solicitud enviada.",

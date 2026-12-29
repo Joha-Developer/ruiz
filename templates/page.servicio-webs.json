@@ -66,8 +66,8 @@
         "breadcrumb_label": "Creación de páginas web",
         "service_name": "Creación de páginas web",
         "heading": "Creación de páginas web a medida de tu marca",
-        "intro": "Diseñamos y desarrollamos tu página web en WordPress y Elementor: clara, rápida y pensada para que quien la visita te escriba o te compre.",
-        "primary_label": "Pedir mi cotización",
+        "intro": "Diseñamos y desarrollamos tu web en WordPress y Elementor: editable por ti, rápida y pensada para que quien la visita te contacte o te compre.",
+        "primary_label": "Pedir mi presupuesto",
         "secondary_label": "Ver proyectos",
         "secondary_url": "/#proyectos",
         "diagram_title": "Plano de web · WordPress",
@@ -84,7 +84,7 @@
         "color_scheme": "scheme-2",
         "layout_style": "inline_manifesto",
         "heading": "¿Para quién es?",
-        "statement": "Para marcas y negocios que necesitan una web nueva o rehacer una que no les trae clientes.",
+        "statement": "Para autónomos, pymes y marcas que necesitan una web nueva o rehacer una que no les trae clientes.",
         "heading_tag": "h2",
         "subheading_tag": "h3",
         "body_tag": "p"
@@ -108,7 +108,7 @@
         "i3": {
           "type": "item",
           "settings": {
-            "text": "Versión móvil cuidada."
+            "text": "Versión móvil cuidada y carga rápida."
           }
         },
         "i4": {
@@ -151,7 +151,7 @@
         "s2": {
           "type": "step",
           "settings": {
-            "text": "Recibes una propuesta con alcance claro y link de pago."
+            "text": "Recibes un presupuesto con alcance claro y link de pago."
           }
         },
         "s3": {
@@ -182,14 +182,14 @@
           "type": "question",
           "settings": {
             "question": "¿Cuánto cuesta una página web?",
-            "answer": "A partir de $150 dólares americanos (USD). Depende del número de páginas y de las funciones."
+            "answer": "A partir de $150 USD. Depende del número de páginas y de las funciones."
           }
         },
         "q2": {
           "type": "question",
           "settings": {
             "question": "¿Cuánto tarda?",
-            "answer": "En promedio suele demorar 1 semana hasta tener un primer prototipo el cual podrás revisar y realizar las correcciones que desees con tal de conseguir la web que desees."
+            "answer": "En promedio alrededor de 1 semana para entregarte un primer prototipo navegable que revisamos y ajustamos contigo."
           }
         }
       },
@@ -212,7 +212,7 @@
         "color_scheme": "scheme-4",
         "heading": "¿Quieres cotizar tu página web?",
         "subtitle": "Cuéntanos tu negocio y tus objetivos. Recibes una propuesta con alcance claro y link de pago.",
-        "cta_label": "Pedir mi cotización",
+        "cta_label": "Pedir mi presupuesto",
         "form_title": "Cuéntanos qué necesitas",
         "form_subtitle": "Te respondemos con una propuesta clara y link de pago.",
         "success_title": "Solicitud enviada.",

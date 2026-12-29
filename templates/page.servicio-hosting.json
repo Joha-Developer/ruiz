@@ -161,6 +161,13 @@
             "question": "¿Qué pasa si también necesito cambios de diseño o mejoras mensuales?",
             "answer": "Este plan cubre infraestructura (hosting, dominio, SSL y backups). Si necesitas cambios de contenido, nuevas secciones o mejoras continuas, puedes pasar cuando quieras a uno de nuestros planes de mantenimiento."
           }
+        },
+        "fq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "¿Ruiz Digital forma parte del Kit Digital?",
+            "answer": "No. Somos una agencia independiente: este servicio no forma parte del programa ni está respaldado por Red.es ni por el Gobierno de España."
+          }
         }
       },
       "block_order": [
@@ -181,16 +188,17 @@
         "fq_1",
         "fq_2",
         "fq_3",
-        "fq_4"
+        "fq_4",
+        "fq_5"
       ],
       "settings": {
         "color_scheme": "scheme-2",
         "promo_product": "gestion-de-hosting-y-dominio",
         "breadcrumb_label": "Hosting y Dominio",
         "breadcrumb_url": "",
-        "custom_heading": "Tu web y tu dominio seguros al salir del Kit Digital por $8/mes",
+        "custom_heading": "Hosting para tu web del Kit Digital: sigue online por $8/mes",
         "accent_words": "$8/mes",
-        "lead_text": "Migramos tu sitio desde tu agente digitalizador sin cortar tu web ni tus correos. <strong>Hosting optimizado, renovación de dominio bajo tu propiedad, SSL y backups diarios externos</strong> en un solo pago claro.",
+        "lead_text": "Cuando termina el año de servicio del Kit Digital, tu web deja de estar cubierta por la ayuda. Nosotros la mantenemos online por <strong>$8 USD/mes</strong>, con SSL, copias de seguridad y migración asistida sin cortes.",
         "spec_1_val": "0% cortes",
         "spec_1_txt": "Migración en paralelo sin tumbar web ni correos",
         "spec_2_val": "100% tuyo",
@@ -205,7 +213,7 @@
         "promo_highlights": "Migración asistida sin tumbar tu web ni tus correos|Renovación y gestión de dominio + DNS + SSL incluidos|Backups automáticos diarios externos y monitoreo 24/7|Precio fijo promocional para webs que salen del Kit Digital",
         "show_summary": true,
         "multiply_qty_by_months": true,
-        "cta_label": "Activar hosting por $8/mes",
+        "cta_label": "Quiero mantener mi web por $8/mes",
         "fallback_cta_url": "/collections/all",
         "show_dynamic_checkout": false,
         "promo_secondary_label": "Agendar migración gratis (30 min)",
@@ -213,7 +221,7 @@
         "trust_note": "Precio fijo de $8 USD/mes. Tu dominio permanece 100% a tu nombre.",
         "compare_heading": "Salir del Kit Digital sin tarifas sorpresa ni bloqueos",
         "compare_intro": "Compara lo que suele ocurrir al vencer el año subvencionado frente a nuestra gestión directa de infraestructura.",
-        "steps_heading": "Cómo migramos tu web sin un solo minuto de caída",
+        "steps_heading": "¿Cómo migro mi web del Kit Digital a Ruiz Digital?",
         "projects_heading": "Sitios WordPress gestionados por nuestro equipo",
         "faq_heading": "Preguntas frecuentes sobre Kit Digital y migración",
         "heading_tag": "h1",

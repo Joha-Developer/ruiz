@@ -66,11 +66,11 @@
         "breadcrumb_label": "Temas Shopify a medida",
         "service_name": "Temas Shopify a medida",
         "heading": "Temas Shopify a medida, construidos desde cero",
-        "intro": "Si una plantilla se te quedó corta, diseñamos y programamos un tema Shopify hecho para tu marca.",
-        "primary_label": "Pedir mi cotización",
+        "intro": "Si una plantilla se te quedó corta, programamos un tema para tu marca: rápido, limpio y flexible, sin plantillas pesadas.",
+        "primary_label": "Pedir mi presupuesto",
         "secondary_label": "Ver proyectos",
         "secondary_url": "/#proyectos",
-        "diagram_title": "Plano de tema · Liquid OS 2.0",
+        "diagram_title": "Plano de tema · Online Store 2.0",
         "showcase_asset": "rd-full-cucuyo.webp",
         "showcase_url": "cucuyohome.com",
         "heading_tag": "h1",
@@ -89,7 +89,7 @@
         "i2": {
           "type": "item",
           "settings": {
-            "text": "Desarrollo en Liquid, con secciones editables desde el personalizador."
+            "text": "Desarrollo en Liquid y Online Store 2.0, con secciones editables desde el personalizador."
           }
         },
         "i3": {
@@ -101,13 +101,13 @@
         "i4": {
           "type": "item",
           "settings": {
-            "text": "Optimización de velocidad."
+            "text": "Código limpio, sin plantillas pesadas ni apps innecesarias."
           }
         },
         "i5": {
           "type": "item",
           "settings": {
-            "text": "Una base ordenada para que tu tienda siga creciendo."
+            "text": "Optimización de velocidad."
           }
         }
       },
@@ -132,7 +132,7 @@
         "color_scheme": "scheme-3",
         "layout_style": "architectural_frame",
         "heading": "¿Para quién es?",
-        "statement": "Para marcas que quieren una tienda distinta a las demás, y para agencias que necesitan un developer de temas.",
+        "statement": "Para marcas que quieren una tienda distinta a las demás y para agencias que necesitan un developer de temas.",
         "heading_tag": "h2",
         "subheading_tag": "h3",
         "body_tag": "p"
@@ -150,7 +150,7 @@
         "s2": {
           "type": "step",
           "settings": {
-            "text": "Recibes una propuesta con alcance claro y link de pago."
+            "text": "Recibes un presupuesto con alcance claro y link de pago."
           }
         },
         "s3": {
@@ -181,13 +181,13 @@
           "type": "question",
           "settings": {
             "question": "¿Cuánto cuesta un tema a medida?",
-            "answer": "A partir de $500 dólares americanos (USD). Depende de las secciones, páginas y personalizaciones."
+            "answer": "A partir de $500 USD. Depende de las secciones y de las páginas."
           }
         },
         "q2": {
           "type": "question",
           "settings": {
-            "question": "¿Puedo editarlo yo después?",
+            "question": "¿Podré editarlo yo después?",
             "answer": "Sí, las secciones se editan desde el personalizador de Shopify."
           }
         }
@@ -211,7 +211,7 @@
         "color_scheme": "scheme-4",
         "heading": "¿Quieres cotizar un tema Shopify a medida?",
         "subtitle": "Revisamos tu marca y tus referencias. Recibes una propuesta con alcance claro y link de pago.",
-        "cta_label": "Pedir mi cotización",
+        "cta_label": "Pedir mi presupuesto",
         "form_title": "Cuéntanos qué necesitas",
         "form_subtitle": "Te respondemos con una propuesta clara y link de pago.",
         "success_title": "Solicitud enviada.",

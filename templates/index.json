@@ -202,7 +202,7 @@
         "headline": "Creamos, optimizamos y cuidamos tu tienda online para que venda más.",
         "accent_words": "venda|más.",
         "lead": "Webs y temas Shopify, CRO, mantenimiento y redes sociales: <strong>un solo equipo</strong> para que tu marca venda online.",
-        "primary_label": "Pedir mi cotización",
+        "primary_label": "Pedir mi presupuesto",
         "primary_url": "#cotizar",
         "secondary_label": "Ver planes de mantenimiento",
         "secondary_url": "#planes",
@@ -490,7 +490,7 @@
         "color_scheme": "scheme-4",
         "headline": "Un solo equipo para tu web, <strong>tu tienda y tu soporte</strong> mensual.",
         "subtext": "Sin coordinar diseñadores, programadores y agencias distintas cada vez que necesitas un cambio.",
-        "cta_label": "Pedir mi cotización",
+        "cta_label": "Pedir mi presupuesto",
         "cta_url": "#cotizar",
         "heading_tag": "h2",
         "body_tag": "p"
@@ -712,7 +712,7 @@
       "settings": {
         "heading": "¿Qué proyectos manejamos?",
         "heading_accent": "",
-        "see_all_label": "Cotizar proyecto",
+        "see_all_label": "Pedir mi presupuesto",
         "see_all_url": "#cotizar"
       }
     },
@@ -844,7 +844,7 @@
           "type": "service",
           "settings": {
             "title": "Temas Shopify a medida",
-            "description": "Temas en Liquid OS 2.0 rápidos, limpios y flexibles, construidos desde cero sin plantillas pesadas.",
+            "description": "Temas en Online Store 2.0 con Liquid rápidos, limpios y flexibles, construidos desde cero sin plantillas pesadas.",
             "url": "/pages/temas-shopify",
             "cta_label": "Ver servicio"
           }
@@ -1024,7 +1024,7 @@
           "settings": {
             "style": "photo",
             "title": "Código limpio en Shopify y WordPress",
-            "description": "Temas en Liquid OS 2.0 y sitios en Elementor que tu equipo puede editar sin romper el diseño.",
+            "description": "Temas en Online Store 2.0 con Liquid y sitios en Elementor que tu equipo puede editar sin romper el diseño.",
             "asset_slug": "cucuyo",
             "image": "shopify://shop_images/long-forest-path.jpg"
           }
@@ -1120,7 +1120,7 @@
         "color_scheme": "scheme-4",
         "heading": "¿Necesitas una web, tienda o app nueva?",
         "subtitle": "Se cotiza aparte. Cuéntanos qué necesitas y te enviamos la propuesta con link de pago.",
-        "cta_label": "Pedir mi cotización",
+        "cta_label": "Pedir mi presupuesto",
         "form_title": "Cuéntanos qué necesitas",
         "form_subtitle": "Te respondemos con una propuesta clara y link de pago.",
         "success_title": "Solicitud enviada.",

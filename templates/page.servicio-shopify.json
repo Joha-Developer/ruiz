@@ -65,9 +65,9 @@
         "hero_layout": "split_device",
         "breadcrumb_label": "Desarrollo Shopify",
         "service_name": "Desarrollo Shopify",
-        "heading": "Desarrollo Shopify para tiendas pensadas en escalar",
-        "intro": "Configuramos y personalizamos tu tienda Shopify para que comprar sea fácil y tu marca se vea como debe.",
-        "primary_label": "Pedir mi cotización",
+        "heading": "Desarrollo Shopify para tiendas pensadas para escalar",
+        "intro": "Construimos tu tienda Shopify completa, la migramos desde otra plataforma o mejoramos la que ya tienes, con integraciones que funcionan.",
+        "primary_label": "Pedir mi presupuesto",
         "secondary_label": "Ver proyectos",
         "secondary_url": "/#proyectos",
         "diagram_title": "Plano de tienda · Shopify",
@@ -84,25 +84,25 @@
         "i1": {
           "type": "item",
           "settings": {
-            "text": "Configuración de la tienda: catálogo, colecciones, variantes y páginas."
+            "text": "Tienda completa: catálogo, colecciones, variantes y páginas."
           }
         },
         "i2": {
           "type": "item",
           "settings": {
-            "text": "Diseño y tema personalizado con secciones editables."
+            "text": "Migraciones desde otra plataforma (WooCommerce y otras tiendas online)."
           }
         },
         "i3": {
           "type": "item",
           "settings": {
-            "text": "Pagos, envíos e impuestos configurados."
+            "text": "Integraciones: apps, dropshipping y suscripciones."
           }
         },
         "i4": {
           "type": "item",
           "settings": {
-            "text": "Apps necesarias, incluidas las de dropshipping y suscripciones."
+            "text": "Mejoras y nuevas funciones sobre tu tienda actual."
           }
         },
         "i5": {
@@ -133,19 +133,19 @@
         "s1": {
           "type": "step",
           "settings": {
-            "text": "Nos cuentas qué vendes y a quién."
+            "text": "Nos cuentas qué vendes y qué necesitas."
           }
         },
         "s2": {
           "type": "step",
           "settings": {
-            "text": "Recibes una propuesta con alcance claro y link de pago."
+            "text": "Recibes un presupuesto con alcance claro y link de pago."
           }
         },
         "s3": {
           "type": "step",
           "settings": {
-            "text": "Construimos la tienda y te la entregamos lista para vender."
+            "text": "Construimos, probamos y te entregamos la tienda lista para vender."
           }
         }
       },
@@ -169,7 +169,7 @@
         "color_scheme": "scheme-3",
         "layout_style": "banner_split",
         "heading": "¿Para quién es?",
-        "statement": "Para marcas que lanzan su tienda o que migran a Shopify desde otra plataforma.",
+        "statement": "Para marcas que lanzan su tienda, que migran a Shopify o que quieren que su tienda actual escale mejor.",
         "heading_tag": "h3",
         "subheading_tag": "h3",
         "body_tag": "p"
@@ -182,14 +182,14 @@
           "type": "question",
           "settings": {
             "question": "¿Cuánto cuesta una tienda Shopify?",
-            "answer": "A partir de $200 dólares americanos (USD). Se cotiza según catálogo y personalización."
+            "answer": "A partir de $200 USD. Se presupuesta según catálogo y personalización."
           }
         },
         "q2": {
           "type": "question",
           "settings": {
-            "question": "¿Puedo migrar mi tienda actual?",
-            "answer": "Sí, lo vemos en la propuesta."
+            "question": "¿Puedes mejorar mi tienda actual?",
+            "answer": "Sí, también trabajamos sobre tiendas que ya están publicadas."
           }
         }
       },
@@ -212,7 +212,7 @@
         "color_scheme": "scheme-4",
         "heading": "¿Quieres cotizar tu tienda Shopify?",
         "subtitle": "Cuéntanos qué vendes y a quién. Recibes una propuesta con alcance claro y link de pago.",
-        "cta_label": "Pedir mi cotización",
+        "cta_label": "Pedir mi presupuesto",
         "form_title": "Cuéntanos qué necesitas",
         "form_subtitle": "Te respondemos con una propuesta clara y link de pago.",
         "success_title": "Solicitud enviada.",

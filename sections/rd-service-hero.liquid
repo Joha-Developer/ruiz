@@ -68,7 +68,7 @@
   {%- endif -%}
   <div class="svc-ctas">
     <a class="btn btn-solid svc-btn-primary" href="#cotizar">
-      <span>{{ section.settings.primary_label | default: 'Pedir mi cotización' | escape }}</span>
+      <span>{{ section.settings.primary_label | default: 'Pedir mi presupuesto' | escape }}</span>
     </a>
     <a class="btn svc-btn-secondary" href="{{ section.settings.secondary_url | default: fallback_sec_url }}">
       <span>{{ section.settings.secondary_label | default: 'Ver proyectos' | escape }}</span>
@@ -1453,7 +1453,7 @@
       "type": "text",
       "id": "primary_label",
       "label": "Botón primario",
-      "default": "Pedir mi cotización"
+      "default": "Pedir mi presupuesto"
     },
     {
       "type": "text",

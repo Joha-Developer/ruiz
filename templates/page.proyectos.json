@@ -67,9 +67,9 @@
       ],
       "settings": {
         "color_scheme": "scheme-1",
-        "heading": "Proyectos",
-        "heading_accent": "destacados",
-        "subtitle": "Tiendas Shopify, webs corporativas y sitios en mantenimiento real para marcas y agencias en Estados Unidos y España.",
+        "heading": "Proyectos que hemos creado,",
+        "heading_accent": "mejorado y mantenido",
+        "subtitle": "Webs, tiendas Shopify, mejoras de conversión y mantenimiento para marcas y agencias.",
         "see_all_label": "Ver catálogo completo",
         "see_all_url": "#proyectos",
         "enable_stack_anim": true,
@@ -285,7 +285,7 @@
       "settings": {
         "heading": "Todos los proyectos",
         "heading_accent": "",
-        "see_all_label": "Cotizar mi proyecto",
+        "see_all_label": "Pedir mi presupuesto",
         "see_all_url": "/#cotizar"
       }
     },
@@ -293,9 +293,9 @@
       "type": "rd-quote-band",
       "settings": {
         "color_scheme": "scheme-4",
-        "heading": "¿Quieres que tu próximo proyecto esté aquí?",
-        "subtitle": "Webs desde $150 USD, tiendas Shopify y ecommerce desde $200 USD, temas a medida desde $500 USD o mantenimiento mensual.",
-        "cta_label": "Pedir mi cotización",
+        "heading": "¿Quieres ver tu proyecto aquí?",
+        "subtitle": "Cuéntanos qué necesitas y te enviamos un presupuesto con link de pago.",
+        "cta_label": "Pedir mi presupuesto",
         "form_title": "Cuéntanos qué necesitas",
         "form_subtitle": "Te respondemos con una propuesta clara y link de pago.",
         "success_title": "Solicitud enviada.",
