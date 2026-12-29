@@ -1007,7 +1007,8 @@
             "style": "photo",
             "title": "Código limpio en Shopify y WordPress",
             "description": "Temas en Online Store 2.0 con Liquid y sitios en Elementor que tu equipo puede editar sin romper el diseño.",
-            "asset_slug": "cucuyo"
+            "asset_slug": "cucuyo",
+            "image": "shopify://shop_images/long-forest-path.jpg"
           }
         }
       },
