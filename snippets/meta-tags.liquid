@@ -7,12 +7,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
 {%- liquid
-  assign title_lower = page_title | downcase
-  assign shop_lower = shop.name | downcase
-  assign og_title = page_title | default: shop.name
+  assign title_lower = page_title | default: '' | downcase
+  assign shop_lower = shop.name | default: '' | downcase
+  assign base_title = page_title | default: shop.name | strip
+  assign base_title_lower = base_title | downcase
+  assign og_title = base_title
+  unless base_title_lower contains shop_lower
+    assign og_title = base_title | append: ' | ' | append: shop.name
+  endunless
+
   assign og_url = canonical_url | default: request.origin
   assign og_type = 'website'
-  assign og_description = page_description | default: shop.description | default: shop.name
 
   if request.page_type == 'product'
     assign og_type = 'product'
@@ -21,6 +26,35 @@
   elsif request.page_type == 'password'
     assign og_url = request.origin
   endif
+
+  assign meta_desc = page_description | default: '' | strip
+  if meta_desc == blank
+    if template.name == 'page'
+      case template.suffix
+        when 'agencias'
+          assign meta_desc = 'Desarrollo Shopify y web marca blanca para agencias de marketing y diseño. Código limpio, entregas puntuales y equipo técnico dedicado. Hablemos.'
+        when 'contact'
+          assign meta_desc = 'Cuéntanos tu proyecto de web, Shopify, CRO, hosting o mantenimiento. Te respondemos con diagnóstico y presupuesto claro en menos de 24 horas.'
+        when 'proyectos'
+          assign meta_desc = 'Portafolio de tiendas Shopify, webs corporativas, optimización CRO y proyectos de mantenimiento desarrollados por Ruiz Digital.'
+        when 'faq'
+          assign meta_desc = 'Respuestas claras sobre nuestros servicios de desarrollo web, temas Shopify, CRO, mantenimiento mensual y hosting gestionado.'
+      endcase
+    endif
+    if meta_desc == blank
+      assign meta_desc = shop.description | default: '' | strip
+    endif
+    if meta_desc == blank
+      assign meta_desc = 'Agencia de desarrollo web, tiendas y temas Shopify, optimización CRO y mantenimiento web para marcas y agencias.'
+    endif
+  endif
+  assign clean_meta_desc = meta_desc | strip_html | strip_newlines | strip | truncate: 160
+
+  assign website_url = shop.url | append: '/'
+  assign website_id = shop.url | append: '/#website'
+  assign org_id = shop.url | append: '/#organization'
+  assign home_url = shop.url | append: routes.root_url
+  assign agency_email = settings.agency_email | default: '' | strip
 -%}
 
 <title>
@@ -30,16 +64,14 @@
   {%- unless title_lower contains shop_lower %} | {{ shop.name | escape }}{% endunless -%}
 </title>
 
-{%- if page_description != blank -%}
-  <meta name="description" content="{{ page_description | escape }}">
-{%- endif -%}
+<meta name="description" content="{{ clean_meta_desc | escape }}">
 
 <link rel="canonical" href="{{ canonical_url }}">
 <meta property="og:site_name" content="{{ shop.name | escape }}">
 <meta property="og:url" content="{{ og_url }}">
 <meta property="og:title" content="{{ og_title | escape }}">
 <meta property="og:type" content="{{ og_type }}">
-<meta property="og:description" content="{{ og_description | escape }}">
+<meta property="og:description" content="{{ clean_meta_desc | escape }}">
 
 {%- if page_image -%}
   {%- assign og_image_url = page_image | image_url: width: 1200 -%}
@@ -60,7 +92,7 @@
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ og_title | escape }}">
-<meta name="twitter:description" content="{{ og_description | escape }}">
+<meta name="twitter:description" content="{{ clean_meta_desc | escape }}">
 
 {%- if request.page_type == 'product' -%}
   <script type="application/ld+json">
@@ -76,29 +108,221 @@
     if schema_country_down == 'venezuela' or schema_country_down == 've'
       assign schema_country = 'VE'
     endif
+
+    assign logo_raw = 'rd-favicon-192.png' | asset_url
+    assign logo_prefix = logo_raw | slice: 0, 2
+    if logo_prefix == '//'
+      assign logo_abs = 'https:' | append: logo_raw
+    elsif logo_raw contains '://'
+      assign logo_abs = logo_raw
+    else
+      assign logo_abs = shop.url | append: logo_raw
+    endif
+
+    assign ld_img_abs = ''
+    if page_image
+      assign ld_img_raw = page_image | image_url: width: 1200
+      assign ld_img_prefix = ld_img_raw | slice: 0, 2
+      if ld_img_prefix == '//'
+        assign ld_img_abs = 'https:' | append: ld_img_raw
+      elsif ld_img_raw contains '://'
+        assign ld_img_abs = ld_img_raw
+      else
+        assign ld_img_abs = shop.url | append: ld_img_raw
+      endif
+    endif
+
+    assign agency_social_raw = settings.agency_social | default: '' | strip
+    assign social_url = ''
+    if agency_social_raw != blank
+      assign social_lower = agency_social_raw | downcase
+      assign social_proto_https = social_lower | slice: 0, 8
+      assign social_proto_http = social_lower | slice: 0, 7
+      assign social_first_char = agency_social_raw | slice: 0, 1
+      if social_proto_https == 'https://' or social_proto_http == 'http://'
+        assign social_url = agency_social_raw
+      elsif social_first_char == '@'
+        assign social_handle = agency_social_raw | remove_first: '@' | strip
+        if social_handle != blank
+          assign social_url = 'https://instagram.com/' | append: social_handle
+        endif
+      endif
+    endif
   -%}
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      "name": {{ shop.name | json }},
-      "url": {{ shop.url | json }},
-      "description": {{ og_description | json }},
-      "serviceType": [
-        "Creación de páginas web",
-        "Desarrollo Shopify",
-        "Temas Shopify a medida",
-        "Ecommerce",
-        "CRO",
-        "Gestión de redes sociales",
-        "Mantenimiento web"
-      ],
-      "areaServed": ["España", "Latinoamérica"],
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": {{ schema_locality | json }},
-        "addressCountry": {{ schema_country | json }}
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": {{ website_id | json }},
+          "url": {{ website_url | json }},
+          "name": {{ shop.name | json }},
+          "alternateName": ["Ruiz Digital", "ruizdigital.io"],
+          "inLanguage": {{ request.locale.iso_code | json }},
+          "publisher": {
+            "@id": {{ org_id | json }}
+          }
+        },
+        {
+          "@type": ["ProfessionalService", "Organization"],
+          "@id": {{ org_id | json }},
+          "name": {{ shop.name | json }},
+          "url": {{ shop.url | json }},
+          "description": {{ clean_meta_desc | json }},
+          "logo": {
+            "@type": "ImageObject",
+            "url": {{ logo_abs | json }},
+            "width": 192,
+            "height": 192
+          },
+          {%- if ld_img_abs != blank -%}
+            "image": {{ ld_img_abs | json }},
+          {%- endif -%}
+          {%- if agency_email != blank and agency_email contains '@' -%}
+            "email": {{ agency_email | json }},
+          {%- endif -%}
+          {%- if social_url != blank -%}
+            "sameAs": [{{ social_url | json }}],
+          {%- endif -%}
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": {{ schema_locality | json }},
+            "addressCountry": {{ schema_country | json }}
+          },
+          "areaServed": ["España", "Latinoamérica"],
+          "serviceType": [
+            "Creación de páginas web",
+            "Desarrollo Shopify",
+            "Temas Shopify a medida",
+            "Ecommerce",
+            "CRO",
+            "Mantenimiento web",
+            "Gestión de hosting y dominio"
+          ]
+        }
+      ]
+    }
+  </script>
+{%- elsif request.page_type == 'page' and template.suffix == 'contact' -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ContactPage",
+      "name": {{ page.title | default: 'Contacto' | json }},
+      "description": {{ clean_meta_desc | json }},
+      "url": {{ canonical_url | default: request.origin | json }},
+      "inLanguage": {{ request.locale.iso_code | json }},
+      "isPartOf": {
+        "@id": {{ website_id | json }}
+      },
+      "mainEntity": {
+        "@type": ["ProfessionalService", "Organization"],
+        "@id": {{ org_id | json }},
+        {%- if agency_email != blank and agency_email contains '@' -%}
+          "email": {{ agency_email | json }},
+        {%- endif -%}
+        "name": {{ shop.name | json }},
+        "url": {{ shop.url | json }}
       }
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": {{ home_url | json }}
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": {{ page.title | default: 'Contacto' | json }},
+          "item": {{ canonical_url | default: request.origin | json }}
+        }
+      ]
+    }
+  </script>
+{%- elsif request.page_type == 'page' and template.suffix == 'proyectos' -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": {{ page.title | default: 'Proyectos' | json }},
+      "description": {{ clean_meta_desc | json }},
+      "url": {{ canonical_url | default: request.origin | json }},
+      "inLanguage": {{ request.locale.iso_code | json }},
+      "isPartOf": {
+        "@id": {{ website_id | json }}
+      },
+      "about": {
+        "@type": ["ProfessionalService", "Organization"],
+        "@id": {{ org_id | json }},
+        "name": {{ shop.name | json }},
+        "url": {{ shop.url | json }}
+      }
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": {{ home_url | json }}
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": {{ page.title | default: 'Proyectos' | json }},
+          "item": {{ canonical_url | default: request.origin | json }}
+        }
+      ]
+    }
+  </script>
+{%- elsif request.page_type == 'page' and template.suffix == 'agencias' -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "Desarrollo web y Shopify marca blanca para agencias",
+      "serviceType": "Desarrollo web y Shopify white-label para agencias",
+      "description": {{ clean_meta_desc | json }},
+      "url": {{ canonical_url | default: request.origin | json }},
+      "provider": {
+        "@type": ["ProfessionalService", "Organization"],
+        "@id": {{ org_id | json }},
+        "name": {{ shop.name | json }},
+        "url": {{ shop.url | json }}
+      },
+      "areaServed": ["Estados Unidos", "España", "Latinoamérica"]
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": {{ home_url | json }}
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": {{ page.title | default: 'Agencias' | json }},
+          "item": {{ canonical_url | default: request.origin | json }}
+        }
+      ]
     }
   </script>
 {%- endif -%}
