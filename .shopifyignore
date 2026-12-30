@@ -3,6 +3,7 @@ DESIGN.md
 TOKENS.md
 DEVELOPMENT.md
 README.md
+docs/
 *.zip
 _preview/
 .playwright-mcp/
