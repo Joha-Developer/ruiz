@@ -1573,6 +1573,52 @@
   }
 </script>
 
+{%- if request.page_type != 'product' -%}
+  {%- liquid
+    assign service_desc = section.settings.lead_text | strip_html | strip_newlines | strip
+    if service_desc == blank
+      assign service_desc = page_description | default: shop.description | strip_html | strip_newlines | strip
+    endif
+    assign service_price_whole = fallback_cents | divided_by: 100
+    assign service_price_rem = fallback_cents | modulo: 100
+    if service_price_rem != 0
+      assign service_price_rem_str = service_price_rem | prepend: '00' | slice: -2, 2
+      assign service_price_str = service_price_whole | append: '.' | append: service_price_rem_str
+    else
+      assign service_price_str = service_price_whole | append: ''
+    endif
+  -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": {{ raw_heading | json }},
+      "serviceType": {{ crumb_label | default: 'Hosting y Dominio gestionado' | json }},
+      "description": {{ service_desc | json }},
+      "url": {{ canonical_url | default: request.origin | json }},
+      "provider": {
+        "@type": "ProfessionalService",
+        "@id": {{ shop.url | append: '/#organization' | json }},
+        "name": {{ shop.name | json }},
+        "url": {{ shop.url | json }},
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Mérida",
+          "addressCountry": "VE"
+        }
+      },
+      "areaServed": ["España", "Latinoamérica"],
+      "offers": {
+        "@type": "Offer",
+        "price": {{ service_price_str | json }},
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": {{ canonical_url | default: request.origin | json }}
+      }
+    }
+  </script>
+{%- endif -%}
+
 {%- if faq_blocks.size > 0 -%}
   <script type="application/ld+json">
     {

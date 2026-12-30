@@ -23,6 +23,27 @@
   {%- endif -%}
 </section>
 
+{%- if section.settings.emit_faq_schema != false and section.blocks.size > 0 -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {%- for block in section.blocks -%}
+          {
+            "@type": "Question",
+            "name": {{ block.settings.question | json }},
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": {{ block.settings.answer | json }}
+            }
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+{%- endif -%}
+
 {% schema %}
 {
   "name": "t:sections.rd_faq.name",
@@ -39,6 +60,12 @@
       "id": "heading",
       "label": "Titular de sección",
       "default": "Preguntas frecuentes"
+    },
+    {
+      "type": "checkbox",
+      "id": "emit_faq_schema",
+      "label": "Emitir datos estructurados FAQPage (JSON-LD)",
+      "default": true
     },
     {
       "type": "header",

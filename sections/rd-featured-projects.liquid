@@ -27,7 +27,7 @@
       <{{ heading_tag }} class="display rd-t-{{ heading_tag }}">
         {{- section.settings.heading | escape -}}
         {%- if section.settings.heading_accent != blank -%}
-          <br><span class="chrome-acc">{{ section.settings.heading_accent | escape }}</span>
+          {{ ' ' }}<br><span class="chrome-acc">{{ section.settings.heading_accent | escape }}</span>
         {%- endif -%}
       </{{ heading_tag }}>
       {%- if section.settings.subtitle != blank -%}

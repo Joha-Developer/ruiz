@@ -51,6 +51,7 @@
         "color_scheme": "scheme-1",
         "layout_style": "split_sticky",
         "heading": "Preguntas frecuentes sobre nuestros servicios",
+        "emit_faq_schema": true,
         "heading_tag": "h1",
         "subheading_tag": "h3",
         "body_tag": "p"
@@ -98,6 +99,7 @@
         "color_scheme": "scheme-2",
         "layout_style": "centered_ledger",
         "heading": "Presupuestos y pagos",
+        "emit_faq_schema": false,
         "heading_tag": "h2",
         "subheading_tag": "h3",
         "body_tag": "p"
@@ -153,6 +155,7 @@
         "color_scheme": "scheme-1",
         "layout_style": "split_sticky",
         "heading": "Webs, tiendas y CRO",
+        "emit_faq_schema": false,
         "heading_tag": "h2",
         "subheading_tag": "h3",
         "body_tag": "p"
@@ -216,6 +219,7 @@
         "color_scheme": "scheme-3",
         "layout_style": "centered_ledger",
         "heading": "Mantenimiento, hosting y agencias",
+        "emit_faq_schema": false,
         "heading_tag": "h2",
         "subheading_tag": "h3",
         "body_tag": "p"
