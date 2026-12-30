@@ -1,8 +1,10 @@
 {%- liquid
+  assign default_plans_monthly = 'plans.monthly' | t
+  assign default_plans_custom = 'plans.custom' | t
   assign card_count = 0
   for b in section.blocks
     assign b_name = b.settings.name | downcase | strip
-    unless b.settings.layout == 'banner' or b_name == 'agencia'
+    unless b.settings.layout == 'banner' or b_name == 'agencia' or b_name == 'agency'
       assign card_count = card_count | plus: 1
     endunless
   endfor
@@ -25,24 +27,28 @@
         {%- for block in section.blocks -%}
           {%- assign pname = block.settings.name | downcase | strip -%}
           {%- assign is_banner = false -%}
-          {%- if block.settings.layout == 'banner' or pname == 'agencia' -%}
+          {%- if block.settings.layout == 'banner' or pname == 'agencia' or pname == 'agency' -%}
             {%- assign is_banner = true -%}
           {%- endif -%}
 
           {%- unless is_banner -%}
             {%- liquid
+              assign period = block.settings.period | strip
+              if period == blank or period == '/mes'
+                assign period = 'product.month_unit' | t
+              endif
               assign target_url = block.settings.url
               if block.settings.product != blank
                 assign target_url = block.settings.product.url
               endif
               assign features_raw = block.settings.features
               if features_raw == blank
-                if pname contains 'esencial'
-                  assign features_raw = 'Seguridad y monitoreo activo|Backups periódicos verificados|3 horas de cambios menores'
-                elsif pname contains 'crecimiento'
-                  assign features_raw = 'Todo lo del plan Esencial|15 horas de mejoras cada mes|Velocidad y SEO técnico al día'
+                if pname contains 'esencial' or pname contains 'essential'
+                  assign features_raw = 'plans.essential_features' | t
+                elsif pname contains 'crecimiento' or pname contains 'growth'
+                  assign features_raw = 'plans.growth_features' | t
                 elsif pname contains 'pro'
-                  assign features_raw = 'Todo lo del plan Crecimiento|40 horas prioritarias al mes|Informe y llamada mensual'
+                  assign features_raw = 'plans.pro_features' | t
                 endif
               endif
               assign feature_list = features_raw | split: '|'
@@ -68,7 +74,7 @@
                   {%- endif -%}
                 </div>
                 <p class="tier-cad">
-                  {{- block.settings.period | default: '/mes' | escape -}}
+                  {{- period | escape -}}
                   {%- if block.settings.cadence_note != blank -%}
                     {{ ' ' }}· {{ block.settings.cadence_note | escape }}
                   {%- endif -%}
@@ -91,7 +97,7 @@
 
               <a
                 class="btn {% if block.settings.featured %}btn-solid{% else %}btn-glass{% endif %}"
-                href="{{ target_url | default: '#cotizar' }}"
+                href="{% render 'rd-localized-url', url: target_url, fallback: '#cotizar' %}"
               >
                 <span>{{ block.settings.cta_label | escape }}</span>
               </a>
@@ -103,8 +109,12 @@
 
     {%- for block in section.blocks -%}
       {%- assign pname = block.settings.name | downcase | strip -%}
-      {%- if block.settings.layout == 'banner' or pname == 'agencia' -%}
+      {%- if block.settings.layout == 'banner' or pname == 'agencia' or pname == 'agency' -%}
         {%- liquid
+          assign period = block.settings.period | strip
+          if period == blank or period == '/mes'
+            assign period = 'product.month_unit' | t
+          endif
           assign target_url = block.settings.url
           if target_url == '/pages/agencias'
             assign target_url = '#cotizar'
@@ -131,9 +141,9 @@
                 {{ block.settings.price_text | escape }}
               {%- endif -%}
             </span>
-            <span class="tier-cad">{{ block.settings.period | default: '/mes' | escape }}</span>
+            <span class="tier-cad">{{ period | escape }}</span>
           </div>
-          <a class="btn btn-glass" href="{{ target_url | default: '#cotizar' }}">
+          <a class="btn btn-glass" href="{% render 'rd-localized-url', url: target_url, fallback: '#cotizar' %}">
             <span>{{ block.settings.cta_label | escape }}</span>
           </a>
         </div>
@@ -141,36 +151,46 @@
     {%- endfor -%}
 
     {%- if section.settings.show_comparison != false -%}
+      {%- liquid
+        assign default_cmp_scope_custom = 'plans.scope_custom' | t
+        assign default_cmp_scope_plans = 'plans.scope_plans' | t
+        assign default_cmp_pay_custom = 'plans.payment_custom' | t
+        assign default_cmp_pay_plans = 'plans.payment_plans' | t
+        assign default_cmp_fit_custom = 'plans.fit_custom' | t
+        assign default_cmp_fit_plans = 'plans.fit_plans' | t
+        assign default_cmp_del_custom = 'plans.deliverables_custom' | t
+        assign default_cmp_del_plans = 'plans.deliverables_plans' | t
+      -%}
       <div class="lanes-panel glass">
         <table class="lanes-table">
-          <caption class="sr-only">Comparativa entre proyectos a medida y planes mensuales</caption>
+          <caption class="sr-only">{{ 'plans.comparison' | t }}</caption>
           <thead>
             <tr>
-              <th scope="col">Criterio</th>
-              <th scope="col">{{ section.settings.col_custom_label | default: 'Proyectos a medida' | escape }}</th>
-              <th scope="col">{{ section.settings.col_plans_label | default: 'Planes mensuales' | escape }}</th>
+              <th scope="col">{{ 'product.hosting_criterion' | t }}</th>
+              <th scope="col">{{ section.settings.col_custom_label | default: default_plans_custom | escape }}</th>
+              <th scope="col">{{ section.settings.col_plans_label | default: default_plans_monthly | escape }}</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <th scope="row">Alcance</th>
-              <td>{{ section.settings.cmp_scope_custom | escape }}</td>
-              <td>{{ section.settings.cmp_scope_plans | escape }}</td>
+              <th scope="row">{{ 'plans.scope' | t }}</th>
+              <td>{{ section.settings.cmp_scope_custom | default: default_cmp_scope_custom | escape }}</td>
+              <td>{{ section.settings.cmp_scope_plans | default: default_cmp_scope_plans | escape }}</td>
             </tr>
             <tr>
-              <th scope="row">Pago</th>
-              <td>{{ section.settings.cmp_pay_custom | escape }}</td>
-              <td>{{ section.settings.cmp_pay_plans | escape }}</td>
+              <th scope="row">{{ 'plans.payment' | t }}</th>
+              <td>{{ section.settings.cmp_pay_custom | default: default_cmp_pay_custom | escape }}</td>
+              <td>{{ section.settings.cmp_pay_plans | default: default_cmp_pay_plans | escape }}</td>
             </tr>
             <tr>
-              <th scope="row">Ideal para</th>
-              <td>{{ section.settings.cmp_fit_custom | escape }}</td>
-              <td>{{ section.settings.cmp_fit_plans | escape }}</td>
+              <th scope="row">{{ 'plans.best_for' | t }}</th>
+              <td>{{ section.settings.cmp_fit_custom | default: default_cmp_fit_custom | escape }}</td>
+              <td>{{ section.settings.cmp_fit_plans | default: default_cmp_fit_plans | escape }}</td>
             </tr>
             <tr>
-              <th scope="row">Entregables</th>
-              <td>{{ section.settings.cmp_del_custom | escape }}</td>
-              <td>{{ section.settings.cmp_del_plans | escape }}</td>
+              <th scope="row">{{ 'plans.deliverables' | t }}</th>
+              <td>{{ section.settings.cmp_del_custom | default: default_cmp_del_custom | escape }}</td>
+              <td>{{ section.settings.cmp_del_plans | default: default_cmp_del_plans | escape }}</td>
             </tr>
           </tbody>
         </table>

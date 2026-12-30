@@ -1,4 +1,6 @@
 {%- liquid
+  assign default_general_view_projects = 'general.view_projects' | t
+  assign default_general_request_quote = 'general.request_quote' | t
   assign hero_layout = section.settings.hero_layout | default: 'split_device'
   assign showcase_file = section.settings.showcase_asset | default: 'rd-full-aiklo.webp'
   assign showcase_url = section.settings.showcase_url | default: 'aiklo.es'
@@ -41,9 +43,9 @@
 
 {%- capture hero_crumbs -%}
   <nav class="svc-crumbs" aria-label="{{ 'general.breadcrumb' | t }}">
-    <a class="svc-crumb-link" href="{{ routes.root_url }}">Inicio</a>
+    <a class="svc-crumb-link" href="{{ routes.root_url }}">{{ 'general.home' | t }}</a>
     <span class="svc-crumb-sep" aria-hidden="true">/</span>
-    <a class="svc-crumb-link" href="{{ routes.root_url }}#servicios">Servicios</a>
+    <a class="svc-crumb-link" href="{{ routes.root_url }}#servicios">{{ 'nav.services' | t }}</a>
     <span class="svc-crumb-sep" aria-hidden="true">/</span>
     <span class="svc-crumb-current" aria-current="page">{{ crumb_text | escape }}</span>
   </nav>
@@ -68,10 +70,10 @@
   {%- endif -%}
   <div class="svc-ctas">
     <a class="btn btn-solid svc-btn-primary" href="#cotizar">
-      <span>{{ section.settings.primary_label | default: 'Pedir mi presupuesto' | escape }}</span>
+      <span>{{ section.settings.primary_label | default: default_general_request_quote | escape }}</span>
     </a>
-    <a class="btn svc-btn-secondary" href="{{ section.settings.secondary_url | default: fallback_sec_url }}">
-      <span>{{ section.settings.secondary_label | default: 'Ver proyectos' | escape }}</span>
+    <a class="btn svc-btn-secondary" href="{% render 'rd-localized-url', url: section.settings.secondary_url, fallback: fallback_sec_url %}">
+      <span>{{ section.settings.secondary_label | default: default_general_view_projects | escape }}</span>
       <span class="svc-btn-arr" aria-hidden="true">&rarr;</span>
     </a>
   </div>
@@ -89,7 +91,7 @@
     data-url="{{ showcase_url | escape }}"
     data-pills="{{ crumb_text | escape }}"
     data-tags="{{ crumb_text | escape }}"
-    aria-label="Abrir vista completa de {{ showcase_url | escape }}"
+    aria-label="{{ 'projects.open' | t: title: showcase_url | escape }}"
   >
     <span class="svc-frame-bar">
       <span class="svc-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -147,7 +149,7 @@
     <div class="svc-bp bp" role="region" aria-label="{{ section.settings.diagram_title | escape }}">
       <div class="svc-bp-head">
         <span class="svc-bp-title">{{ section.settings.diagram_title | escape }}</span>
-        <span class="svc-bp-count tnum">{{ bp_total }} capas</span>
+        <span class="svc-bp-count tnum">{{ 'services.layers' | t: count: bp_total }}</span>
       </div>
       <ol class="svc-bp-list">
         {%- for block in section.blocks -%}
@@ -298,7 +300,7 @@
               data-url="{{ showcase_url | escape }}"
               data-pills="{{ crumb_text | escape }}"
               data-tags="{{ crumb_text | escape }}"
-              aria-label="Abrir vista monitoreada de {{ showcase_url | escape }}"
+              aria-label="{{ 'services.monitor' | t: title: showcase_url | escape }}"
             >
               <span class="svc-ro-thumb">
                 {%- if section.settings.showcase_image != blank -%}
@@ -316,7 +318,7 @@
                 {%- endif -%}
               </span>
               <span class="svc-ro-mon-meta">
-                <span class="svc-ro-mon-label">Producción activa · {{ 'projects.live_badge' | t }}</span>
+                <span class="svc-ro-mon-label">{{ 'services.production' | t }} · {{ 'projects.live_badge' | t }}</span>
                 <span class="svc-ro-mon-domain">https://{{ showcase_url | escape }}</span>
               </span>
               <span class="svc-ro-mon-open" aria-hidden="true">&rarr;</span>
@@ -348,7 +350,7 @@
               data-url="{{ showcase_url | escape }}"
               data-pills="{{ crumb_text | escape }}"
               data-tags="{{ crumb_text | escape }}"
-              aria-label="Abrir dirección visual de {{ showcase_url | escape }}"
+              aria-label="{{ 'services.visual' | t: title: showcase_url | escape }}"
             >
               <span class="svc-cg-canvas">
                 {%- if section.settings.showcase_image != blank -%}
@@ -379,7 +381,7 @@
                 data-url="{{ showcase_url | escape }}"
                 data-pills="{{ crumb_text | escape }}"
                 data-tags="{{ crumb_text | escape }}"
-                aria-label="Ampliar detalle visual de {{ showcase_url | escape }}"
+                aria-label="{{ 'services.enlarge' | t: title: showcase_url | escape }}"
               >
                 {%- if section.settings.showcase_image != blank -%}
                   {{ section.settings.showcase_image | image_url: width: 720 | image_tag: class: 'svc-cg-crop-img', width: 540, height: 680, loading: 'eager', decoding: 'async', alt: shot_alt }}
@@ -387,7 +389,7 @@
                   <img
                     class="svc-cg-crop-img"
                     src="{{ showcase_src }}"
-                    alt="Detalle visual · {{ showcase_url | escape }}"
+                    alt="{{ 'services.detail' | t: title: showcase_url | escape }}"
                     width="540"
                     height="680"
                     loading="eager"
@@ -396,9 +398,9 @@
                 {%- endif -%}
               </a>
               <div class="svc-cg-spec">
-                <span class="svc-cg-spec-k">Caso</span>
+                <span class="svc-cg-spec-k">{{ 'services.case' | t }}</span>
                 <span class="svc-cg-spec-v">{{ showcase_url | escape }}</span>
-                <span class="svc-cg-spec-k">Disciplina</span>
+                <span class="svc-cg-spec-k">{{ 'services.discipline' | t }}</span>
                 <span class="svc-cg-spec-v">{{ crumb_text | escape }}</span>
               </div>
             </div>
@@ -1386,7 +1388,7 @@
       {
         "@type": "ListItem",
         "position": 1,
-        "name": "Servicios",
+        "name": {{ 'nav.services' | t | json }},
         "item": {{ routes.root_url | append: '#servicios' | prepend: request.origin | json }}
       },
       {

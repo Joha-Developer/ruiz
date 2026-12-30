@@ -14,10 +14,10 @@
 
     {%- if collection.products_count == 0 -%}
       <div class="g-panel glass">
-        <{{ body_tag }} class="g-muted rd-t-{{ body_tag }} rd-text-block">Todavía no hay planes publicados en esta colección.</{{ body_tag }}>
+        <{{ body_tag }} class="g-muted rd-t-{{ body_tag }} rd-text-block">{{ 'collections.empty_plans' | t }}</{{ body_tag }}>
         <div class="hero-ctas">
-          <a class="btn btn-solid" href="{{ routes.root_url }}#planes"><span>Ver planes</span></a>
-          <a class="btn btn-glass" href="{{ routes.root_url }}#cotizar"><span>Pedir presupuesto</span></a>
+          <a class="btn btn-solid" href="{{ routes.root_url }}#planes"><span>{{ 'cart.continue' | t }}</span></a>
+          <a class="btn btn-glass" href="{{ routes.root_url }}#cotizar"><span>{{ 'collections.request_quote' | t }}</span></a>
         </div>
       </div>
     {%- else -%}
@@ -36,7 +36,7 @@
               {%- endif -%}
               <span class="tag tnum">
                 {%- if product.price_varies -%}
-                  Desde {{ product.price_min | money }}
+                  {{ 'collections.from' | t }} {{ product.price_min | money }}
                 {%- else -%}
                   {{ product.price | money }}
                 {%- endif -%}
@@ -49,7 +49,7 @@
           {%- endfor -%}
         </div>
         {%- if paginate.pages > 1 -%}
-          <nav class="col-pag" aria-label="Paginación">{{ paginate | default_pagination }}</nav>
+          <nav class="col-pag" aria-label="{{ 'general.pagination' | t | escape }}">{{ paginate | default_pagination }}</nav>
         {%- endif -%}
       {%- endpaginate -%}
     {%- endif -%}

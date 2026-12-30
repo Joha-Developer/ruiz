@@ -10,60 +10,37 @@
 {%- liquid
   assign raw_str = raw | strip
   assign lc = raw_str | downcase
-  assign is_en = false
-  if request.locale.iso_code == 'en'
-    assign is_en = true
-  endif
+  assign language_code = request.locale.iso_code | split: '-' | first
   assign out_label = raw_str
 
   if mode == 'heading'
     if lc contains 'entrega' or lc contains 'deliver' or lc contains 'frecuencia' or lc contains 'frequency'
-      if is_en
-        assign out_label = 'Billing cycle'
-      else
-        assign out_label = 'Modalidad de suscripción'
-      endif
+      assign out_label = 'product.billing_cycle' | t
     endif
   elsif mode == 'group'
-    if is_en
+    if language_code == 'en'
       if lc contains 'hosting' or lc contains 'dominio'
-        assign out_label = 'Hosting and domain management'
+        assign out_label = 'hosting.name' | t
       elsif lc contains 'esencial'
-        assign out_label = 'Web Maintenance - Essential'
+        assign out_label = 'product.maintenance_essential' | t
       elsif lc contains 'crecimiento'
-        assign out_label = 'Web Maintenance - Growth'
+        assign out_label = 'product.maintenance_growth' | t
       elsif lc contains 'pro' and lc contains 'mantenimiento'
-        assign out_label = 'Web Maintenance - Pro'
+        assign out_label = 'product.maintenance_pro' | t
       elsif lc contains 'mantenimiento'
-        assign out_label = 'Web Maintenance Plan'
+        assign out_label = 'product.maintenance' | t
       endif
     endif
   else
     if lc contains 'entrega' or lc contains 'deliver' or lc contains 'every ' or lc contains 'cada '
       if lc contains '12' or lc contains 'año' or lc contains 'anual' or lc contains 'year' or lc contains 'annual'
-        if is_en
-          assign out_label = 'Annual plan (12 months)'
-        else
-          assign out_label = 'Plan anual (12 meses)'
-        endif
+        assign out_label = 'product.plan_annual' | t
       elsif lc contains '6' or lc contains 'semestr'
-        if is_en
-          assign out_label = 'Semi-annual plan (6 months)'
-        else
-          assign out_label = 'Plan semestral (6 meses)'
-        endif
+        assign out_label = 'product.plan_semiannual' | t
       elsif lc contains '3' or lc contains 'trimestr' or lc contains 'quarter'
-        if is_en
-          assign out_label = 'Quarterly plan (3 months)'
-        else
-          assign out_label = 'Plan trimestral (3 meses)'
-        endif
+        assign out_label = 'product.plan_quarterly' | t
       elsif lc contains '1' or lc contains 'mes' or lc contains 'month'
-        if is_en
-          assign out_label = 'Monthly plan'
-        else
-          assign out_label = 'Plan mensual'
-        endif
+        assign out_label = 'product.plan_monthly' | t
       endif
     endif
   endif

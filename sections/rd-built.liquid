@@ -1,4 +1,5 @@
 {%- liquid
+  assign default_projects_production = 'projects.production' | t
   assign slug = section.settings.asset_slug | default: 'neo4ic'
   assign full_asset = 'rd-full-' | append: slug | append: '.webp'
   assign full_src = full_asset | asset_url
@@ -75,7 +76,7 @@
 <section
   class="built color-{{ section.settings.color_scheme | default: 'scheme-1' }} rd-scheme"
   id="ejemplo"
-  aria-label="{{ section.settings.heading | default: 'Proyecto en producción' | escape }}"
+  aria-label="{{ section.settings.heading | default: default_projects_production | escape }}"
 >
   <div class="built-head">
     <{{ heading_tag }} class="display rd-t-{{ heading_tag }}" style="margin-top: 0;">
@@ -109,7 +110,7 @@
       data-url="{{ display_url | escape }}"
       data-tags="{{ section.settings.project_tags | escape }}"
       data-pills="{{ section.settings.project_tags | escape }}"
-      aria-label="Ver captura completa de {{ section.settings.project_title | escape }}"
+      aria-label="{{ 'projects.view_capture' | t: title: section.settings.project_title | escape }}"
     >
       <span class="device-bar">
         <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -133,7 +134,7 @@
               sizes="{{ built_sizes }}"
               width="1120"
               height="2275"
-              alt="Captura completa de {{ section.settings.project_title | escape }}"
+              alt="{{ 'projects.full_capture' | t: title: section.settings.project_title | escape }}"
               loading="lazy"
               decoding="async"
             >
@@ -148,7 +149,7 @@
             {% endif %}
             width="{{ img_w }}"
             height="{{ img_h }}"
-            alt="Captura completa de {{ section.settings.project_title | escape }}"
+            alt="{{ 'projects.full_capture' | t: title: section.settings.project_title | escape }}"
             loading="lazy"
             decoding="async"
           >

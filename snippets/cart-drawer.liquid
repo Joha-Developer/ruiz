@@ -81,7 +81,7 @@
                   data-cart-qty
                   data-line="{{ forloop.index }}"
                   data-quantity="{{ line_item.quantity | minus: 1 }}"
-                  aria-label="Restar cantidad de {{ line_item.product.title | escape }}"
+                  aria-label="{{ 'cart.decrease' | t: title: line_item.product.title | escape }}"
                 >-</button>
                 <span class="tnum" aria-label="{{ 'cart.quantity' | t }}">{{ line_item.quantity }}</span>
                 <button
@@ -90,7 +90,7 @@
                   data-cart-qty
                   data-line="{{ forloop.index }}"
                   data-quantity="{{ line_item.quantity | plus: 1 }}"
-                  aria-label="Sumar cantidad de {{ line_item.product.title | escape }}"
+                  aria-label="{{ 'cart.increase' | t: title: line_item.product.title | escape }}"
                 >+</button>
               </div>
               <button

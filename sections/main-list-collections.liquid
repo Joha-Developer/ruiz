@@ -1,4 +1,5 @@
 {%- liquid
+  assign default_collections_heading = 'collections.heading' | t
   assign heading_tag = section.settings.heading_tag | default: 'h1'
   assign subheading_tag = section.settings.subheading_tag | default: 'h3'
   assign body_tag = section.settings.body_tag | default: 'p'
@@ -6,12 +7,12 @@
 <section class="sec main-col color-{{ section.settings.color_scheme | default: 'scheme-1' }} rd-scheme" id="cols-{{ section.id }}">
   <div class="wrap">
     <div class="sec-head">
-      <{{ heading_tag }} class="rd-t-{{ heading_tag }}">{{ section.settings.heading | default: 'Planes y servicios' | escape }}</{{ heading_tag }}>
+      <{{ heading_tag }} class="rd-t-{{ heading_tag }}">{{ section.settings.heading | default: default_collections_heading | escape }}</{{ heading_tag }}>
     </div>
 
     {%- if collections.size == 0 -%}
       <div class="g-panel glass">
-        <{{ body_tag }} class="g-muted rd-t-{{ body_tag }} rd-text-block">Todavía no hay colecciones publicadas.</{{ body_tag }}>
+        <{{ body_tag }} class="g-muted rd-t-{{ body_tag }} rd-text-block">{{ 'collections.empty' | t }}</{{ body_tag }}>
         <div class="hero-ctas">
           <a class="btn btn-solid" href="{{ routes.root_url }}"><span>{{ 'not_found.cta' | t }}</span></a>
         </div>
@@ -30,13 +31,13 @@
               {%- else -%}
                 {% render 'rd-project-art', category: 'Shopify', variant: forloop.index %}
               {%- endif -%}
-              <span class="tag tnum">{{ collection.all_products_count }} {% if collection.all_products_count == 1 %}plan{% else %}planes{% endif %}</span>
+              <span class="tag tnum">{{ 'collections.plan_count' | t: count: collection.all_products_count }}</span>
               <{{ subheading_tag }} class="rd-t-{{ subheading_tag }}">{{ collection.title | escape }}</{{ subheading_tag }}>
             </a>
           {%- endfor -%}
         </div>
         {%- if paginate.pages > 1 -%}
-          <nav class="col-pag" aria-label="Paginación">{{ paginate | default_pagination }}</nav>
+          <nav class="col-pag" aria-label="{{ 'general.pagination' | t | escape }}">{{ paginate | default_pagination }}</nav>
         {%- endif -%}
       {%- endpaginate -%}
     {%- endif -%}

@@ -777,7 +777,17 @@
     "main_nav": "Main navigation",
     "breadcrumb": "Breadcrumb navigation",
     "home": "Home",
-    "language_label": "Language selector"
+    "language_label": "Language selector",
+    "request_quote": "Request a quote",
+    "quote": "Get a quote",
+    "view_services": "View services",
+    "view_projects": "View projects",
+    "pagination": "Pagination",
+    "close": "Close",
+    "shortcuts": "Quick links",
+    "back_to_top": "Back to top",
+    "schedule": "Book a call",
+    "calendly": "{{ label }} on Calendly"
   },
   "cart": {
     "title": "Your selection",
@@ -785,16 +795,19 @@
     "empty": "There are no plans in your selection yet.",
     "continue": "View plans",
     "subtotal": "Subtotal",
-    "checkout": "Go to pay",
+    "checkout": "Checkout",
     "view_cart": "View details",
     "remove": "Remove",
     "quantity": "Quantity",
     "one_time": "One-time purchase",
     "plan_label": "Frequency",
-    "taxes_note": "Prices in USD. The final total is confirmed before payment."
+    "taxes_note": "Prices in USD. The final total is confirmed before payment.",
+    "update": "Update",
+    "decrease": "Decrease quantity for {{ title }}",
+    "increase": "Increase quantity for {{ title }}"
   },
   "product": {
-    "add_to_cart": "I want this plan",
+    "add_to_cart": "Choose this plan",
     "adding": "Adding...",
     "added": "Added to cart",
     "sold_out": "Not available",
@@ -814,13 +827,24 @@
     "month_unit": "/month",
     "step_label": "Step {{ num }}",
     "see_all_projects": "View all projects",
-    "hosting_criterion": "Criteria",
+    "hosting_criterion": "Criterion",
     "hosting_traditional": "Traditional post-Kit Digital renewal",
     "hosting_ruiz_col": "Ruiz Digital ($8 USD/month)",
     "period_1m": "1 month",
     "period_3m": "3 months",
     "period_6m": "6 months",
-    "period_12m": "12 months"
+    "period_12m": "12 months",
+    "configure": "Configure and purchase {{ title }}",
+    "add_error": "Couldn’t add this item to your cart",
+    "total": "Total",
+    "plan_monthly": "Monthly plan",
+    "plan_quarterly": "Quarterly plan (3 months)",
+    "plan_semiannual": "Semiannual plan (6 months)",
+    "plan_annual": "Annual plan (12 months)",
+    "maintenance_essential": "Web maintenance – Essential",
+    "maintenance_growth": "Web maintenance – Growth",
+    "maintenance_pro": "Web maintenance – Pro",
+    "maintenance": "Website maintenance plan"
   },
   "contact": {
     "page": {
@@ -854,14 +878,33 @@
       "submit": "Send request"
     },
     "success": "We have received your request. We will respond shortly with your proposal and payment link.",
-    "error": "Review the marked fields before submitting."
+    "error": "Review the marked fields before submitting.",
+    "quote": {
+      "mode": "Preferred way to work together (optional)",
+      "message_help": "If you already have a website, include its URL or platform.",
+      "services_error": "Select at least one service to request a quote.",
+      "name_error": "Enter your name so we know who to address the proposal to.",
+      "email_missing": "Enter an email address so we can send you the proposal.",
+      "email_error": "Enter a valid email address, such as name@yourcompany.com.",
+      "message_error": "Tell us a little more so we can prepare an accurate proposal (at least 10 characters).",
+      "form_title": "Tell us what you need",
+      "form_subtitle": "We’ll send you a proposal and a payment link.",
+      "success_title": "Request sent."
+    }
   },
   "search": {
     "title": "Search",
     "placeholder": "Search services or plans...",
     "submit": "Search",
-    "empty": "Type what you need to search for.",
-    "no_results": "No results found for \"{{ terms }}\"."
+    "empty": "Enter a search term.",
+    "no_results": "No results found for \"{{ terms }}\".",
+    "results_count": {
+      "one": "{{ count }} result",
+      "other": "{{ count }} results"
+    },
+    "plan": "Plan",
+    "service": "Service",
+    "article": "Article"
   },
   "password": {
     "title": "Coming soon",
@@ -872,13 +915,170 @@
     "code": "404",
     "title": "We couldn't find this page",
     "description": "The link may have changed or is not yet published.",
-    "cta": "Back to top"
+    "cta": "Back to home",
+    "error": "Error {{ code }}."
   },
   "projects": {
     "live_badge": "Live",
     "preview_close": "Close full view",
     "scroll_hint": "Scroll within the frame to view the full design.",
     "prev": "Previous projects",
-    "next": "Next projects"
+    "next": "Next projects",
+    "production": "Live project",
+    "view_capture": "View the full screenshot of {{ title }}",
+    "full_capture": "Full screenshot of {{ title }}",
+    "project_capture": "Full project screenshot",
+    "featured": "Featured projects",
+    "open": "Open the full view of {{ title }}",
+    "showcase": "Selected projects and products",
+    "similar": "Request a quote for a similar project",
+    "name": "Ruiz Digital project",
+    "project": "Project",
+    "brands": "Brands and clients",
+    "results": "Results and metrics",
+    "types": {
+      "website": "Website",
+      "product": "Product",
+      "corporate": "Corporate"
+    },
+    "meta": {
+      "custom_theme": "Shopify · Ecommerce · Custom theme",
+      "redesign": "Shopify · Redesign and CRO",
+      "subscription": "Shopify · Subscription product",
+      "catalog": "Shopify · Catalog and SEO",
+      "dtc": "Shopify · DTC store",
+      "b2b_catalog": "Shopify · B2B catalog",
+      "fintech": "WordPress · Elementor · Fintech",
+      "custom_site": "WordPress · Elementor · Custom website",
+      "corporate_site": "WordPress · Elementor · Corporate website",
+      "b2b": "WordPress · Elementor · B2B",
+      "product": "WooCommerce · Product · CRO",
+      "bookings": "WordPress · Elementor · Bookings",
+      "interiors": "WordPress · Elementor · Interior design",
+      "community": "WordPress · Elementor · Community"
+    },
+    "tags": {
+      "custom_theme": "Shopify,Custom theme,Ecommerce",
+      "redesign": "Shopify,Redesign,CRO",
+      "subscription": "Shopify,Subscriptions,CRO",
+      "catalog": "Shopify,Catalog,SEO",
+      "dtc": "Shopify,DTC store,Liquid",
+      "b2b_catalog": "Shopify,B2B catalog,Ecommerce",
+      "fintech": "WordPress,Elementor,Fintech",
+      "custom_site": "WordPress,Elementor,Custom website",
+      "corporate_site": "WordPress,Elementor,Corporate website",
+      "b2b": "WordPress,Elementor,B2B",
+      "product": "WooCommerce,CRO,Product",
+      "bookings": "WordPress,Elementor,Bookings",
+      "interiors": "WordPress,Elementor,Interior design",
+      "community": "WordPress,Elementor,Community"
+    }
+  },
+  "nav": {
+    "services": "Services",
+    "projects": "Projects",
+    "plans": "Plans",
+    "process": "Process",
+    "questions": "FAQs",
+    "agencies": "Agencies",
+    "web_design": "Website design",
+    "shopify": "Shopify development",
+    "themes": "Custom Shopify themes",
+    "ecommerce": "Ecommerce",
+    "cro": "CRO (Conversion)",
+    "maintenance": "Website maintenance",
+    "social": "Social media management",
+    "growth": "Growth plan",
+    "view_plan": "View plan",
+    "support_summary": "Ongoing support, development hours, speed optimization and technical SEO. Priced in USD.",
+    "websites": "Websites and stores",
+    "web_design_summary": "Fast, easy-to-use WordPress sites.",
+    "shopify_summary": "Stores ready to take orders and payments.",
+    "themes_summary": "Liquid sections designed for your brand.",
+    "conversion": "Ecommerce and conversion",
+    "ecommerce_summary": "Product catalogs, payments, shipping and checkout.",
+    "cro_summary": "Audits and improvements to increase sales.",
+    "growth_support": "Support and growth",
+    "maintenance_summary": "Security, backups and monthly support hours.",
+    "social_summary": "Content planning and design for a consistent presence.",
+    "growth_summary": "Monthly maintenance, development hours, speed optimization and technical SEO. Priced in USD.",
+    "team": "One team to build, optimize and maintain your online presence.",
+    "all_services": "View all services",
+    "conversion_support": "Conversion, support and social media"
+  },
+  "footer": {
+    "tagline": "One team for websites, Shopify themes, CRO, maintenance and social media.",
+    "social_profile": "Social profile",
+    "essential": "Essential plan",
+    "pro": "Pro plan",
+    "agency_plan": "Ask about our agency plan",
+    "navigation": "Navigation",
+    "faq": "Frequently asked questions",
+    "all_areas": "All our services",
+    "cro": "Conversion rate optimization (CRO)"
+  },
+  "plans": {
+    "monthly": "Monthly plans",
+    "custom": "Custom projects",
+    "comparison": "Custom projects and monthly plans compared",
+    "scope": "Scope",
+    "payment": "Payment",
+    "best_for": "Best for",
+    "deliverables": "Deliverables",
+    "essential_features": "Security and active monitoring|Regular, verified backups|3 hours of minor updates",
+    "growth_features": "Everything in Essential|15 hours of improvements each month|Ongoing speed optimization and technical SEO",
+    "pro_features": "Everything in Growth|40 hours of priority support per month|Monthly report and call",
+    "scope_custom": "New websites, Shopify OS 2.0 themes, online stores, CRO projects or apps built from scratch.",
+    "scope_plans": "Security, backups, updates, speed optimization, technical SEO and monthly support hours.",
+    "payment_custom": "A proposal with a clear scope and a payment link in USD.",
+    "payment_plans": "Monthly payments in USD via PayPal for 1, 3 or 6 months of support.",
+    "fit_custom": "Launching, migrating or redesigning your website or online store to increase sales.",
+    "fit_plans": "Keeping your Shopify or WordPress site fast, reliable and improving month after month.",
+    "deliverables_custom": "A live site, editable custom code and customer journeys designed to convert.",
+    "deliverables_plans": "Updates billed against your available hours, backups and a progress report."
+  },
+  "collections": {
+    "heading": "Plans and services",
+    "empty": "No collections have been published yet.",
+    "empty_plans": "No plans have been published in this collection yet.",
+    "request_quote": "Request a quote",
+    "from": "From",
+    "plan_count": {
+      "one": "{{ count }} plan",
+      "other": "{{ count }} plans"
+    }
+  },
+  "agency": {
+    "samples": "Selected Ruiz Digital projects",
+    "cover": "{{ title }} cover image",
+    "compare": "Compare with an in-house team or freelancers"
+  },
+  "services": {
+    "view": "View service",
+    "deliverables": "Included deliverables",
+    "layers": {
+      "one": "{{ count }} layer",
+      "other": "{{ count }} layers"
+    },
+    "monitor": "Open the monitoring view for {{ title }}",
+    "production": "In production",
+    "visual": "View the art direction for {{ title }}",
+    "enlarge": "Enlarge the design detail for {{ title }}",
+    "detail": "Design detail · {{ title }}",
+    "case": "Case study",
+    "discipline": "Discipline"
+  },
+  "hosting": {
+    "activate": "Activate hosting for $8/month",
+    "schedule": "Book a free migration call (30 min)",
+    "breadcrumb": "Hosting and domain",
+    "accent": "$8/month",
+    "heading": "Keep your website and domain secure after Kit Digital for $8/month",
+    "name": "Hosting and domain management",
+    "infrastructure": "Key infrastructure guarantees",
+    "traditional": "Standard renewal",
+    "site": "WordPress site managed by Ruiz Digital",
+    "faq_intro": "Questions about your current Kit Digital provider or your email accounts? We review your domain before moving any DNS records.",
+    "configure": "Configure and activate {{ title }}"
   }
 }

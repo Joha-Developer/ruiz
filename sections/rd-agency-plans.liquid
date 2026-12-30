@@ -6,7 +6,7 @@
     {% for block in plans %}
       <article class="ag-deal{% if block.settings.featured %} ag-featured{% endif %}" {{ block.shopify_attributes }}>
         <div>
-          <small>0{{ forloop.index }} / {{ block.settings.price_text | escape }}{{ block.settings.period | escape }} · {{ block.settings.cadence_note | escape }}</small>
+          <small>0{{ forloop.index }} / {{ block.settings.price_text | escape }}{% if block.settings.period == '/mes' %}{{ 'product.month_unit' | t }}{% else %}{{ block.settings.period | escape }}{% endif %} · {{ block.settings.cadence_note | escape }}</small>
           <h3>{{ block.settings.name | escape }}</h3>
           <p>{{ block.settings.description }}</p>
         </div>
@@ -20,7 +20,7 @@
     {% assign comparisons = section.blocks | where: 'type', 'comparison' %}
     {% if comparisons.size > 0 %}
       <details class="ag-entry ag-compare">
-        <summary>Comparar con equipo propio o freelancers</summary>
+        <summary>{{ 'agency.compare' | t }}</summary>
         {% for block in comparisons %}
           <div class="ag-matrix" {{ block.shopify_attributes }}>
             <h3>{{ block.settings.title | escape }}</h3>

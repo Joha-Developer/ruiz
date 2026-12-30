@@ -1,7 +1,7 @@
 <aside
   class="host-vault"
   id="vault-{{ section.id }}"
-  aria-label="Configurar y activar {{ vault_plan_name | escape }}"
+  aria-label="{{ 'hosting.configure' | t: title: vault_plan_name | escape }}"
 >
   {%- if section.settings.promo_callout != blank -%}
     <div class="vault-banner">{{ section.settings.promo_callout | escape }}</div>
@@ -238,7 +238,7 @@
 
         {%- if sec_label != blank and sec_url != blank -%}
           <a
-            href="{{ sec_url }}"
+            href="{% render 'rd-localized-url', url: sec_url %}"
             class="vault-btn-secondary"
             {% if sec_url contains '://' %}target="_blank" rel="noopener noreferrer"{% endif %}
           >
@@ -324,13 +324,13 @@
           </div>
         {%- endif -%}
 
-        <a href="{{ fallback_cta_url }}" class="vault-btn-primary" data-preview-cta>
+        <a href="{% render 'rd-localized-url', url: fallback_cta_url %}" class="vault-btn-primary" data-preview-cta>
           <span>{{ pdp_cta_label }}</span>
         </a>
 
         {%- if sec_label != blank and sec_url != blank -%}
           <a
-            href="{{ sec_url }}"
+            href="{% render 'rd-localized-url', url: sec_url %}"
             class="vault-btn-secondary"
             {% if sec_url contains '://' %}target="_blank" rel="noopener noreferrer"{% endif %}
           >

@@ -11,12 +11,12 @@
       {%- if section.settings.link_1_label != blank or section.settings.link_2_label != blank -%}
         <div class="text-links">
           {%- if section.settings.link_1_label != blank -%}
-            <a href="{{ section.settings.link_1_url | default: '#servicios' }}">
+            <a href="{% render 'rd-localized-url', url: section.settings.link_1_url, fallback: '#servicios' %}">
               {{- section.settings.link_1_label | escape }} →
             </a>
           {%- endif -%}
           {%- if section.settings.link_2_label != blank -%}
-            <a href="{{ section.settings.link_2_url | default: '#planes' }}">
+            <a href="{% render 'rd-localized-url', url: section.settings.link_2_url, fallback: '#planes' %}">
               {{- section.settings.link_2_label | escape }} →
             </a>
           {%- endif -%}
@@ -28,7 +28,7 @@
   {%- if section.blocks.size > 0 -%}
     <div class="cells glass">
       {%- for block in section.blocks -%}
-        <a class="cell" href="{{ block.settings.url | default: '#servicios' }}" {{ block.shopify_attributes }}>
+        <a class="cell" href="{% render 'rd-localized-url', url: block.settings.url, fallback: '#servicios' %}" {{ block.shopify_attributes }}>
           <span class="tag">{{ block.settings.tag | escape }}</span>
           <span class="arrow" aria-hidden="true">{% render 'rd-icon', name: 'arrow-right' %}</span>
           <{{ subheading_tag }} class="cell-label rd-t-{{ subheading_tag }}">{{ block.settings.title | escape }}</{{ subheading_tag }}>

@@ -1,4 +1,5 @@
 {%- liquid
+  assign default_services_view = 'services.view' | t
   assign heading_tag = section.settings.heading_tag | default: 'h2'
   assign subheading_tag = section.settings.subheading_tag | default: 'h3'
   assign body_tag = section.settings.body_tag | default: 'p'
@@ -19,8 +20,8 @@
         <article class="row" {{ block.shopify_attributes }}>
           <{{ subheading_tag }} class="rd-subhead rd-t-{{ subheading_tag }}">{{ block.settings.title | escape }}</{{ subheading_tag }}>
           <{{ body_tag }} class="rd-t-{{ body_tag }} rd-text-block">{{ block.settings.description | escape }}</{{ body_tag }}>
-          <a class="row-cta" href="{{ block.settings.url | default: '#cotizar' }}">
-            {{- block.settings.cta_label | default: 'Ver servicio' | escape }} →
+          <a class="row-cta" href="{% render 'rd-localized-url', url: block.settings.url, fallback: '#cotizar' %}">
+            {{- block.settings.cta_label | default: default_services_view | escape }} →
           </a>
         </article>
       {%- endfor -%}

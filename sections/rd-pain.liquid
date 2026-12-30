@@ -8,7 +8,7 @@
     <{{ body_tag }} class="pain-small rd-t-{{ body_tag }} rd-text-block">{{ section.settings.subtext | escape }}</{{ body_tag }}>
   {%- endif -%}
   {%- if section.settings.cta_label != blank -%}
-    <a class="btn btn-glass" href="{{ section.settings.cta_url | default: '#cotizar' }}">
+    <a class="btn btn-glass" href="{% render 'rd-localized-url', url: section.settings.cta_url, fallback: '#cotizar' %}">
       <span>{{ section.settings.cta_label | escape }}</span>
     </a>
   {%- endif -%}

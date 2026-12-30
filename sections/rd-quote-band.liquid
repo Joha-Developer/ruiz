@@ -1,4 +1,5 @@
 {%- liquid
+  assign default_general_request_quote = 'general.request_quote' | t
   assign panel_open = false
   assign contact_page = false
   if template.name == 'page' and template.suffix == 'contact'
@@ -10,9 +11,12 @@
   assign heading_tag = section.settings.heading_tag | default: 'h2'
   assign body_tag = section.settings.body_tag | default: 'p'
   assign form_heading_tag = 'h3'
-  assign form_title = section.settings.form_title
-  assign form_subtitle = section.settings.form_subtitle
-  assign success_title = section.settings.success_title
+  assign default_form_title = 'contact.quote.form_title' | t
+  assign form_title = section.settings.form_title | default: default_form_title
+  assign default_form_subtitle = 'contact.quote.form_subtitle' | t
+  assign form_subtitle = section.settings.form_subtitle | default: default_form_subtitle
+  assign default_success_title = 'contact.quote.success_title' | t
+  assign success_title = section.settings.success_title | default: default_success_title
   if contact_page
     assign form_heading_tag = 'h2'
     if request.locale.iso_code == 'en'
@@ -47,49 +51,48 @@
       {%- endif -%}
 
       <fieldset class="q-fs" aria-describedby="err-svc-{{ section.id }}">
-        <legend>{% if contact_page %}{{ 'contact.page.services' | t }}{% else %}Servicios que te interesan (elige uno o más){% endif %}</legend>
+        <legend>{{ 'contact.page.services' | t }}</legend>
         <div class="q-chips">
+          {%- comment -%}Keep stored service selections and submitted values stable across languages.{%- endcomment -%}
           {%- assign service_opts = 'Webs y tiendas|Temas Shopify|Ecommerce|CRO|Redes sociales|Mantenimiento|Agencias / White-label' | split: '|' -%}
           {%- assign default_svc = section.settings.default_service | strip -%}
           {%- assign initial_svcs = '' -%}
           {%- if default_svc != blank and service_opts contains default_svc -%}
             {%- assign initial_svcs = default_svc -%}
           {%- endif -%}
-          {%- if contact_page -%}
-            {%- assign service_labels = 'contact.page.service_options' | t | split: '|' -%}
-          {%- endif -%}
+          {%- assign service_labels = 'contact.page.service_options' | t | split: '|' -%}
           {%- for svc in service_opts -%}
             <label class="q-chip-opt">
               <input type="checkbox" class="sr-only q-svc-chk" value="{{ svc | escape }}"{% if contact_page %} aria-describedby="err-svc-{{ section.id }}"{% endif %}{% if default_svc != blank and default_svc == svc %} checked{% endif %}>
-              <span class="q-chip">{% if contact_page %}{{ service_labels[forloop.index0] | default: svc | escape }}{% else %}{{ svc | escape }}{% endif %}</span>
+              <span class="q-chip">{{ service_labels[forloop.index0] | default: svc | escape }}</span>
             </label>
           {%- endfor -%}
         </div>
         <input type="hidden" name="contact[servicios]" class="q-svc-hidden" value="{{ initial_svcs | escape }}">
-        <span class="q-err q-err-svc" id="err-svc-{{ section.id }}"{% if contact_page %} data-error="{{ 'contact.page.services_error' | t | escape }}"{% endif %} aria-live="polite" hidden></span>
+        <span class="q-err q-err-svc" id="err-svc-{{ section.id }}"{% if contact_page %} data-error="{{ 'contact.page.services_error' | t | escape }}"{% else %} data-error="{{ 'contact.quote.services_error' | t | escape }}"{% endif %} aria-live="polite" hidden></span>
       </fieldset>
 
       <fieldset class="q-fs">
-        <legend>{% if contact_page %}{{ 'contact.page.starting_point' | t }}{% else %}Punto de partida (opcional){% endif %}</legend>
+        <legend>{{ 'contact.page.starting_point' | t }}</legend>
         <div class="q-chips">
           <label class="q-chip-opt">
             <input type="radio" class="sr-only" name="contact[punto_de_partida]" value="Desde cero">
-            <span class="q-chip">{% if contact_page %}{{ 'contact.page.from_scratch' | t }}{% else %}Desde cero{% endif %}</span>
+            <span class="q-chip">{{ 'contact.page.from_scratch' | t }}</span>
           </label>
           <label class="q-chip-opt">
             <input type="radio" class="sr-only" name="contact[punto_de_partida]" value="Rediseño">
-            <span class="q-chip">{% if contact_page %}{{ 'contact.page.redesign' | t }}{% else %}Rediseño{% endif %}</span>
+            <span class="q-chip">{{ 'contact.page.redesign' | t }}</span>
           </label>
           <label class="q-chip-opt">
             <input type="radio" class="sr-only" name="contact[punto_de_partida]" value="Ya tengo web">
-            <span class="q-chip">{% if contact_page %}{{ 'contact.page.existing_site' | t }}{% else %}Ya tengo web{% endif %}</span>
+            <span class="q-chip">{{ 'contact.page.existing_site' | t }}</span>
           </label>
         </div>
       </fieldset>
 
       <div class="q-grid">
         <div class="q-field">
-          <label for="q-name-{{ section.id }}">{% if contact_page %}{{ 'contact.page.name' | t }}{% else %}Tu nombre{% endif %}</label>
+          <label for="q-name-{{ section.id }}">{{ 'contact.page.name' | t }}</label>
           <input
             class="q-input"
             id="q-name-{{ section.id }}"
@@ -100,11 +103,11 @@
             aria-describedby="err-name-{{ section.id }}"
             required
           >
-          <span class="q-err q-err-name" id="err-name-{{ section.id }}"{% if contact_page %} data-error="{{ 'contact.page.name_error' | t | escape }}"{% endif %} aria-live="polite" hidden></span>
+          <span class="q-err q-err-name" id="err-name-{{ section.id }}"{% if contact_page %} data-error="{{ 'contact.page.name_error' | t | escape }}"{% else %} data-error="{{ 'contact.quote.name_error' | t | escape }}"{% endif %} aria-live="polite" hidden></span>
         </div>
 
         <div class="q-field">
-          <label for="q-email-{{ section.id }}">{% if contact_page %}{{ 'contact.page.email' | t }}{% else %}Tu correo{% endif %}</label>
+          <label for="q-email-{{ section.id }}">{{ 'contact.page.email' | t }}</label>
           <input
             class="q-input"
             id="q-email-{{ section.id }}"
@@ -115,18 +118,18 @@
             aria-describedby="err-email-{{ section.id }}"
             required
           >
-          <span class="q-err q-err-email" id="err-email-{{ section.id }}"{% if contact_page %} data-error="{{ 'contact.page.email_error' | t | escape }}" data-missing="{{ 'contact.page.email_missing' | t | escape }}"{% endif %} aria-live="polite" hidden></span>
+          <span class="q-err q-err-email" id="err-email-{{ section.id }}"{% if contact_page %} data-error="{{ 'contact.page.email_error' | t | escape }}" data-missing="{{ 'contact.page.email_missing' | t | escape }}"{% else %} data-error="{{ 'contact.quote.email_error' | t | escape }}" data-missing="{{ 'contact.quote.email_missing' | t | escape }}"{% endif %} aria-live="polite" hidden></span>
         </div>
       </div>
 
       {% if template.suffix == 'agencias' %}
         <div class="q-field">
-          <label for="q-plan-{{ section.id }}">Modalidad de colaboración (opcional)</label>
+          <label for="q-plan-{{ section.id }}">{{ 'contact.quote.mode' | t }}</label>
           <input class="q-input" id="q-plan-{{ section.id }}" type="text" name="contact[modalidad]" data-quote-plan>
         </div>
       {% endif %}
       <div class="q-field">
-        <label for="q-msg-{{ section.id }}">{% if contact_page %}{{ 'contact.page.message' | t }}{% else %}Cuéntanos brevemente tu proyecto{% endif %}</label>
+        <label for="q-msg-{{ section.id }}">{{ 'contact.page.message' | t }}</label>
         <textarea
           class="q-input"
           id="q-msg-{{ section.id }}"
@@ -135,17 +138,17 @@
           aria-describedby="help-msg-{{ section.id }} err-msg-{{ section.id }}"
           required
         >{%- if form.body -%}{{ form.body | escape }}{%- endif -%}</textarea>
-        <span class="q-help" id="help-msg-{{ section.id }}">{% if contact_page %}{{ 'contact.page.message_help' | t }}{% else %}Incluye enlace actual o plataforma si ya tienes una web.{% endif %}</span>
-        <span class="q-err q-err-msg" id="err-msg-{{ section.id }}"{% if contact_page %} data-error="{{ 'contact.page.message_error' | t | escape }}"{% endif %} aria-live="polite" hidden></span>
+        <span class="q-help" id="help-msg-{{ section.id }}">{% if contact_page %}{{ 'contact.page.message_help' | t }}{% else %}{{ 'contact.quote.message_help' | t }}{% endif %}</span>
+        <span class="q-err q-err-msg" id="err-msg-{{ section.id }}"{% if contact_page %} data-error="{{ 'contact.page.message_error' | t | escape }}"{% else %} data-error="{{ 'contact.quote.message_error' | t | escape }}"{% endif %} aria-live="polite" hidden></span>
       </div>
 
       <div class="q-actions">
         <button type="submit" class="btn btn-solid q-submit">
-          <span>{% if contact_page %}{{ 'contact.page.submit' | t }}{% else %}Enviar solicitud{% endif %}</span>
+          <span>{{ 'contact.page.submit' | t }}</span>
         </button>
         {% unless contact_page %}
           <button type="button" class="btn btn-glass q-close">
-            <span>Cerrar</span>
+            <span>{{ 'general.close' | t }}</span>
           </button>
         {% endunless %}
       </div>
@@ -185,7 +188,7 @@
       aria-expanded="{% if panel_open %}true{% else %}false{% endif %}"
       aria-controls="quote-panel-{{ section.id }}"
     >
-      <span>{{ section.settings.cta_label | default: 'Pedir mi presupuesto' | escape }}</span>
+      <span>{{ section.settings.cta_label | default: default_general_request_quote | escape }}</span>
     </button>
 
     <div class="form-card glass quote-panel" id="quote-panel-{{ section.id }}" {% unless panel_open %}hidden{% endunless %}>
@@ -287,12 +290,12 @@
       const emailVal = emailIn ? emailIn.value.trim() : '';
       const msgVal = msgIn ? msgIn.value.trim() : '';
 
-      const eSvc = svcs.length ? '' : (errSvc?.dataset.error || 'Elige al menos un servicio para poder cotizar.');
-      const eName = nameVal ? '' : (errName?.dataset.error || 'Falta tu nombre. Escríbelo para saber a quién dirigir la propuesta.');
+      const eSvc = svcs.length ? '' : errSvc.dataset.error;
+      const eName = nameVal ? '' : errName.dataset.error;
       const eEmail = !emailVal
-        ? (errEmail?.dataset.missing || 'Falta tu correo. Sin él no podemos enviarte la propuesta.')
-        : (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal) ? '' : (errEmail?.dataset.error || 'El formato del correo no es válido. Usa algo como nombre@tuempresa.com.'));
-      const eMsg = msgVal.length >= 10 ? '' : (errMsg?.dataset.error || 'Cuéntanos un poco más (mínimo 10 caracteres) para preparar una propuesta precisa.');
+        ? errEmail.dataset.missing
+        : (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal) ? '' : errEmail.dataset.error);
+      const eMsg = msgVal.length >= 10 ? '' : errMsg.dataset.error;
 
       showErr(errSvc, null, eSvc);
       showErr(errName, nameIn, eName);

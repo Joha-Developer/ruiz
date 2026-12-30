@@ -1,9 +1,11 @@
 {%- liquid
+  assign default_footer_tagline = 'footer.tagline' | t
+  assign default_general_request_quote = 'general.request_quote' | t
   assign brand_name = section.settings.brand_name | default: shop.name
   assign root_prefix = routes.root_url | append: '/' | replace: '//', '/'
   assign social_page = pages['gestion-de-redes-sociales']
   assign agencies = pages.agencias
-  assign cta_label = section.settings.cta_label | default: 'Pedir mi presupuesto'
+  assign cta_label = section.settings.cta_label | default: default_general_request_quote
   assign cta_url = section.settings.cta_url | default: '#cotizar'
   assign agency_location = settings.agency_location | default: 'Mérida, Venezuela'
   assign agency_email = settings.agency_email | default: 'sebas.ruizdigital@gmail.com'
@@ -54,13 +56,13 @@
         </p>
 
         <{{ body_tag }} class="foot-line rd-t-{{ body_tag }} rd-text-block">
-          {{- section.settings.tagline | default: 'Webs, temas Shopify, CRO, mantenimiento y redes sociales en un solo equipo.' | escape -}}
+          {{- section.settings.tagline | default: default_footer_tagline | escape -}}
         </{{ body_tag }}>
 
         {% if agency_social != blank %}
           <div class="socials">
             {% if has_social_url %}
-              <a href="{{ agency_social | escape }}" target="_blank" rel="noopener noreferrer">Perfil social ↗</a>
+              <a href="{{ agency_social | escape }}" target="_blank" rel="noopener noreferrer">{{ 'footer.social_profile' | t }} ↗</a>
             {% elsif is_social_handle %}
               <a class="socials-handle" href="https://instagram.com/{{ social_handle | url_encode }}" target="_blank" rel="noopener noreferrer">{{ agency_social | escape }}</a>
             {% else %}
@@ -72,72 +74,72 @@
 
       <div class="foot-cols">
         <div>
-          <{{ heading_tag }} class="rd-t-{{ heading_tag }}">Servicios</{{ heading_tag }}>
-          <a href="{{ root_prefix }}pages/creacion-de-paginas-web">Creación de páginas web</a>
-          <a href="{{ root_prefix }}pages/desarrollo-shopify">Desarrollo Shopify</a>
-          <a href="{{ root_prefix }}pages/temas-shopify">Temas Shopify a medida</a>
-          <a href="{{ root_prefix }}pages/ecommerce">Ecommerce</a>
-          <a href="{{ root_prefix }}pages/cro-optimizacion-de-conversion">CRO (Conversión)</a>
-          <a href="{{ root_prefix }}pages/mantenimiento-web">Mantenimiento web</a>
+          <{{ heading_tag }} class="rd-t-{{ heading_tag }}">{{ 'nav.services' | t }}</{{ heading_tag }}>
+          <a href="{{ root_prefix }}pages/creacion-de-paginas-web">{{ 'nav.web_design' | t }}</a>
+          <a href="{{ root_prefix }}pages/desarrollo-shopify">{{ 'nav.shopify' | t }}</a>
+          <a href="{{ root_prefix }}pages/temas-shopify">{{ 'nav.themes' | t }}</a>
+          <a href="{{ root_prefix }}pages/ecommerce">{{ 'nav.ecommerce' | t }}</a>
+          <a href="{{ root_prefix }}pages/cro-optimizacion-de-conversion">{{ 'nav.cro' | t }}</a>
+          <a href="{{ root_prefix }}pages/mantenimiento-web">{{ 'nav.maintenance' | t }}</a>
           {% if social_page != blank %}
-            <a href="{{ social_page.url }}">Gestión de redes sociales</a>
+            <a href="{{ social_page.url }}">{{ 'nav.social' | t }}</a>
           {% endif %}
         </div>
 
         <div>
-          <{{ heading_tag }} class="rd-t-{{ heading_tag }}">Planes mensuales</{{ heading_tag }}>
-          <a href="{{ root_prefix }}products/mantenimiento-web-esencial">Plan Esencial</a>
-          <a href="{{ root_prefix }}products/mantenimiento-web-crecimiento">Plan Crecimiento</a>
-          <a href="{{ root_prefix }}products/mantenimiento-web-pro">Plan Pro</a>
+          <{{ heading_tag }} class="rd-t-{{ heading_tag }}">{{ 'plans.monthly' | t }}</{{ heading_tag }}>
+          <a href="{{ root_prefix }}products/mantenimiento-web-esencial">{{ 'footer.essential' | t }}</a>
+          <a href="{{ root_prefix }}products/mantenimiento-web-crecimiento">{{ 'nav.growth' | t }}</a>
+          <a href="{{ root_prefix }}products/mantenimiento-web-pro">{{ 'footer.pro' | t }}</a>
           {% if agencies != blank and agencies.template_suffix == 'agencias' %}
-            <a href="{{ agencies.url }}">Agencias</a>
+            <a href="{{ agencies.url }}">{{ 'nav.agencies' | t }}</a>
           {% else %}
-            <a href="{{ root_prefix }}#cotizar">Consultar plan para agencias</a>
+            <a href="{{ root_prefix }}#cotizar">{{ 'footer.agency_plan' | t }}</a>
           {% endif %}
-          <a href="{{ routes.cart_url }}">Tu selección</a>
+          <a href="{{ routes.cart_url }}">{{ 'cart.title' | t }}</a>
         </div>
 
         <div>
-          <{{ heading_tag }} class="rd-t-{{ heading_tag }}">Navegación</{{ heading_tag }}>
-          <a href="{{ root_prefix }}#proyectos">Proyectos</a>
-          <a href="{{ root_prefix }}#servicios">Servicios</a>
-          <a href="{{ root_prefix }}#proceso">Proceso</a>
-          <a href="{{ root_prefix }}#faq">Preguntas frecuentes</a>
-          <a href="{{ cta_url }}">{{ cta_label | escape }}</a>
+          <{{ heading_tag }} class="rd-t-{{ heading_tag }}">{{ 'footer.navigation' | t }}</{{ heading_tag }}>
+          <a href="{{ root_prefix }}#proyectos">{{ 'nav.projects' | t }}</a>
+          <a href="{{ root_prefix }}#servicios">{{ 'nav.services' | t }}</a>
+          <a href="{{ root_prefix }}#proceso">{{ 'nav.process' | t }}</a>
+          <a href="{{ root_prefix }}#faq">{{ 'footer.faq' | t }}</a>
+          <a href="{% render 'rd-localized-url', url: cta_url %}">{{ cta_label | escape }}</a>
         </div>
 
         <div>
-          <{{ heading_tag }} class="rd-t-{{ heading_tag }}">Contacto</{{ heading_tag }}>
+          <{{ heading_tag }} class="rd-t-{{ heading_tag }}">{{ 'contact.page.label' | t }}</{{ heading_tag }}>
           {%- if agency_email contains '@' -%}
             <a href="mailto:{{ agency_email | escape }}">{{ agency_email | escape }}</a>
           {%- else -%}
             <span class="addr">{{ agency_email | escape }}</span>
           {%- endif -%}
           {% if pages.contact != blank and pages.contact.template_suffix == 'contact' %}
-            <a href="{{ pages.contact.url }}">Contacto</a>
+            <a href="{{ pages.contact.url }}">{{ 'contact.page.label' | t }}</a>
           {% else %}
-            <a href="{{ root_prefix }}#cotizar">Contacto</a>
+            <a href="{{ root_prefix }}#cotizar">{{ 'contact.page.label' | t }}</a>
           {% endif %}
           <span class="addr">{{ agency_location | escape }}</span>
-          <a href="{{ cta_url }}">{{ cta_label | escape }} →</a>
+          <a href="{% render 'rd-localized-url', url: cta_url %}">{{ cta_label | escape }} →</a>
         </div>
       </div>
     </div>
 
     <details class="areas">
       <summary>
-        <span>Todas nuestras áreas de servicio</span>
+        <span>{{ 'footer.all_areas' | t }}</span>
         <i aria-hidden="true"></i>
       </summary>
       <div class="areas-links">
-        <a href="{{ root_prefix }}pages/creacion-de-paginas-web">Creación de páginas web</a>
-        <a href="{{ root_prefix }}pages/desarrollo-shopify">Desarrollo Shopify</a>
-        <a href="{{ root_prefix }}pages/temas-shopify">Temas Shopify a medida</a>
-        <a href="{{ root_prefix }}pages/ecommerce">Ecommerce</a>
-        <a href="{{ root_prefix }}pages/cro-optimizacion-de-conversion">CRO (optimización de conversión)</a>
-        <a href="{{ root_prefix }}pages/mantenimiento-web">Mantenimiento web</a>
+        <a href="{{ root_prefix }}pages/creacion-de-paginas-web">{{ 'nav.web_design' | t }}</a>
+        <a href="{{ root_prefix }}pages/desarrollo-shopify">{{ 'nav.shopify' | t }}</a>
+        <a href="{{ root_prefix }}pages/temas-shopify">{{ 'nav.themes' | t }}</a>
+        <a href="{{ root_prefix }}pages/ecommerce">{{ 'nav.ecommerce' | t }}</a>
+        <a href="{{ root_prefix }}pages/cro-optimizacion-de-conversion">{{ 'footer.cro' | t }}</a>
+        <a href="{{ root_prefix }}pages/mantenimiento-web">{{ 'nav.maintenance' | t }}</a>
         {% if social_page != blank %}
-          <a href="{{ social_page.url }}">Gestión de redes sociales</a>
+          <a href="{{ social_page.url }}">{{ 'nav.social' | t }}</a>
         {% endif %}
       </div>
     </details>
@@ -146,8 +148,8 @@
       <span>© {{ 'now' | date: '%Y' }} {{ brand_name | escape }}. {{ agency_location | escape }}.</span>
       {% render 'rd-language-selector', context: 'footer' %}
       <span class="foot-legal">
-        <a href="{{ root_prefix }}#planes">Planes</a>
-        <a href="{{ cta_url }}">Cotizar</a>
+        <a href="{{ root_prefix }}#planes">{{ 'nav.plans' | t }}</a>
+        <a href="{% render 'rd-localized-url', url: cta_url %}">{{ 'general.quote' | t }}</a>
       </span>
     </div>
   </div>

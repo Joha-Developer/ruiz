@@ -10,7 +10,7 @@
     </div>
     {% if section.blocks.size > 0 %}
       <fieldset class="ag-folio">
-        <legend class="sr-only">Muestras de proyectos de Ruiz Digital</legend>
+        <legend class="sr-only">{{ 'agency.samples' | t }}</legend>
         {% for block in section.blocks %}
           {% liquid
             assign file = 'rd-work-' | append: block.settings.slug | append: '.webp'
@@ -27,7 +27,7 @@
             {% if block.settings.image != blank %}
               {{ block.settings.image | image_url: width: 1440 | image_tag: widths: '480, 720, 960, 1440', sizes: '(min-width: 960px) 45vw, 90vw', alt: block.settings.title, loading: loading }}
             {% else %}
-              <img src="{{ file | asset_url }}" alt="Portada de {{ block.settings.title | escape }}" width="1280" height="800" loading="{{ loading }}">
+              <img src="{{ file | asset_url }}" alt="{{ 'agency.cover' | t: title: block.settings.title | escape }}" width="1280" height="800" loading="{{ loading }}">
             {% endif %}
           </div>
         {% endfor %}

@@ -1,4 +1,7 @@
 {%- liquid
+  assign default_projects_project = 'projects.project' | t
+  assign default_nav_plans = 'nav.plans' | t
+  assign default_product_add_to_cart = 'product.add_to_cart' | t
   assign current_variant = product.selected_or_first_available_variant
   assign selected_selling_plan = product.selected_selling_plan
   if selected_selling_plan == blank and current_variant.requires_selling_plan and current_variant.selling_plan_allocations.size > 0
@@ -51,7 +54,7 @@
   assign initial_qty = initial_months
   assign ssr_total_price = display_price | times: initial_qty
   assign price_unit = section.settings.price_unit | strip
-  if price_unit == '/mes' and request.locale.iso_code == 'en'
+  if price_unit == '/mes'
     assign price_unit = 'product.month_unit' | t
   endif
   assign price_unit_escaped = price_unit | escape
@@ -79,7 +82,7 @@
     assign hosting = true
   endif
 
-  assign pdp_cta_label = section.settings.cta_label | default: 'Quiero este plan' | escape
+  assign pdp_cta_label = section.settings.cta_label | default: default_product_add_to_cart | escape
   assign pdp_soldout_label = 'product.sold_out' | t | escape
   assign pdp_unavailable_label = 'product.unavailable' | t | escape
   assign pdp_adding_label = 'product.adding' | t | escape
@@ -95,7 +98,7 @@
   assign default_crecimiento_url = root_prefix | append: 'products/mantenimiento-web-crecimiento'
   assign default_pro_url = root_prefix | append: 'products/mantenimiento-web-pro'
 
-  assign crumb_label = section.settings.breadcrumb_label | default: 'Planes'
+  assign crumb_label = section.settings.breadcrumb_label | default: default_nav_plans
   assign default_crumb_url = routes.root_url | append: '#planes'
   assign crumb_url = section.settings.breadcrumb_url | default: default_crumb_url
   assign crumb_ld_url = crumb_url
@@ -110,12 +113,16 @@
 
 <section
   class="pdp color-{{ section.settings.color_scheme | default: 'scheme-1' }} rd-scheme{% if section.settings.promo_mode %} is-promo{% endif %}"
+  data-add-error="{{ 'product.add_error' | t | escape }}"
+  data-period-total="{{ 'product.period_total' | t | escape }}"
+  data-period-months="{{ 'product.period_total_months' | t: count: '__MONTHS__' | escape }}"
+  data-total="{{ 'product.total' | t | escape }}"
   id="pdp-{{ section.id }}"
 >
   <div class="svc-hero pdp-hero">
     <div class="wrap svc-hero-inner">
       <nav class="crumbs" aria-label="{{ 'general.breadcrumb' | t }}">
-        <span class="crumb"><a href="{{ crumb_url }}">{{ crumb_label | escape }}</a></span>
+        <span class="crumb"><a href="{% render 'rd-localized-url', url: crumb_url %}">{{ crumb_label | escape }}</a></span>
         <i aria-hidden="true">/</i>
         <span class="crumb" aria-current="page">{{ product.title | escape }}</span>
       </nav>
@@ -250,7 +257,7 @@
                   elsif block.settings.asset_image != blank
                     assign full_src = block.settings.asset_image | asset_url
                   endif
-                  assign rel_alt = block.settings.image.alt | default: block.settings.title | default: 'Proyecto' | escape
+                  assign rel_alt = block.settings.image.alt | default: block.settings.title | default: default_projects_project | escape
                 -%}
                 <a
                   class="rail-card"
@@ -264,7 +271,7 @@
                     data-url="{{ block.settings.live_url | default: 'ruizdigital.io' | escape }}"
                     data-pills="{{ block.settings.category | escape }}"
                     data-tags="{{ block.settings.category | escape }}"
-                    aria-label="Abrir vista completa de {{ block.settings.title | escape }}"
+                    aria-label="{{ 'projects.open' | t: title: block.settings.title | escape }}"
                   {% endif %}
                   {{ block.shopify_attributes }}
                 >
@@ -334,7 +341,7 @@
         {%- endif -%}
       </div>
 
-      <aside class="buy-box glass" aria-label="Configurar y contratar {{ product.title | escape }}">
+      <aside class="buy-box glass" aria-label="{{ 'product.configure' | t: title: product.title | escape }}">
         {%- if section.settings.promo_callout != blank -%}
           <div class="promo-callout">{{ section.settings.promo_callout | escape }}</div>
         {%- endif -%}
@@ -507,7 +514,7 @@
                   {%- elsif active_allocation != nil -%}
                     {{ 'product.period_total' | t }}
                   {%- else -%}
-                    Total
+                    {{ 'product.total' | t }}
                   {%- endif -%}
                 </span>
                 <strong class="tnum" data-sum-total>{{ ssr_total_price | money }}</strong>
@@ -533,7 +540,7 @@
           {%- if section.settings.promo_secondary_label != blank and section.settings.promo_secondary_url != blank -%}
             {%- assign sec_url = section.settings.promo_secondary_url -%}
             <a
-              href="{{ sec_url }}"
+              href="{% render 'rd-localized-url', url: sec_url %}"
               class="btn btn-glass promo-sec-btn"
               {% if sec_url contains '://' %}target="_blank" rel="noopener noreferrer"{% endif %}
             >
@@ -892,11 +899,11 @@
     const mobSubmit = sec.querySelector('[data-mob-submit]');
     const buyBox = sec.querySelector('.buy-box');
 
-    const ctaLabel = form.dataset.ctaLabel || 'Quiero este plan';
-    const soldOutLabel = form.dataset.soldoutLabel || 'No disponible';
-    const unavailableLabel = form.dataset.unavailableLabel || 'Combinación no disponible';
-    const addingLabel = form.dataset.addingLabel || 'Agregando...';
-    const addedLabel = form.dataset.addedLabel || 'Agregado al carrito.';
+    const ctaLabel = form.dataset.ctaLabel;
+    const soldOutLabel = form.dataset.soldoutLabel;
+    const unavailableLabel = form.dataset.unavailableLabel;
+    const addingLabel = form.dataset.addingLabel;
+    const addedLabel = form.dataset.addedLabel;
     const multiplyEnabled = form.dataset.multiplyMonths === 'true';
     const priceUnit = (form.dataset.priceUnit || '').trim();
     const currency = form.dataset.currency || 'USD';
@@ -1047,16 +1054,15 @@
       const months = alloc ? extractMonths(alloc.name) : 1;
       const shouldMultiply = Boolean(multiplyEnabled && alloc && !alloc.isPrepaid && months > 1);
 
-      const isEnLocale = (document.documentElement.lang || '').toLowerCase().startsWith('en');
       const monthlyTxt = alloc ? (alloc.isPrepaid ? alloc.perDeliveryFormatted : alloc.priceFormatted) : v.priceFormatted;
       let totalTxt = alloc ? alloc.priceFormatted : v.priceFormatted;
-      let totalLabelTxt = alloc ? (isEnLocale ? 'Period total' : 'Total del periodo') : 'Total';
+      let totalLabelTxt = alloc ? sec.dataset.periodTotal : sec.dataset.total;
 
       if (shouldMultiply) {
         setQuantity(months);
         const totalCents = alloc.priceCents * months;
         totalTxt = formatCents(totalCents, currency, alloc.priceFormatted || v.priceFormatted);
-        totalLabelTxt = isEnLocale ? `Period total (${months} months)` : `Total del periodo (${months} meses)`;
+        totalLabelTxt = sec.dataset.periodMonths.replace('__MONTHS__', months);
       } else {
         setQuantity(1);
       }
@@ -1142,7 +1148,7 @@
 
       try {
         const fd = new FormData(form);
-        const addUrl = (window.RuizRoutes && window.RuizRoutes.cartAdd ? window.RuizRoutes.cartAdd : '/cart/add') + '.js';
+        const addUrl = (window.RuizRoutes && window.RuizRoutes.cartAdd ? window.RuizRoutes.cartAdd : form.action) + '.js';
         const res = await fetch(addUrl, {
           method: 'POST',
           headers: { Accept: 'application/json' },
@@ -1161,7 +1167,7 @@
             }
             return;
           }
-          throw new Error(errMsg || 'Error al agregar');
+          throw new Error(errMsg || sec.dataset.addError);
         }
         if (window.RuizCart) {
           await window.RuizCart.refresh();

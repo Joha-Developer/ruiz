@@ -1,8 +1,9 @@
 {%- liquid
+  assign default_projects_results = 'projects.results' | t
   assign heading_tag = section.settings.heading_tag | default: 'h2'
   assign body_tag = section.settings.body_tag | default: 'p'
 -%}
-<section class="proof color-{{ section.settings.color_scheme | default: 'scheme-1' }} rd-scheme" id="resultados" aria-label="{{ section.settings.lead | default: 'Resultados y métricas' | escape }}">
+<section class="proof color-{{ section.settings.color_scheme | default: 'scheme-1' }} rd-scheme" id="resultados" aria-label="{{ section.settings.lead | default: default_projects_results | escape }}">
   <div class="wrap-narrow proof-copy">
     <{{ heading_tag }} class="proof-lead rd-t-{{ heading_tag }}">{{ section.settings.lead | escape }}</{{ heading_tag }}>
     <{{ body_tag }} class="proof-body rd-t-{{ body_tag }} rd-text-block">{{ section.settings.body | escape }}</{{ body_tag }}>

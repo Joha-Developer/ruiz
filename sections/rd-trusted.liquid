@@ -1,4 +1,5 @@
 {%- liquid
+  assign default_projects_brands = 'projects.brands' | t
   assign row_1_count = 0
   assign row_2_count = 0
   for b in section.blocks
@@ -14,7 +15,7 @@
 
 <section
   class="trusted color-{{ section.settings.color_scheme | default: 'scheme-1' }} rd-scheme"
-  aria-label="{{ section.settings.label | default: 'Marcas y clientes' | escape }}"
+  aria-label="{{ section.settings.label | default: default_projects_brands | escape }}"
 >
   {%- if section.settings.label != blank -%}
     <{{ heading_tag }} class="trusted-label rd-t-{{ heading_tag }} rd-text-block">{{ section.settings.label | escape }}</{{ heading_tag }}>
@@ -34,7 +35,7 @@
           <div class="marquee-track">
             {%- for block in section.blocks -%}
               {%- if block.settings.row != '2' -%}
-                <a class="name" href="{{ block.settings.url | default: fallback_url }}" {{ block.shopify_attributes }}>
+                <a class="name" href="{% render 'rd-localized-url', url: block.settings.url, fallback: fallback_url %}" {{ block.shopify_attributes }}>
                   {{- block.settings.name | escape -}}
                 </a>
                 <span class="sep" aria-hidden="true"></span>
@@ -43,7 +44,7 @@
             <div class="dup" aria-hidden="true">
               {%- for block in section.blocks -%}
                 {%- if block.settings.row != '2' -%}
-                  <a class="name" href="{{ block.settings.url | default: fallback_url }}" tabindex="-1">
+                  <a class="name" href="{% render 'rd-localized-url', url: block.settings.url, fallback: fallback_url %}" tabindex="-1">
                     {{- block.settings.name | escape -}}
                   </a>
                   <span class="sep"></span>
@@ -59,7 +60,7 @@
           <div class="marquee-track">
             {%- for block in section.blocks -%}
               {%- if block.settings.row == '2' -%}
-                <a class="name" href="{{ block.settings.url | default: fallback_url }}" {{ block.shopify_attributes }}>
+                <a class="name" href="{% render 'rd-localized-url', url: block.settings.url, fallback: fallback_url %}" {{ block.shopify_attributes }}>
                   {{- block.settings.name | escape -}}
                 </a>
                 <span class="sep" aria-hidden="true"></span>
@@ -68,7 +69,7 @@
             <div class="dup" aria-hidden="true">
               {%- for block in section.blocks -%}
                 {%- if block.settings.row == '2' -%}
-                  <a class="name" href="{{ block.settings.url | default: fallback_url }}" tabindex="-1">
+                  <a class="name" href="{% render 'rd-localized-url', url: block.settings.url, fallback: fallback_url %}" tabindex="-1">
                     {{- block.settings.name | escape -}}
                   </a>
                   <span class="sep"></span>

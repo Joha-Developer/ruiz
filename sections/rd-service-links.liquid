@@ -27,7 +27,7 @@
               assign visible_idx = visible_idx | plus: 1
               assign num = visible_idx | prepend: '0' | slice: -2, 2
             -%}
-            <a class="svc-links-row" href="{{ link.url }}">
+            <a class="svc-links-row" href="{% render 'rd-localized-url', url: link.url %}">
               <span class="svc-links-idx tnum">{{ num }}</span>
               <{{ subheading_tag }} class="svc-links-title rd-t-{{ subheading_tag }}">{{ link.title | escape }}</{{ subheading_tag }}>
               <span class="svc-links-arr" aria-hidden="true">&rarr;</span>
@@ -44,7 +44,7 @@
               assign visible_idx = visible_idx | plus: 1
               assign num = visible_idx | prepend: '0' | slice: -2, 2
             -%}
-            <a class="svc-links-row" href="{{ block.settings.url | default: fallback_url }}" {{ block.shopify_attributes }}>
+            <a class="svc-links-row" href="{% render 'rd-localized-url', url: block.settings.url, fallback: fallback_url %}" {{ block.shopify_attributes }}>
               <span class="svc-links-idx tnum">{{ num }}</span>
               <{{ subheading_tag }} class="svc-links-title rd-t-{{ subheading_tag }}">{{ block.settings.title | escape }}</{{ subheading_tag }}>
               <span class="svc-links-arr" aria-hidden="true">&rarr;</span>

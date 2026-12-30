@@ -6,13 +6,13 @@
   <div class="wrap svc-hero-inner">
     <div class="g-panel glass nf-panel">
       <{{ heading_tag }} class="svc-title rd-t-{{ heading_tag }}" style="margin-top: 0;"><span class="chrome-acc">{{ 'not_found.title' | t }}</span></{{ heading_tag }}>
-      <{{ body_tag }} class="lede nf-desc rd-t-{{ body_tag }} rd-text-block"><span class="tnum">Error {{ 'not_found.code' | t }}.</span> {{ 'not_found.description' | t }}</{{ body_tag }}>
+      <{{ body_tag }} class="lede nf-desc rd-t-{{ body_tag }} rd-text-block"><span class="tnum">{%- assign error_code = 'not_found.code' | t -%}{{ 'not_found.error' | t: code: error_code }}</span> {{ 'not_found.description' | t }}</{{ body_tag }}>
       <div class="hero-ctas">
         <a class="btn btn-solid" href="{{ routes.root_url }}">
           <span>{{ 'not_found.cta' | t }}</span>
         </a>
         <a class="btn btn-glass" href="{{ routes.root_url }}#servicios">
-          <span>Ver servicios</span>
+          <span>{{ 'general.view_services' | t }}</span>
         </a>
       </div>
     </div>

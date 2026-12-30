@@ -1245,7 +1245,9 @@
         imgEl.setAttribute('height', trigger.dataset.fullHeight || '1600');
         imgEl.src = BLANK_GIF;
         imgEl.src = fullSrc;
-        imgEl.alt = title ? `Captura completa de ${title}` : 'Captura completa del proyecto';
+        imgEl.alt = title
+          ? (modal.dataset.captureAlt ? modal.dataset.captureAlt.replace('__TITLE__', () => title) : title)
+          : (modal.dataset.projectAlt || '');
       }
       if (titleEl) titleEl.textContent = title;
       if (metaEl) metaEl.textContent = meta;
@@ -1461,15 +1463,15 @@
         const emailVal = emailIn ? emailIn.value.trim() : '';
         const msgVal = msgIn ? msgIn.value.trim() : '';
 
-        const eSvc = svcChecks.length && !svcs.length ? (errSvc?.dataset.error || 'Elige al menos un servicio para poder cotizar.') : '';
-        const eName = nameIn && !nameVal ? (errName?.dataset.error || 'Falta tu nombre. Escríbelo para saber a quién dirigir la propuesta.') : '';
+        const eSvc = svcChecks.length && !svcs.length ? (errSvc?.dataset.error || '') : '';
+        const eName = nameIn && !nameVal ? (errName?.dataset.error || '') : '';
         const eEmail = emailIn
           ? (!emailVal
-            ? (errEmail?.dataset.missing || 'Falta tu correo. Sin él no podemos enviarte la propuesta.')
-            : (emailRe.test(emailVal) ? '' : (errEmail?.dataset.error || 'El formato del correo no es válido. Usa algo como nombre@tuempresa.com.')))
+            ? (errEmail?.dataset.missing || '')
+            : (emailRe.test(emailVal) ? '' : (errEmail?.dataset.error || '')))
           : '';
         const eMsg = msgIn && msgVal.length < 10
-          ? (errMsg?.dataset.error || 'Cuéntanos un poco más (mínimo 10 caracteres) para preparar una propuesta precisa.')
+          ? (errMsg?.dataset.error || '')
           : '';
 
         showErr(errSvc, null, eSvc);

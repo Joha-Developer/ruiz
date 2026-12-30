@@ -1,4 +1,9 @@
 {%- liquid
+  assign default_hosting_site = 'hosting.site' | t
+  assign default_hosting_accent = 'hosting.accent' | t
+  assign default_hosting_breadcrumb = 'hosting.breadcrumb' | t
+  assign default_hosting_schedule = 'hosting.schedule' | t
+  assign default_hosting_activate = 'hosting.activate' | t
   assign target_product = product
   if target_product == blank and section.settings.promo_product != blank
     assign target_product = section.settings.promo_product
@@ -12,6 +17,9 @@
   assign multiply_enabled = section.settings.multiply_qty_by_months
   assign multiply_str = multiply_enabled | json
   assign price_unit = section.settings.price_unit | strip
+  if price_unit == '/mes'
+    assign price_unit = 'product.month_unit' | t
+  endif
   assign price_unit_escaped = price_unit | escape
   assign unit_suffix = ''
   if price_unit != blank
@@ -94,7 +102,7 @@
     assign variant_group_ids = current_variant.selling_plan_allocations | map: 'selling_plan' | map: 'group_id'
   endif
 
-  assign pdp_cta_label = section.settings.cta_label | default: 'Activar hosting por $8/mes' | escape
+  assign pdp_cta_label = section.settings.cta_label | default: default_hosting_activate | escape
   assign pdp_soldout_label = 'product.sold_out' | t | escape
   assign pdp_unavailable_label = 'product.unavailable' | t | escape
   assign pdp_adding_label = 'product.adding' | t | escape
@@ -104,11 +112,11 @@
     assign active_btn_label = pdp_soldout_label
   endif
 
-  assign fallback_cta_url = section.settings.fallback_cta_url | default: '/collections/all'
-  assign sec_label = section.settings.promo_secondary_label | default: 'Agendar migración gratis (30 min)'
+  assign fallback_cta_url = section.settings.fallback_cta_url | default: routes.all_products_collection_url
+  assign sec_label = section.settings.promo_secondary_label | default: default_hosting_schedule
   assign sec_url = section.settings.promo_secondary_url | default: 'https://calendly.com/sebas-ruizdigital/30min'
 
-  assign crumb_label = section.settings.breadcrumb_label | default: 'Hosting y Dominio'
+  assign crumb_label = section.settings.breadcrumb_label | default: default_hosting_breadcrumb
   assign crumb_url = section.settings.breadcrumb_url
   assign crumb_ld_url = crumb_url | default: canonical_url | default: request.origin
   unless crumb_ld_url contains '://'
@@ -120,11 +128,11 @@
     assign raw_heading = target_product.title
   endif
   if raw_heading == blank
-    assign raw_heading = 'Tu web y tu dominio seguros al salir del Kit Digital por $8/mes'
+    assign raw_heading = 'hosting.heading' | t
   endif
 
-  assign accent_tokens_raw = section.settings.accent_words | default: '$8/mes' | downcase | split: '|'
-  assign vault_plan_name = 'Gestión de Hosting + Dominio'
+  assign accent_tokens_raw = section.settings.accent_words | default: default_hosting_accent | downcase | split: '|'
+  assign vault_plan_name = 'hosting.name' | t
   if has_product
     assign vault_plan_name = target_product.title
   endif
@@ -142,16 +150,20 @@
 
 <section
   class="rd-hp color-{{ section.settings.color_scheme | default: 'scheme-1' }} rd-scheme"
+  data-add-error="{{ 'product.add_error' | t | escape }}"
+  data-period-total="{{ 'product.period_total' | t | escape }}"
+  data-period-months="{{ 'product.period_total_months' | t: count: '__MONTHS__' | escape }}"
+  data-period-month="{{ 'product.period_total_1m' | t | escape }}"
   id="rd-hp-{{ section.id }}"
 >
   <div class="wrap hp-zone-hero">
     <div class="hp-hero-grid">
       <div class="hp-hero-main">
         <nav class="hp-crumbs" aria-label="{{ 'general.breadcrumb' | t }}">
-          <a href="{{ routes.root_url }}">Inicio</a>
+          <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a>
           <span class="hp-crumb-sep" aria-hidden="true">/</span>
           {%- if crumb_url != blank and has_product -%}
-            <a href="{{ crumb_url }}">{{ crumb_label | escape }}</a>
+            <a href="{% render 'rd-localized-url', url: crumb_url %}">{{ crumb_label | escape }}</a>
             <span class="hp-crumb-sep" aria-hidden="true">/</span>
             <span aria-current="page">{{ target_product.title | escape }}</span>
           {%- else -%}
@@ -188,7 +200,7 @@
           <div class="hp-lead rd-t-{{ body_tag }}">{{ target_product.description }}</div>
         {%- endif -%}
 
-        <div class="hp-specs" role="list" aria-label="Garantías clave de infraestructura">
+        <div class="hp-specs" role="list" aria-label="{{ 'hosting.infrastructure' | t | escape }}">
           <div class="hp-spec-item" role="listitem">
             <strong class="hp-spec-val tnum">{{ section.settings.spec_1_val | escape }}</strong>
             <span class="hp-spec-txt">{{ section.settings.spec_1_txt | escape }}</span>
@@ -290,9 +302,9 @@
           <tbody>
             {%- for block in compare_blocks -%}
               <tr {{ block.shopify_attributes }}>
-                <th scope="row" data-col-label="Criterio">{{ block.settings.criterion | escape }}</th>
-                <td class="hp-cmp-trad" data-col-label="Renovación tradicional">{{ block.settings.traditional | escape }}</td>
-                <td class="hp-cmp-rd" data-col-label="Ruiz Digital ($8 USD/mes)">
+                <th scope="row" data-col-label="{{ 'product.hosting_criterion' | t | escape }}">{{ block.settings.criterion | escape }}</th>
+                <td class="hp-cmp-trad" data-col-label="{{ 'hosting.traditional' | t | escape }}">{{ block.settings.traditional | escape }}</td>
+                <td class="hp-cmp-rd" data-col-label="{{ 'product.hosting_ruiz_col' | t | escape }}">
                   <span class="hp-cmp-rd-inner">
                     <span class="hp-cmp-ico" aria-hidden="true">{% render 'rd-icon', name: 'check' %}</span>
                     <span>{{ block.settings.ruiz_value | escape }}</span>
@@ -355,7 +367,7 @@
             elsif block.settings.asset_image != blank
               assign full_src = block.settings.asset_image | asset_url
             endif
-            assign rel_alt = block.settings.image.alt | default: block.settings.title | default: 'Sitio WordPress gestionado por Ruiz Digital' | escape
+            assign rel_alt = block.settings.image.alt | default: block.settings.title | default: default_hosting_site | escape
           -%}
           <a
             class="hp-proj-item"
@@ -369,7 +381,7 @@
               data-url="{{ block.settings.live_url | default: 'ruizdigital.io' | escape }}"
               data-pills="{{ block.settings.category | escape }}"
               data-tags="{{ block.settings.category | escape }}"
-              aria-label="Abrir vista completa de {{ block.settings.title | escape }}"
+              aria-label="{{ 'projects.open' | t: title: block.settings.title | escape }}"
             {% endif %}
             {{ block.shopify_attributes }}
           >
@@ -417,12 +429,12 @@
         <div class="hp-faq-aside">
           <h2 class="hp-h2">{{ section.settings.faq_heading | escape }}</h2>
           <p class="hp-faq-note">
-            ¿Dudas con tu agente digitalizador actual o con tus cuentas de correo? Revisamos tu dominio antes de mover un solo registro DNS.
+            {{ 'hosting.faq_intro' | t }}
           </p>
           {%- if sec_url != blank -%}
             <a
               class="hp-faq-link"
-              href="{{ sec_url }}"
+              href="{% render 'rd-localized-url', url: sec_url %}"
               {% if sec_url contains '://' %}target="_blank" rel="noopener noreferrer"{% endif %}
             >
               <span>{{ sec_label | escape }}</span>
@@ -1560,7 +1572,7 @@
       {
         "@type": "ListItem",
         "position": 1,
-        "name": "Inicio",
+        "name": {{ 'general.home' | t | json }},
         "item": {{ request.origin | append: routes.root_url | json }}
       },
       {
@@ -1700,10 +1712,9 @@
       const months = Math.max(1, Number(checked.dataset.previewMonths || 1));
       const totalVal = checked.dataset.previewTotalVal || '';
       if (totalLabel) {
-        const isEnLocale = (document.documentElement.lang || '').toLowerCase().startsWith('en');
         totalLabel.textContent = months === 1
-          ? (isEnLocale ? 'Period total (1 month)' : 'Total del periodo (1 mes)')
-          : (isEnLocale ? `Period total (${months} months)` : `Total del periodo (${months} meses)`);
+          ? sec.dataset.periodMonth
+          : sec.dataset.periodMonths.replace('__MONTHS__', months);
       }
       if (totalEl && totalVal) {
         totalEl.textContent = totalVal;
@@ -1785,11 +1796,11 @@
     const mobSubmit = sec.querySelector('[data-mob-submit]');
     const vault = sec.querySelector('.host-vault');
 
-    const ctaLabel = form.dataset.ctaLabel || 'Activar hosting por $8/mes';
-    const soldOutLabel = form.dataset.soldoutLabel || 'No disponible';
-    const unavailableLabel = form.dataset.unavailableLabel || 'Combinación no disponible';
-    const addingLabel = form.dataset.addingLabel || 'Agregando...';
-    const addedLabel = form.dataset.addedLabel || 'Agregado al carrito.';
+    const ctaLabel = form.dataset.ctaLabel;
+    const soldOutLabel = form.dataset.soldoutLabel;
+    const unavailableLabel = form.dataset.unavailableLabel;
+    const addingLabel = form.dataset.addingLabel;
+    const addedLabel = form.dataset.addedLabel;
     const multiplyEnabled = form.dataset.multiplyMonths === 'true';
     const priceUnit = (form.dataset.priceUnit || '').trim();
     const currency = form.dataset.currency || 'USD';
@@ -1937,23 +1948,22 @@
       const shouldMultiplyAlloc = Boolean(multiplyEnabled && alloc && !alloc.isPrepaid && months > 1);
       const shouldMultiplyFallback = Boolean(multiplyEnabled && !alloc && periodFallbackRadio && fallbackMonths > 1);
 
-      const isEnLocale = (document.documentElement.lang || '').toLowerCase().startsWith('en');
       const monthlyTxt = alloc ? (alloc.isPrepaid ? alloc.perDeliveryFormatted : alloc.priceFormatted) : v.priceFormatted;
       let totalTxt = alloc ? alloc.priceFormatted : v.priceFormatted;
       let totalLabelTxt = alloc
-        ? (isEnLocale ? 'Period total' : 'Total del periodo')
-        : (isEnLocale ? 'Period total (1 month)' : 'Total del periodo (1 mes)');
+        ? sec.dataset.periodTotal
+        : sec.dataset.periodMonth;
 
       if (shouldMultiplyAlloc) {
         setQuantity(months);
         const totalCents = alloc.priceCents * months;
         totalTxt = formatCents(totalCents, currency, alloc.priceFormatted || v.priceFormatted);
-        totalLabelTxt = isEnLocale ? `Period total (${months} months)` : `Total del periodo (${months} meses)`;
+        totalLabelTxt = sec.dataset.periodMonths.replace('__MONTHS__', months);
       } else if (shouldMultiplyFallback) {
         setQuantity(fallbackMonths);
         const totalCents = v.priceCents * fallbackMonths;
         totalTxt = formatCents(totalCents, currency, v.priceFormatted);
-        totalLabelTxt = isEnLocale ? `Period total (${fallbackMonths} months)` : `Total del periodo (${fallbackMonths} meses)`;
+        totalLabelTxt = sec.dataset.periodMonths.replace('__MONTHS__', fallbackMonths);
       } else {
         setQuantity(1);
       }
@@ -2042,7 +2052,7 @@
 
       try {
         const fd = new FormData(form);
-        const addUrl = (window.RuizRoutes && window.RuizRoutes.cartAdd ? window.RuizRoutes.cartAdd : '/cart/add') + '.js';
+        const addUrl = (window.RuizRoutes && window.RuizRoutes.cartAdd ? window.RuizRoutes.cartAdd : form.action) + '.js';
         const res = await fetch(addUrl, {
           method: 'POST',
           headers: { Accept: 'application/json' },
@@ -2061,7 +2071,7 @@
             }
             return;
           }
-          throw new Error(errMsg || 'Error al agregar');
+          throw new Error(errMsg || sec.dataset.addError);
         }
         if (window.RuizCart) {
           await window.RuizCart.refresh();

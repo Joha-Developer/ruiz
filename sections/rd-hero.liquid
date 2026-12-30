@@ -651,6 +651,7 @@
 {% endstyle %}
 
 {%- liquid
+  assign default_projects_name = 'projects.name' | t
   assign trust_blocks = section.blocks | where: 'type', 'trust'
   assign showcase_cards = section.blocks | where: 'type', 'showcase_card'
   assign heading_tag = section.settings.heading_tag | default: 'h1'
@@ -741,12 +742,12 @@
           {%- if section.settings.primary_label != blank or section.settings.secondary_label != blank -%}
             <div class="hero-ctas">
               {%- if section.settings.primary_label != blank -%}
-                <a class="btn btn-solid" href="{{ section.settings.primary_url | default: '#cotizar' }}">
+                <a class="btn btn-solid" href="{% render 'rd-localized-url', url: section.settings.primary_url, fallback: '#cotizar' %}">
                   <span>{{ section.settings.primary_label | escape }}</span>
                 </a>
               {%- endif -%}
               {%- if section.settings.secondary_label != blank -%}
-                <a class="hero-sec-link" href="{{ section.settings.secondary_url | default: '#planes' }}">
+                <a class="hero-sec-link" href="{% render 'rd-localized-url', url: section.settings.secondary_url, fallback: '#planes' %}">
                   <span>{{ section.settings.secondary_label | escape }}</span>
                   <span class="hero-sec-arrow" aria-hidden="true">→</span>
                 </a>
@@ -778,7 +779,7 @@
       </div>
 
       {%- if showcase_cards.size > 0 -%}
-        <div class="hero-split-stage" aria-label="Proyectos y productos realizados">
+        <div class="hero-split-stage" aria-label="{{ 'projects.showcase' | t | escape }}">
           <div
             class="hero-vcols{% if col_1_total == 0 or col_2_total == 0 %} is-single-col{% endif %}"
             style="--hero-dur-1: {{ speed_1 }}s; --hero-dur-2: {{ speed_2 }}s;"
@@ -833,14 +834,14 @@
                       assign full_src = full_asset | asset_url
                     endif
 
-                    assign type_label = 'Web'
+                    assign type_label = 'projects.types.website' | t
                     case block.settings.card_type
                       when 'ecommerce'
-                        assign type_label = 'Ecommerce'
+                        assign type_label = 'nav.ecommerce' | t
                       when 'producto'
-                        assign type_label = 'Producto'
+                        assign type_label = 'projects.types.product' | t
                       when 'corporativo'
-                        assign type_label = 'Corporativo'
+                        assign type_label = 'projects.types.corporate' | t
                     endcase
 
                     assign default_domain = ''
@@ -849,64 +850,64 @@
                     case slug
                       when 'cucuyo'
                         assign default_domain = 'cucuyohome.com'
-                        assign default_meta = 'Shopify · Ecommerce · Tema a medida'
-                        assign default_tags = 'Shopify,Tema a medida,Ecommerce'
+                        assign default_meta = 'projects.meta.custom_theme' | t
+                        assign default_tags = 'projects.tags.custom_theme' | t
                       when 'neo4ic'
                         assign default_domain = 'neo4ic.com'
-                        assign default_meta = 'Shopify · Rediseño y CRO'
-                        assign default_tags = 'Shopify,Rediseño,CRO'
+                        assign default_meta = 'projects.meta.redesign' | t
+                        assign default_tags = 'projects.tags.redesign' | t
                       when 'dailymelt'
                         assign default_domain = 'dailymelt.com'
-                        assign default_meta = 'Shopify · Producto de suscripción'
-                        assign default_tags = 'Shopify,Suscripciones,CRO'
+                        assign default_meta = 'projects.meta.subscription' | t
+                        assign default_tags = 'projects.tags.subscription' | t
                       when 'schar'
                         assign default_domain = 'schar.mx'
-                        assign default_meta = 'Shopify · Catálogo y SEO'
-                        assign default_tags = 'Shopify,Catálogo,SEO'
+                        assign default_meta = 'projects.meta.catalog' | t
+                        assign default_tags = 'projects.tags.catalog' | t
                       when 'aiklo'
                         assign default_domain = 'aiklo.com'
-                        assign default_meta = 'Shopify · Tienda DTC'
-                        assign default_tags = 'Shopify,Tienda DTC,Liquid'
+                        assign default_meta = 'projects.meta.dtc' | t
+                        assign default_tags = 'projects.tags.dtc' | t
                       when 'grupobelleza'
                         assign default_domain = 'grupobelleza.com'
-                        assign default_meta = 'Shopify · Catálogo B2B'
-                        assign default_tags = 'Shopify,Catálogo B2B,Ecommerce'
+                        assign default_meta = 'projects.meta.b2b_catalog' | t
+                        assign default_tags = 'projects.tags.b2b_catalog' | t
                       when 'efinanzia'
                         assign default_domain = 'efinanzia.com'
-                        assign default_meta = 'WordPress · Elementor · Fintech'
-                        assign default_tags = 'WordPress,Elementor,Fintech'
+                        assign default_meta = 'projects.meta.fintech' | t
+                        assign default_tags = 'projects.tags.fintech' | t
                       when 'alicia'
                         assign default_domain = 'aliciapsicologia.com'
-                        assign default_meta = 'WordPress · Elementor · Web a medida'
-                        assign default_tags = 'WordPress,Elementor,Web a medida'
+                        assign default_meta = 'projects.meta.custom_site' | t
+                        assign default_tags = 'projects.tags.custom_site' | t
                       when 'altea'
                         assign default_domain = 'alteaeducativa.com'
-                        assign default_meta = 'WordPress · Elementor · Web corporativa'
-                        assign default_tags = 'WordPress,Elementor,Web corporativa'
+                        assign default_meta = 'projects.meta.corporate_site' | t
+                        assign default_tags = 'projects.tags.corporate_site' | t
                       when 'amh'
                         assign default_domain = 'amhgrowth.com'
-                        assign default_meta = 'WordPress · Elementor · B2B'
-                        assign default_tags = 'WordPress,Elementor,B2B'
+                        assign default_meta = 'projects.meta.b2b' | t
+                        assign default_tags = 'projects.tags.b2b' | t
                       when 'cacaoastax'
                         assign default_domain = 'cacaoastax.com'
-                        assign default_meta = 'WooCommerce · Producto · CRO'
-                        assign default_tags = 'WooCommerce,CRO,Producto'
+                        assign default_meta = 'projects.meta.product' | t
+                        assign default_tags = 'projects.tags.product' | t
                       when 'dolmians'
                         assign default_domain = 'dolmiansrentals.com'
-                        assign default_meta = 'WordPress · Elementor · Reservas'
-                        assign default_tags = 'WordPress,Elementor,Reservas'
+                        assign default_meta = 'projects.meta.bookings' | t
+                        assign default_tags = 'projects.tags.bookings' | t
                       when 'sofe'
                         assign default_domain = 'sofeinteriorismo.com'
-                        assign default_meta = 'WordPress · Elementor · Interiorismo'
-                        assign default_tags = 'WordPress,Elementor,Interiorismo'
+                        assign default_meta = 'projects.meta.interiors' | t
+                        assign default_tags = 'projects.tags.interiors' | t
                       when 'golf'
                         assign default_domain = 'locosporelgolf.com'
-                        assign default_meta = 'WordPress · Elementor · Comunidad'
-                        assign default_tags = 'WordPress,Elementor,Comunidad'
+                        assign default_meta = 'projects.meta.community' | t
+                        assign default_tags = 'projects.tags.community' | t
                       when 'taiji'
                         assign default_domain = 'centrotaiji.com'
-                        assign default_meta = 'WordPress · Elementor · Web a medida'
-                        assign default_tags = 'WordPress,Elementor,Web a medida'
+                        assign default_meta = 'projects.meta.custom_site' | t
+                        assign default_tags = 'projects.tags.custom_site' | t
                     endcase
 
                     assign card_meta = block.settings.meta | default: default_meta
@@ -921,7 +922,7 @@
                     if card_tags == blank
                       assign card_tags = type_label
                     endif
-                    assign card_title = block.settings.title | default: 'Proyecto Ruiz Digital'
+                    assign card_title = block.settings.title | default: default_projects_name
                     assign primary_loading = 'lazy'
                     if col_count <= 2
                       assign primary_loading = 'eager'
@@ -957,7 +958,7 @@
                     {%- if block.settings.url != blank -%}
                       <a
                         class="hero-card"
-                        href="{{ block.settings.url }}"
+                        href="{% render 'rd-localized-url', url: block.settings.url %}"
                         aria-label="{{ card_title | escape }}"
                         {{ block.shopify_attributes }}
                       >
@@ -988,7 +989,7 @@
                         data-meta="{{ card_meta | escape }}"
                         data-url="{{ card_url | escape }}"
                         data-tags="{{ card_tags | escape }}"
-                        aria-label="Abrir vista completa de {{ card_title | escape }}"
+                        aria-label="{{ 'projects.open' | t: title: card_title | escape }}"
                         {{ block.shopify_attributes }}
                       >
                         <img
@@ -1016,7 +1017,7 @@
                     {%- if block.settings.url != blank -%}
                       <a
                         class="hero-card"
-                        href="{{ block.settings.url }}"
+                        href="{% render 'rd-localized-url', url: block.settings.url %}"
                         tabindex="-1"
                       >
                         {%- if card_src != blank -%}

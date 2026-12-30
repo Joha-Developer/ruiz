@@ -31,17 +31,17 @@
         {%- if search.results_count == 0 -%}
           <{{ body_tag }} class="g-muted srch-empty rd-t-{{ body_tag }} rd-text-block" role="status">{{ 'search.no_results' | t: terms: search.terms }}</{{ body_tag }}>
         {%- else -%}
-          <p class="g-muted srch-empty sr-only" role="status">{{ search.results_count }} resultados</p>
+          <p class="g-muted srch-empty sr-only" role="status">{{ 'search.results_count' | t: count: search.results_count }}</p>
           <div class="g-grid-3 srch-list">
             {%- for item in search.results -%}
               {%- liquid
                 case item.object_type
                   when 'product'
-                    assign type_label = 'Plan'
+                    assign type_label = 'search.plan' | t
                   when 'page'
-                    assign type_label = 'Servicio'
+                    assign type_label = 'search.service' | t
                   when 'article'
-                    assign type_label = 'Artículo'
+                    assign type_label = 'search.article' | t
                   else
                     assign type_label = item.object_type
                 endcase
@@ -58,7 +58,7 @@
             {%- endfor -%}
           </div>
           {%- if paginate.pages > 1 -%}
-            <nav class="col-pag" aria-label="Paginación">{{ paginate | default_pagination }}</nav>
+            <nav class="col-pag" aria-label="{{ 'general.pagination' | t | escape }}">{{ paginate | default_pagination }}</nav>
           {%- endif -%}
         {%- endif -%}
       {%- endpaginate -%}

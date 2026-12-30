@@ -1,0 +1,46 @@
+{% doc %}
+  Keeps menu and CTA links to storefront pages in the current language.
+  @param {string} url - Menu or theme editor link.
+  @param {string} [fallback] - Destination when the editor link is blank.
+{% enddoc %}
+{%- liquid
+  assign destination = url | default: fallback
+  if routes.root_url != '/' and destination != blank
+    assign path = destination
+    assign scheme = destination | split: '//' | first
+    assign scheme_lower = scheme | downcase
+    assign start = destination | slice: 0, 2
+    if scheme_lower == 'https:' or scheme_lower == 'http:' or start == '//'
+      unless start == '//'
+        assign path = path | remove_first: scheme
+      endunless
+      assign path = path | remove_first: '//'
+      assign host = path | split: '/' | first | split: '?' | first | split: '#' | first
+      assign hostname = host | downcase
+      if hostname == request.host or hostname == shop.domain or hostname == shop.permanent_domain
+        assign path = path | remove_first: host
+        assign first_char = path | slice: 0
+        unless first_char == '/'
+          assign path = path | prepend: '/'
+        endunless
+      else
+        assign path = ''
+      endif
+    endif
+
+    assign first_char = path | slice: 0
+    if first_char == '/'
+      assign pathname = path | split: '?' | first | split: '#' | first
+      assign resource = pathname | remove_first: '/' | split: '/' | first
+      assign resources = 'pages,products,collections,blogs,policies,search' | split: ','
+      if pathname == '/' or resources contains resource
+        assign root_end = routes.root_url | slice: -1
+        if root_end == '/'
+          assign path = path | remove_first: '/'
+        endif
+        assign destination = routes.root_url | append: path
+      endif
+    endif
+  endif
+  echo destination | escape_once
+-%}
