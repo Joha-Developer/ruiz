@@ -209,7 +209,7 @@
   }
 </style>
 
-{%- if section.blocks.size > 0 -%}
+{%- if section.settings.emit_faq_schema != false and section.blocks.size > 0 -%}
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -256,6 +256,12 @@
       "id": "heading",
       "label": "Titular de sección",
       "default": "Preguntas frecuentes"
+    },
+    {
+      "type": "checkbox",
+      "id": "emit_faq_schema",
+      "label": "Emitir datos estructurados FAQPage (JSON-LD)",
+      "default": true
     },
     {
       "type": "header",
