@@ -1080,5 +1080,29 @@
     "site": "WordPress site managed by Ruiz Digital",
     "faq_intro": "Questions about your current Kit Digital provider or your email accounts? We review your domain before moving any DNS records.",
     "configure": "Configure and activate {{ title }}"
+  },
+  "seo": {
+    "meta_desc": {
+      "agencias": "White-label Shopify and web development for marketing and design agencies. Clean code, on-time delivery, and a dedicated technical team. Let's talk.",
+      "contact": "Tell us about your website, Shopify, CRO, hosting, or maintenance project. We respond with a clear diagnostic and quote in under 24 hours.",
+      "proyectos": "Portfolio of Shopify stores, corporate websites, CRO optimization, and maintenance projects built by Ruiz Digital.",
+      "faq": "Clear answers about our web development, custom Shopify themes, CRO, monthly maintenance, and managed hosting services.",
+      "general": "Web development agency specializing in Shopify stores, custom themes, CRO optimization, and website maintenance for brands and agencies."
+    },
+    "service_types": {
+      "hosting": "Hosting and domain management"
+    },
+    "agencias": {
+      "service_name": "White-label web and Shopify development for agencies",
+      "service_type": "White-label web and Shopify development for agencies"
+    },
+    "hosting": {
+      "service_type": "Managed Hosting and Domain"
+    },
+    "area_served": {
+      "spain": "Spain",
+      "latam": "Latin America",
+      "us": "United States"
+    }
   }
 }

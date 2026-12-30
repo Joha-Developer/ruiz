@@ -1587,6 +1587,7 @@
 
 {%- if request.page_type != 'product' -%}
   {%- liquid
+    assign default_hosting_service_type = 'seo.hosting.service_type' | t
     assign service_desc = section.settings.lead_text | strip_html | strip_newlines | strip
     if service_desc == blank
       assign service_desc = page_description | default: shop.description | strip_html | strip_newlines | strip
@@ -1605,7 +1606,7 @@
       "@context": "https://schema.org",
       "@type": "Service",
       "name": {{ raw_heading | json }},
-      "serviceType": {{ crumb_label | default: 'Hosting y Dominio gestionado' | json }},
+      "serviceType": {{ crumb_label | default: default_hosting_service_type | json }},
       "description": {{ service_desc | json }},
       "url": {{ canonical_url | default: request.origin | json }},
       "provider": {
@@ -1619,7 +1620,10 @@
           "addressCountry": "VE"
         }
       },
-      "areaServed": ["España", "Latinoamérica"],
+      "areaServed": [
+        {{ 'seo.area_served.spain' | t | json }},
+        {{ 'seo.area_served.latam' | t | json }}
+      ],
       "offers": {
         "@type": "Offer",
         "price": {{ service_price_str | json }},

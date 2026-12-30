@@ -1071,5 +1071,29 @@
     "site": "Sitio WordPress gestionado por Ruiz Digital",
     "faq_intro": "¿Dudas con tu agente digitalizador actual o con tus cuentas de correo? Revisamos tu dominio antes de mover un solo registro DNS.",
     "configure": "Configurar y activar {{ title }}"
+  },
+  "seo": {
+    "meta_desc": {
+      "agencias": "Desarrollo Shopify y web marca blanca para agencias de marketing y diseño. Código limpio, entregas puntuales y equipo técnico dedicado. Hablemos.",
+      "contact": "Cuéntanos tu proyecto de web, Shopify, CRO, hosting o mantenimiento. Te respondemos con diagnóstico y presupuesto claro en menos de 24 horas.",
+      "proyectos": "Portafolio de tiendas Shopify, webs corporativas, optimización CRO y proyectos de mantenimiento desarrollados por Ruiz Digital.",
+      "faq": "Respuestas claras sobre nuestros servicios de desarrollo web, temas Shopify, CRO, mantenimiento mensual y hosting gestionado.",
+      "general": "Agencia de desarrollo web, tiendas y temas Shopify, optimización CRO y mantenimiento web para marcas y agencias."
+    },
+    "service_types": {
+      "hosting": "Gestión de hosting y dominio"
+    },
+    "agencias": {
+      "service_name": "Desarrollo web y Shopify marca blanca para agencias",
+      "service_type": "Desarrollo web y Shopify white-label para agencias"
+    },
+    "hosting": {
+      "service_type": "Hosting y Dominio gestionado"
+    },
+    "area_served": {
+      "spain": "España",
+      "latam": "Latinoamérica",
+      "us": "Estados Unidos"
+    }
   }
 }

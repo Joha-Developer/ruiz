@@ -1377,7 +1377,10 @@
         "addressCountry": "VE"
       }
     },
-    "areaServed": ["España", "Latinoamérica"]
+    "areaServed": [
+      {{ 'seo.area_served.spain' | t | json }},
+      {{ 'seo.area_served.latam' | t | json }}
+    ]
   }
 </script>
 <script type="application/ld+json">
